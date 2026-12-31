@@ -200,6 +200,13 @@ export const adultPlans: Plan[] = [
 ];
 
 export const adultsCopy = {
+  opening: {
+    passion: "Our passion is",
+    teaching: "teaching.",
+    enroll: "Enroll today",
+    contact: "Contact us today",
+    offering: "Private one-on-one online English classes for adults and business professionals.",
+  },
   intro: [
     "Every Teacher at US English Teachers is dedicated to education. All of our Teachers pass extensive training, hold a Bachelor Degree and have years of experience teaching English.",
     "We only offer private classes to adults from around the world.",

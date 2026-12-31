@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import adultImg from "@/assets/lesson-adult.jpg";
+import lessonVideo from "@/assets/adults-learning.mp4.asset.json";
+import portraitVideo from "@/assets/adults-learning-portrait.mp4.asset.json";
+import lessonPoster from "@/assets/adults-learning-poster.jpg.asset.json";
 import businessImg from "@/assets/lesson-business.jpg";
-import { Em, Heading, PageHero, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
+import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultPlans, adultTestimonials, adultsCopy, contact, signup, videos } from "@/lib/content";
 
@@ -21,27 +23,30 @@ export const Route = createFileRoute("/adults")({
 });
 
 function Page() {
+  const opening = adultsCopy.opening;
   return (
-    <SiteLayout>
-      <PageHero eyebrow="5 stars from over 5,000 classes taught" title={<>Private 1 on 1 English classes for <Em>adult students</Em></>} sub={adultsCopy.intro[0]} image={adultImg} alt="An adult student talking with her teacher during an online lesson">
-        <a href={signup.adults} target="_blank" rel="noreferrer" className={btn.primary}>
-          Sign Up Today
-        </a>
-        <a href={`mailto:${contact.email}`} className={btn.outline}>
-          Contact Us Today!
-        </a>
-        <Link to="/testimonials" className={btn.outline}>
-          Read Testimonials
-        </Link>
-      </PageHero>
+    <SiteLayout overlay>
+      <HeroVideo src={lessonVideo.url} mobileSrc={portraitVideo.url} poster={lessonPoster.url} />
 
-      <Section>
+      <Section className="text-center">
+        <Heading as="h1" center>
+          {opening.passion} <Em>{opening.teaching}</Em>
+        </Heading>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={signup.adults} target="_blank" rel="noreferrer" className={btn.primary}>{opening.enroll}</a>
+          <a href={`mailto:${contact.email}`} className={btn.outline}>{opening.contact}</a>
+        </div>
+        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{opening.offering}</p>
+      </Section>
+
+      <Section tone="soft">
         <div className="grid items-center gap-14 md:grid-cols-2">
           <div>
             <Heading eyebrow="Dedicated Staff · Philosophy · Professional Service">
               Classes built around <Em>your goals</Em>
             </Heading>
             <p className="mt-5 text-lg font-medium">{adultsCopy.intro[1]}</p>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{adultsCopy.intro[0]}</p>
             {adultsCopy.pillars.map((p) => (
               <p key={p} className="mt-5 text-lg leading-relaxed text-muted-foreground">
                 {p}
@@ -50,6 +55,7 @@ function Page() {
             <a href={signup.adults} target="_blank" rel="noreferrer" className={`${btn.primary} mt-8`}>
               Sign Up Now!
             </a>
+            <Link to="/testimonials" className={`${btn.outline} mt-4 sm:ml-3`}>Read Testimonials</Link>
           </div>
           <img src={businessImg} alt="A business professional practicing with his teacher during an online lesson" loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
         </div>
@@ -77,7 +83,7 @@ function Page() {
         <div className="mt-12">
           <PlanGrid plans={adultPlans} href={signup.adults} cta="Enroll Today!" />
         </div>
-        <div className="mt-10 rounded-[1.75rem] bg-secondary p-8 md:p-10">
+        <div className="mt-10 rounded-[1.75rem] bg-secondary p-8 shadow-soft md:p-10">
           <p className="eyebrow text-primary">Group discount</p>
           {adultsCopy.group.map((g) => (
             <p key={g} className="mt-3 text-lg leading-relaxed">

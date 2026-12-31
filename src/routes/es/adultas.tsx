@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import adultImg from "@/assets/lesson-adult.jpg";
-import { Em, Heading, PageHero, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
+import lessonVideo from "@/assets/adults-learning.mp4.asset.json";
+import portraitVideo from "@/assets/adults-learning-portrait.mp4.asset.json";
+import lessonPoster from "@/assets/adults-learning-poster.jpg.asset.json";
+import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { contact, signup, videos } from "@/lib/content";
 import { adultas } from "@/lib/content-es";
@@ -22,15 +24,19 @@ export const Route = createFileRoute("/es/adultas")({
 
 function Page() {
   return (
-    <SiteLayout lang="es">
-      <PageHero eyebrow="Clases son para mujeres adultas" title={<>¡Usted puede tener mucho éxito con <Em>US English Teachers!</Em></>} sub={adultas.intro[0]} image={adultImg} alt="Una estudiante adulta conversando con su maestro durante una clase en línea">
-        <a href={signup.adultas} target="_blank" rel="noreferrer" className={btn.primary}>
-          ¡Registrarse!
-        </a>
-        <a href={`mailto:${contact.email}`} className={btn.outline}>
-          ¡Contáctenos!
-        </a>
-      </PageHero>
+    <SiteLayout lang="es" overlay>
+      <HeroVideo src={lessonVideo.url} mobileSrc={portraitVideo.url} poster={lessonPoster.url} />
+
+      <Section className="text-center">
+        <Heading as="h1" center>
+          {adultas.opening.passion} <Em>{adultas.opening.teaching}</Em>
+        </Heading>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={signup.adultas} target="_blank" rel="noreferrer" className={btn.primary}>{adultas.opening.enroll}</a>
+          <a href={`mailto:${contact.email}`} className={btn.outline}>{adultas.opening.contact}</a>
+        </div>
+        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{adultas.intro[1]}</p>
+      </Section>
 
       <Section>
         <div className="grid items-center gap-14 md:grid-cols-2">
@@ -38,7 +44,7 @@ function Page() {
             <Heading eyebrow="Personal Dedicado · Filosofía · Servicio Profesional">
               Clases privadas <Em>1 a 1</Em>
             </Heading>
-            <p className="mt-5 text-lg font-medium">{adultas.intro[1]}</p>
+            <p className="mt-5 text-lg font-medium">{adultas.intro[0]}</p>
             {adultas.pilares.map((p) => (
               <p key={p} className="mt-5 text-lg leading-relaxed text-muted-foreground">
                 {p}
@@ -65,7 +71,7 @@ function Page() {
       <Section>
         <div className="grid gap-8 md:grid-cols-2">
           <QuoteCard q={{ quote: adultas.testimonio }} />
-          <div className="rounded-[1.75rem] bg-secondary p-8">
+          <div className="rounded-[1.75rem] bg-secondary p-8 shadow-soft">
             <p className="eyebrow text-primary">Descuento de grupo</p>
             {adultas.grupo.map((g) => (
               <p key={g} className="mt-3 text-lg leading-relaxed">

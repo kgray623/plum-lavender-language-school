@@ -64,6 +64,12 @@ export const contactoTexto =
   "Contáctenos si tiene más preguntas. Envíenos un correo electrónico y nos pondremos en contacto con usted lo más pronto posible. ¡Gracias!";
 
 export const adultas = {
+  opening: {
+    passion: "Nuestra pasión es",
+    teaching: "enseñar.",
+    enroll: "¡Registrarse!",
+    contact: "¡Contáctenos!",
+  },
   intro: [
     "Todos los maestros de US English Teachers están dedicados a su educación. Todos pasan por un entrenamiento completo, tienen un titulo universitario y años de experiencia enseñando Inglés.",
     "Ofrecemos clases privadas de inglés para mujeres adultas de todo el mundo.",
