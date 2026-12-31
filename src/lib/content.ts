@@ -120,8 +120,9 @@ export const enrollmentLinks = { children: "Classes for children", adults: "Adul
 export const countries = ["China", "France", "Portugal", "Saudi Arabia", "Czech Republic", "Mexico", "Brazil", "Japan", "Korea", "…and more!"];
 
 export const whyEnroll = [
-  "US English Teachers offer private online customized classes for your child!",
-  "All Teachers are from the U.S.A. and hold a Bachelor Degree",
+  "US English Teachers offers private online customized English, Spanish, or French classes for your child.",
+  "Our English teachers are US-based and hold a bachelor’s degree.",
+  "All teachers are native speakers of the language they teach. Our Spanish and French teachers bring language expertise from around the world.",
   "5 stars from over 5,000 classes taught to students worldwide",
 ];
 
@@ -135,19 +136,51 @@ export const levels = [
 export const childrenPillars = [
   {
     title: "Dedicated Staff",
-    body: "Every Teacher at US English Teachers is dedicated to education. All of our Teachers pass extensive training, hold a Bachelor Degree and have years of experience teaching English from young ones to teenagers.",
+    body: "Every teacher at US English Teachers is dedicated to education. All of our teachers pass extensive training, hold a bachelor’s degree, and have years of teaching experience. Our English teachers are US-based; our native-speaking Spanish and French teachers may be based elsewhere in the world.",
   },
   {
     title: "Curriculum",
-    body: "Unlike other online schools, we offer private 1 on 1 classes. Each class is customized to your child's needs and interests. Goals can be set right from the start and bi-yearly check ups are done to ensure your child is reaching his or her goals. Our classes focus in the following areas: listening, speaking, reading and writing English.",
+    body: "Unlike other online schools, we offer private one-on-one classes. Each class is customized to your child’s needs and interests. Goals can be set right from the start, with bi-yearly checkups to ensure your child is reaching those goals. Our classes focus on listening, speaking, reading, and writing in English, Spanish, or French.",
   },
   {
     title: "Philosophy",
-    body: "Years of returning students speak for itself. Children who learn English from US English Teachers love the learning experience. Our Teachers make learning fun and interactive!",
+    body: "Years of returning students speak for themselves. Children who learn languages with US English Teachers love the learning experience. Our teachers make learning fun and interactive, helping children excel in language learning and comprehension.",
   },
 ];
 
 export type Plan = { tier: string; detail: string; price: string };
+
+export const childrenPage = {
+  title: "Language Classes for Children — US English Teachers",
+  description: "Private online English, Spanish, and French classes for ages 5–18 with trained, native-speaking teachers.",
+  passion: "Our passion is",
+  teaching: "teaching.",
+  enroll: "Enroll today",
+  trial: "Free trial class",
+  offering: "Private one-on-one English, Spanish, or French classes for your child.",
+  why: "Why enroll with us?",
+  customized: "Customized classes,",
+  forChild: "just for your child",
+  languages: "English · Spanish · French",
+  level: "A level for",
+  everyLearner: "every learner",
+  fromHome: "Learn languages",
+  fromHomeEm: "from home!",
+  nativeTeachers: "Private one-on-one · Native-speaking teachers",
+  more: "Find out more",
+  reviews: "See parent reviews",
+  worldwide: "A worldwide classroom",
+  countries: "Students taught are from",
+  countriesEm: "these countries",
+  plans: "Plan details",
+  prices: "English class packages · All prices are in USD.",
+  packages: "Private class",
+  packagesEm: "packages",
+  signup: "Sign up!",
+  meet: "Meet a teacher",
+  teacherIntro: "Meet Teacher Jacquelyn with",
+  school: "US English Teachers!",
+};
 
 export const childrenPlans: Plan[] = [
   { tier: "Silver", detail: "3 × 25 minute classes", price: "$65" },

@@ -63,7 +63,7 @@ export function PageHero({ eyebrow, title, sub, image, alt, children }: { eyebro
   );
 }
 
-export function HeroVideo({ children }: { children: ReactNode }) {
+export function HeroVideo({ children, src = "/media/hero-lessons.mp4", mobileSrc = "/media/hero-lessons-mobile.mp4", poster = "/media/hero-lessons-poster.jpg" }: { children?: ReactNode; src?: string; mobileSrc?: string; poster?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
 
@@ -94,7 +94,7 @@ export function HeroVideo({ children }: { children: ReactNode }) {
         ref={ref}
         data-testid="hero-video"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-top"
-        poster="/media/hero-lessons-poster.jpg"
+        poster={poster}
         autoPlay
         muted
         loop
@@ -102,8 +102,8 @@ export function HeroVideo({ children }: { children: ReactNode }) {
         preload="auto"
         aria-hidden="true"
       >
-        <source src="/media/hero-lessons-mobile.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
-        <source src="/media/hero-lessons.mp4" type="video/mp4" />
+        <source src={mobileSrc} type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
+        <source src={src} type="video/mp4" />
       </video>
       <div className="mx-auto w-full max-w-6xl px-5 pb-6 sm:px-8 md:pb-10">{children}</div>
       <button
