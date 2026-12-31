@@ -36,25 +36,9 @@ function Index() {
   return (
     <SiteLayout overlay>
       <HeroVideo>
-        <div className="grid gap-4 pr-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10">
-          <div>
-            <p className="eyebrow mb-2 text-lavender">Open Enrollment — Accepting New Students Now!</p>
-            <h1 className="text-3xl leading-[1.05] sm:text-4xl lg:text-5xl">
-              Welcome to <em className="text-lavender">US English Teachers!</em>
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed opacity-90 sm:text-base">
-              We offer private personalized online 1 to 1 English classes for adults and children.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            <Link to="/children" className={btn.light}>
-              Classes for children
-            </Link>
-            <Link to="/adults" className={btn.ghostLight}>
-              Classes for adults
-            </Link>
-          </div>
-        </div>
+        <h1 className="media-text max-w-3xl pr-12 text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">
+          Welcome to <em>US English Teachers.</em>
+        </h1>
       </HeroVideo>
 
       <Section className="bg-wash">

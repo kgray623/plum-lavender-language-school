@@ -25,8 +25,8 @@ const navEs = [
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-base italic text-primary-foreground">
-        us
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-lilac font-sans text-[11px] font-bold tracking-wider text-foreground">
+        USET
       </span>
       <span className="font-display text-lg leading-none">
         US English <span className="italic opacity-80">Teachers</span>
@@ -45,7 +45,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
       <header
         className={cn(
           "inset-x-0 top-0 z-40",
-          overlay ? "absolute text-on-media" : "sticky border-b border-border bg-background/85 text-foreground backdrop-blur-md",
+          overlay ? "media-text absolute text-on-media" : "sticky border-b border-border bg-background/85 text-foreground backdrop-blur-md",
         )}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">

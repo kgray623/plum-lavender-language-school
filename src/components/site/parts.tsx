@@ -103,7 +103,6 @@ export function HeroVideo({ children }: { children: ReactNode }) {
         <source src="/media/hero-lessons-mobile.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
         <source src="/media/hero-lessons.mp4" type="video/mp4" />
       </video>
-      <div className="hero-scrim absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-6xl px-5 pb-6 sm:px-8 md:pb-10">{children}</div>
       <button
         type="button"
