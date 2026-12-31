@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site structure
+- All page copy lives in `src/lib/content.ts` (English) and `src/lib/content-es.ts` (Spanish); routes only arrange it. Why: the owner's wording must stay intact and easy to edit in one place.
+- Shared page chrome and section pieces live in `src/components/site/`; every route wraps its content in `<SiteLayout>`. Why: English and Spanish pages share one look.

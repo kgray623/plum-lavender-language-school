@@ -1,0 +1,186 @@
+// All English copy for US English Teachers, taken from usenglishteachers.com.
+export const contact = {
+  phone: "402-885-4880",
+  phoneHref: "tel:+14028854880",
+  email: "usenglishteachers123@gmail.com",
+  hours: [
+    { days: "Monday – Friday", time: "8:00am – 8:00pm CST" },
+    { days: "Saturday – Sunday", time: "Closed" },
+  ],
+};
+
+export const signup = {
+  children: "https://children.usenglishteachers.com/checkout",
+  adults: "https://adults.usenglishteachers.com/signup",
+  ninos: "https://espanol.usenglishteachers.com/registrarse",
+  adultas: "https://adultas.usenglishteachers.com/registrarse",
+};
+
+export const videos = {
+  home: "BXxPeOIEWsI",
+  children: "79Y0OGQ8mpE",
+  adults: "oaMKti7yClw",
+  parentReviews: ["T-4hoRTo4w8", "k2m2g3U0KIQ", "UtRtSQtCLjw", "qjCmgOpxOaQ"],
+};
+
+export const focusAreas = ["Reading", "Listening", "Pronunciation", "Grammar", "Speaking"];
+
+export const classLengths = [
+  { minutes: "25", label: "25 minute private English class" },
+  { minutes: "40", label: "40 minute private English class" },
+  { minutes: "55", label: "55 minute private English class" },
+];
+
+export const packageIncludes = [
+  "A private and personalized English class via Zoom with a trained Teacher",
+  "A detailed class report of what the student learned",
+  "A recording of the class",
+  "Homework can be assigned if requested",
+];
+
+export const homeFeatures = [
+  {
+    title: "Personalized classes",
+    body: "Each class is personalized to the needs and the goals of each student. We want to see you reach your English goals!",
+  },
+  {
+    title: "Areas of Focus",
+    body: "Our classes focus on: reading, listening, pronunciation, grammar and speaking.",
+  },
+  {
+    title: "What's Included?",
+    body: "Each class includes: a private and personalized English class via zoom with a trained Teacher, a detailed class report of what the student learned, a recording of the class, and homework can be assigned if requested.",
+  },
+];
+
+export const teacher = {
+  name: "Jacquelyn",
+  paragraphs: [
+    "Jacquelyn is a special teacher that knows how to motivate and guide her students for lifelong success. She uses a variety of skills and techniques to help her students to succeed quickly.",
+    "She holds a Bachelor's Degree and has taught over 5,000 classes to students from over 20 countries. After just one class with her you will see why our students love learning from Teacher Jacquelyn.",
+  ],
+};
+
+export type Quote = { quote: string; name?: string };
+
+export const homeTestimonials: Quote[] = [
+  {
+    quote: "This is a Teacher worthy of booking. My child loves learning English with you! She is very happy to learn with her.",
+    name: "Elena",
+  },
+  {
+    quote: "Really happy to meet Jacquelyn. Very funny lesson. Federico was very happy about the conversation and the time was really well spent. She's professional and a very good teacher.",
+    name: "Barten",
+  },
+  { quote: "You are the best Teacher ever. Victor loves to learn with you so much!", name: "Tahia" },
+  {
+    quote: "I want you to know that you are an excellent English Teacher. We are so happy with your classes. I want to continue!!! I know that with you I will learn English very quickly.",
+    name: "Diana",
+  },
+];
+
+export const adultTestimonials: Quote[] = [
+  {
+    quote: "I want to thank Jacquelyn for her excellent work in my English classes during these few last months. I have learned so much and it has helped me to speak, read and write so much better since moving to the USA. I am accomplishing one of my goals, which is to start working now that I know how to speak more English. These classes have helped me to acclimate to life in the USA.",
+    name: "Lupe",
+  },
+  {
+    quote: "In the last 9 months with Teacher Jacquelyn we have worked on my confidence to speak and write in English. Those skills have allowed me to start to look for a professional path in The United States. I learned different topics such as Grammar tense, past, present perfect and present continuous, future, the use of idioms in contexts like food and daily conversations, and phrasal verbs. In addition, I have been improving my pronunciation, in particular in words that begin with S, Y, and that contain TH, and CH sounds. Teacher Jacquelyn helped me to fix my resume, LinkedIn profile and even supported me in writing emails and applying for open positions.",
+    name: "Sandra",
+  },
+  { quote: "Thank you for your perfect lessons. I love them. You are a perfect Teacher.", name: "Didi, 38" },
+  {
+    quote: "I want you to know that you are an excellent English Teacher. We are so happy with your classes. I want to continue!!! I know that with you I will learn English very quickly.",
+    name: "Diana, 26",
+  },
+];
+
+export const faqs = [
+  {
+    q: "What levels are the English classes?",
+    a: "We adapt each class to the personalized need of each student. We can start with the very basics or we offer advanced English classes.",
+  },
+  {
+    q: "How many classes should I take a week?",
+    a: "It really depends on your goals and how quickly you would like to progress. If you would like to progress the quickest then we recommend 3 classes per week, however it is up to you. Most of our students take 1-4 classes per week.",
+  },
+  {
+    q: "Do I have to meet in person?",
+    a: "All of our classes are held on zoom 1 on 1 with a trained Teacher.",
+  },
+  {
+    q: "How do I sign up myself or my child?",
+    a: "Please click on the button at the top of the page for classes for children or adult women. Once you have paid for your first classes then we will email you to schedule your first class and you will be provided with all of the instructions that you will need.",
+  },
+];
+
+export const countries = ["China", "France", "Portugal", "Saudi Arabia", "Czech Republic", "Mexico", "Brazil", "Japan", "Korea", "…and more!"];
+
+export const whyEnroll = [
+  "US English Teachers offer private online customized classes for your child!",
+  "All Teachers are from the U.S.A. and hold a Bachelor Degree",
+  "5 stars from over 5,000 classes taught to students worldwide",
+];
+
+export const levels = [
+  { name: "Seedling", note: "For New Learners" },
+  { name: "Sprout", note: "For Beginner Learners" },
+  { name: "Bud", note: "For Intermediate Students" },
+  { name: "Palm", note: "For Advanced Students" },
+];
+
+export const childrenPillars = [
+  {
+    title: "Dedicated Staff",
+    body: "Every Teacher at US English Teachers is dedicated to education. All of our Teachers pass extensive training, hold a Bachelor Degree and have years of experience teaching English from young ones to teenagers.",
+  },
+  {
+    title: "Curriculum",
+    body: "Unlike other online schools, we offer private 1 on 1 classes. Each class is customized to your child's needs and interests. Goals can be set right from the start and bi-yearly check ups are done to ensure your child is reaching his or her goals. Our classes focus in the following areas: listening, speaking, reading and writing English.",
+  },
+  {
+    title: "Philosophy",
+    body: "Years of returning students speak for itself. Children who learn English from US English Teachers love the learning experience. Our Teachers make learning fun and interactive!",
+  },
+];
+
+export type Plan = { tier: string; detail: string; price: string };
+
+export const childrenPlans: Plan[] = [
+  { tier: "Silver", detail: "3 × 25 minute classes", price: "$65" },
+  { tier: "Silver", detail: "5 × 25 minute classes", price: "$100" },
+  { tier: "Gold", detail: "3 × 40 minute classes", price: "$95" },
+  { tier: "Gold", detail: "5 × 40 minute classes", price: "$150" },
+  { tier: "Platinum", detail: "3 × 55 minute classes", price: "$125" },
+  { tier: "Platinum", detail: "5 × 55 minute classes", price: "$200" },
+];
+
+export const adultPlans: Plan[] = [
+  { tier: "Silver Package", detail: "3 × 25 minute classes", price: "$75" },
+  { tier: "Gold Package", detail: "5 × 25 minute classes", price: "$125" },
+  { tier: "Platinum Package", detail: "3 × 55 minute classes", price: "$135" },
+  { tier: "Premium Package", detail: "5 × 55 minute classes", price: "$225" },
+  { tier: "Diamond Package for Business English", detail: "5 × 55 minute classes", price: "$315" },
+];
+
+export const adultsCopy = {
+  intro: [
+    "Every Teacher at US English Teachers is dedicated to education. All of our Teachers pass extensive training, hold a Bachelor Degree and have years of experience teaching English.",
+    "We only offer private classes to adults from around the world.",
+  ],
+  pillars: [
+    "Unlike other online schools, we offer private 1 on 1 classes. Each class is customized to meet your English goals. These goals can be set right from the start to ensure that you are achieving these. Our classes focus in the following areas: listening, speaking, reading and writing English.",
+    "Years of returning students speak for itself. Students who learn English from US English Teachers love the learning experience. Our Teachers make learning fun and interactive!",
+    "We offer private 1 on 1 classes to adults from around the world.",
+  ],
+  group: [
+    "Do you have a group of 2-4 friends that would like to learn English together at the same day and time? We offer a group discount!",
+    "To receive the group discount each person in your group has to pay and receive confirmation for your group.",
+  ],
+};
+
+export const freeTrial = {
+  eyebrow: "Limited time offer",
+  title: "1 FREE 10 minute trial Class for new students",
+  body: "Would you like to see why our students love us? Sign up for 1 free 10 minute trial class. In this free personalized class, we will show your child just how much fun they can have learning English with US English Teachers! We will also grade the English level of your child to best help them to achieve their goals in speaking, reading, writing and listening. This offer is only for new students.",
+};

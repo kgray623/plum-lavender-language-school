@@ -1,0 +1,102 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+import adultImg from "@/assets/lesson-adult.jpg";
+import businessImg from "@/assets/lesson-business.jpg";
+import { Em, Heading, PageHero, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { adultPlans, adultTestimonials, adultsCopy, contact, signup, videos } from "@/lib/content";
+
+export const Route = createFileRoute("/adults")({
+  head: () => ({
+    meta: [
+      { title: "English Classes for Adults — US English Teachers" },
+      { name: "description", content: "Private 1 on 1 online English classes for adult students from around the world. 5 stars from over 5,000 classes taught." },
+      { property: "og:title", content: "English Classes for Adults — US English Teachers" },
+      { property: "og:description", content: "Private 1 on 1 online English classes for adult students from around the world. 5 stars from over 5,000 classes taught." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Page,
+});
+
+function Page() {
+  return (
+    <SiteLayout>
+      <PageHero eyebrow="5 stars from over 5,000 classes taught" title={<>Private 1 on 1 English classes for <Em>adult students</Em></>} sub={adultsCopy.intro[0]} image={adultImg} alt="An adult student talking with her teacher during an online lesson">
+        <a href={signup.adults} target="_blank" rel="noreferrer" className={btn.primary}>
+          Sign Up Today
+        </a>
+        <a href={`mailto:${contact.email}`} className={btn.outline}>
+          Contact Us Today!
+        </a>
+        <Link to="/testimonials" className={btn.outline}>
+          Read Testimonials
+        </Link>
+      </PageHero>
+
+      <Section>
+        <div className="grid items-center gap-14 md:grid-cols-2">
+          <div>
+            <Heading eyebrow="Dedicated Staff · Philosophy · Professional Service">
+              Classes built around <Em>your goals</Em>
+            </Heading>
+            <p className="mt-5 text-lg font-medium">{adultsCopy.intro[1]}</p>
+            {adultsCopy.pillars.map((p) => (
+              <p key={p} className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                {p}
+              </p>
+            ))}
+            <a href={signup.adults} target="_blank" rel="noreferrer" className={`${btn.primary} mt-8`}>
+              Sign Up Now!
+            </a>
+          </div>
+          <img src={businessImg} alt="A business professional practicing with his teacher during an online lesson" loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
+        </div>
+      </Section>
+
+      <Section tone="soft">
+        <div className="grid items-center gap-14 md:grid-cols-2">
+          <YouTube id={videos.adults} title="Meet Teacher Jacquelyn with US English Teachers" />
+          <div>
+            <Heading eyebrow="Meet a Teacher">
+              Meet Teacher Jacquelyn with <Em>US English Teachers</Em>
+            </Heading>
+            <a href={`mailto:${contact.email}`} className={`${btn.outline} mt-8`}>
+              Contact Us Today!
+            </a>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="plans">
+        <Heading center eyebrow="Pricing plans" sub="5 plans available to help you achieve your English goals!">
+          You Can Succeed with <Em>US English Teachers!</Em>
+        </Heading>
+        <p className="mx-auto mt-4 max-w-xl text-center text-muted-foreground">We offer private 1 on 1 English classes to adult students from around the world</p>
+        <div className="mt-12">
+          <PlanGrid plans={adultPlans} href={signup.adults} cta="Enroll Today!" />
+        </div>
+        <div className="mt-10 rounded-[1.75rem] bg-secondary p-8 md:p-10">
+          <p className="eyebrow text-primary">Group discount</p>
+          {adultsCopy.group.map((g) => (
+            <p key={g} className="mt-3 text-lg leading-relaxed">
+              {g}
+            </p>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="soft">
+        <Heading center eyebrow="Testimonials">
+          What people <Em>say</Em>
+        </Heading>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {adultTestimonials.map((q) => (
+            <QuoteCard key={q.name} q={q} />
+          ))}
+        </div>
+      </Section>
+    </SiteLayout>
+  );
+}

@@ -1,0 +1,136 @@
+import { Link } from "@tanstack/react-router";
+import { Mail, Menu, Phone } from "lucide-react";
+import type { ReactNode } from "react";
+
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { contact } from "@/lib/content";
+import { horario } from "@/lib/content-es";
+import { cn } from "@/lib/utils";
+
+type Lang = "en" | "es";
+
+const navEn = [
+  { to: "/children", label: "Children" },
+  { to: "/adults", label: "Adults" },
+  { to: "/testimonials", label: "Testimonials" },
+  { to: "/free-trial", label: "Free Trial" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+const navEs = [
+  { to: "/es", label: "Niños y adolescentes" },
+  { to: "/es/adultas", label: "Adultas" },
+] as const;
+
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <span className={cn("flex items-center gap-2.5", className)}>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-base italic text-primary-foreground">
+        us
+      </span>
+      <span className="font-display text-lg leading-none">
+        US English <span className="italic opacity-80">Teachers</span>
+      </span>
+    </span>
+  );
+}
+
+export function SiteLayout({ children, lang = "en", overlay = false }: { children: ReactNode; lang?: Lang; overlay?: boolean }) {
+  const nav = lang === "es" ? navEs : navEn;
+  const enroll = lang === "es" ? { to: "/es" as const, hash: "paquetes", label: "Registrarse" } : { to: "/enroll" as const, hash: undefined, label: "Enroll" };
+  const other = lang === "es" ? { to: "/" as const, label: "English" } : { to: "/es" as const, label: "Español" };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <header
+        className={cn(
+          "inset-x-0 top-0 z-40",
+          overlay ? "absolute text-on-media" : "sticky border-b border-border bg-background/85 text-foreground backdrop-blur-md",
+        )}
+      >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+          <Link to={lang === "es" ? "/es" : "/"} aria-label="US English Teachers">
+            <Wordmark />
+          </Link>
+          <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">
+            {nav.map((n) => (
+              <Link key={n.to} to={n.to} className="opacity-85 transition-opacity hover:opacity-100" activeProps={{ className: "opacity-100 underline underline-offset-8" }} activeOptions={{ exact: true }}>
+                {n.label}
+              </Link>
+            ))}
+            <Link to={other.to} className="opacity-85 hover:opacity-100">
+              {other.label}
+            </Link>
+            <Link
+              to={enroll.to}
+              {...(enroll.hash ? { hash: enroll.hash } : {})}
+              className={cn(
+                "rounded-full px-5 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5",
+                overlay ? "bg-on-media text-primary" : "bg-primary text-primary-foreground",
+              )}
+            >
+              {enroll.label}
+            </Link>
+          </nav>
+          <Sheet>
+            <SheetTrigger aria-label="Menu" className="flex h-10 w-10 items-center justify-center rounded-full lg:hidden">
+              <Menu className="h-6 w-6" />
+            </SheetTrigger>
+            <SheetContent side="right" className="bg-background text-foreground">
+              <SheetTitle className="font-display text-xl">US English Teachers</SheetTitle>
+              <div className="mt-6 flex flex-col gap-1 px-4 text-lg">
+                {nav.map((n) => (
+                  <Link key={n.to} to={n.to} className="rounded-xl px-3 py-3 hover:bg-secondary">
+                    {n.label}
+                  </Link>
+                ))}
+                <Link to={other.to} className="rounded-xl px-3 py-3 hover:bg-secondary">
+                  {other.label}
+                </Link>
+                <Link to={enroll.to} {...(enroll.hash ? { hash: enroll.hash } : {})} className="mt-4 rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground">
+                  {enroll.label}
+                </Link>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </header>
+
+      <main className="flex-1">{children}</main>
+
+      <footer className="bg-plum-deep text-on-media">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-3">
+          <div>
+            <Wordmark />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed opacity-75">
+              {lang === "es" ? "Clases privadas 1 a 1 en línea con profesores de EE. UU." : "Private Online 1 on 1 English Classes. Our passion is teaching."}
+            </p>
+          </div>
+          <div>
+            <h3 className="eyebrow font-sans opacity-70">{lang === "es" ? "Horario" : "Hours"}</h3>
+            <dl className="mt-4 space-y-2 text-sm">
+              {(lang === "es" ? horario : contact.hours).map((h) => (
+                <div key={h.days} className="flex justify-between gap-6 border-b border-on-media/15 pb-2">
+                  <dt>{h.days}</dt>
+                  <dd className="opacity-80">{h.time}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3 className="eyebrow font-sans opacity-70">{lang === "es" ? "Contáctenos" : "Contact us today"}</h3>
+            <div className="mt-4 space-y-3 text-sm">
+              <a href={contact.phoneHref} className="flex items-center gap-3 hover:underline">
+                <Phone className="h-4 w-4 shrink-0" /> {contact.phone}
+              </a>
+              <a href={`mailto:${contact.email}`} className="flex items-center gap-3 break-all hover:underline">
+                <Mail className="h-4 w-4 shrink-0" /> {contact.email}
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-on-media/15 py-6 text-center text-xs opacity-60">© {new Date().getFullYear()} US English Teachers</div>
+      </footer>
+    </div>
+  );
+}

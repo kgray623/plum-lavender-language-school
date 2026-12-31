@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdultsRouteImport } from './routes/adults'
+import { Route as ChildrenRouteImport } from './routes/children'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EnrollRouteImport } from './routes/enroll'
+import { Route as FreeTrialRouteImport } from './routes/free-trial'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as EsIndexRouteImport } from './routes/es/index'
+import { Route as EsAdultasRouteImport } from './routes/es/adultas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdultsRoute = AdultsRouteImport.update({
+  id: '/adults',
+  path: '/adults',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChildrenRoute = ChildrenRouteImport.update({
+  id: '/children',
+  path: '/children',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnrollRoute = EnrollRouteImport.update({
+  id: '/enroll',
+  path: '/enroll',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeTrialRoute = FreeTrialRouteImport.update({
+  id: '/free-trial',
+  path: '/free-trial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsIndexRoute = EsIndexRouteImport.update({
+  id: '/es/',
+  path: '/es/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsAdultasRoute = EsAdultasRouteImport.update({
+  id: '/es/adultas',
+  path: '/es/adultas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adults': typeof AdultsRoute
+  '/children': typeof ChildrenRoute
+  '/contact': typeof ContactRoute
+  '/enroll': typeof EnrollRoute
+  '/free-trial': typeof FreeTrialRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/es/adultas': typeof EsAdultasRoute
+  '/es/': typeof EsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adults': typeof AdultsRoute
+  '/children': typeof ChildrenRoute
+  '/contact': typeof ContactRoute
+  '/enroll': typeof EnrollRoute
+  '/free-trial': typeof FreeTrialRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/es/adultas': typeof EsAdultasRoute
+  '/es': typeof EsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adults': typeof AdultsRoute
+  '/children': typeof ChildrenRoute
+  '/contact': typeof ContactRoute
+  '/enroll': typeof EnrollRoute
+  '/free-trial': typeof FreeTrialRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/es/adultas': typeof EsAdultasRoute
+  '/es/': typeof EsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/adults'
+    | '/children'
+    | '/contact'
+    | '/enroll'
+    | '/free-trial'
+    | '/testimonials'
+    | '/es/adultas'
+    | '/es/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/adults'
+    | '/children'
+    | '/contact'
+    | '/enroll'
+    | '/free-trial'
+    | '/testimonials'
+    | '/es/adultas'
+    | '/es'
+  id:
+    | '__root__'
+    | '/'
+    | '/adults'
+    | '/children'
+    | '/contact'
+    | '/enroll'
+    | '/free-trial'
+    | '/testimonials'
+    | '/es/adultas'
+    | '/es/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdultsRoute: typeof AdultsRoute
+  ChildrenRoute: typeof ChildrenRoute
+  ContactRoute: typeof ContactRoute
+  EnrollRoute: typeof EnrollRoute
+  FreeTrialRoute: typeof FreeTrialRoute
+  TestimonialsRoute: typeof TestimonialsRoute
+  EsAdultasRoute: typeof EsAdultasRoute
+  EsIndexRoute: typeof EsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/adults': {
+      id: '/adults'
+      path: '/adults'
+      fullPath: '/adults'
+      preLoaderRoute: typeof AdultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/children': {
+      id: '/children'
+      path: '/children'
+      fullPath: '/children'
+      preLoaderRoute: typeof ChildrenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enroll': {
+      id: '/enroll'
+      path: '/enroll'
+      fullPath: '/enroll'
+      preLoaderRoute: typeof EnrollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-trial': {
+      id: '/free-trial'
+      path: '/free-trial'
+      fullPath: '/free-trial'
+      preLoaderRoute: typeof FreeTrialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/': {
+      id: '/es/'
+      path: '/es'
+      fullPath: '/es/'
+      preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/adultas': {
+      id: '/es/adultas'
+      path: '/es/adultas'
+      fullPath: '/es/adultas'
+      preLoaderRoute: typeof EsAdultasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdultsRoute: AdultsRoute,
+  ChildrenRoute: ChildrenRoute,
+  ContactRoute: ContactRoute,
+  EnrollRoute: EnrollRoute,
+  FreeTrialRoute: FreeTrialRoute,
+  TestimonialsRoute: TestimonialsRoute,
+  EsAdultasRoute: EsAdultasRoute,
+  EsIndexRoute: EsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
