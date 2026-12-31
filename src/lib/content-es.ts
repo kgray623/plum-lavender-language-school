@@ -2,7 +2,7 @@
 import type { Plan, Quote } from "./content";
 
 export const horario = [
-  { days: "Lunes – Viernes", time: "8:00am – 8:00pm CST" },
+  { days: "Lunes – Viernes", time: "9:00 a.m. – 9:00 p.m. CST" },
   { days: "Sábado – Domingo", time: "Cerrado" },
 ];
 

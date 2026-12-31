@@ -9,9 +9,9 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact Us — US English Teachers" },
-      { name: "description", content: "Email or call US English Teachers. Monday to Friday, 8:00am to 8:00pm CST." },
+      { name: "description", content: `Email or call US English Teachers. Monday to Friday, ${contact.hours[0]?.time}.` },
       { property: "og:title", content: "Contact Us — US English Teachers" },
-      { property: "og:description", content: "Email or call US English Teachers. Monday to Friday, 8:00am to 8:00pm CST." },
+      { property: "og:description", content: `Email or call US English Teachers. Monday to Friday, ${contact.hours[0]?.time}.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -42,7 +42,7 @@ function Page() {
               </p>
               <dl className="mt-4 space-y-3">
                 {contact.hours.map((h) => (
-                  <div key={h.days} className="flex justify-between gap-6 border-b border-border pb-3 last:border-0 last:pb-0">
+                  <div key={h.days} className="flex flex-col justify-between gap-1 border-b border-border pb-3 last:border-0 last:pb-0 sm:flex-row sm:gap-6">
                     <dt className="font-medium">{h.days}</dt>
                     <dd className="text-muted-foreground">{h.time}</dd>
                   </div>

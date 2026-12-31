@@ -110,7 +110,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             <h3 className="eyebrow font-sans opacity-70">{lang === "es" ? "Horario" : "Hours"}</h3>
             <dl className="mt-4 space-y-2 text-sm">
               {(lang === "es" ? horario : contact.hours).map((h) => (
-                <div key={h.days} className="flex justify-between gap-6 border-b border-on-media/15 pb-2">
+                <div key={h.days} className="flex justify-between gap-3 border-b border-on-media/15 pb-2">
                   <dt>{h.days}</dt>
                   <dd className="opacity-80">{h.time}</dd>
                 </div>

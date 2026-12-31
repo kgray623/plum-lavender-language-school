@@ -4,7 +4,7 @@ export const contact = {
   phoneHref: "tel:+14028854880",
   email: "usenglishteachers123@gmail.com",
   hours: [
-    { days: "Monday – Friday", time: "8:00am – 8:00pm CST" },
+    { days: "Monday – Friday", time: "9:00 a.m. – 9:00 p.m. CST" },
     { days: "Saturday – Sunday", time: "Closed" },
   ],
 };
