@@ -28,12 +28,12 @@ function Page() {
       <HeroVideo src={lessonVideo.url} mobileSrc={portraitVideo.url} poster={lessonPoster.url} />
 
       <Section className="text-center">
-        <Heading as="h1" center>
+        <Heading yellowAccent as="h1" center>
           {adultas.opening.passion} <Em>{adultas.opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a href={signup.adultas} target="_blank" rel="noreferrer" className={btn.primary}>{adultas.opening.enroll}</a>
-          <a href={`mailto:${contact.email}`} className={btn.outline}>{adultas.opening.contact}</a>
+          <a href={`mailto:${contact.email}`} className={btn.sunshine}>{adultas.opening.contact}</a>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{adultas.intro[1]}</p>
       </Section>
@@ -41,7 +41,7 @@ function Page() {
       <Section>
         <div className="grid items-center gap-14 md:grid-cols-2">
           <div>
-            <Heading eyebrow="Personal Dedicado · Filosofía · Servicio Profesional">
+            <Heading yellowAccent eyebrow="Personal Dedicado · Filosofía · Servicio Profesional">
               Clases privadas <Em>1 a 1</Em>
             </Heading>
             <p className="mt-5 text-lg font-medium">{adultas.intro[0]}</p>
@@ -59,11 +59,11 @@ function Page() {
       </Section>
 
       <Section tone="soft" id="paquetes">
-        <Heading center eyebrow="Clases Privadas (USD)" sub="Ofrecemos clases privadas 1 a 1 a mujeres adultas de todo el mundo">
+        <Heading yellowAccent center eyebrow="Clases Privadas (USD)" sub="Ofrecemos clases privadas 1 a 1 a mujeres adultas de todo el mundo">
           Paquetes para <Em>adultas</Em>
         </Heading>
         <div className="mt-12">
-          <PlanGrid plans={adultas.paquetes} href={signup.adultas} cta="¡Registrarse!" />
+          <PlanGrid yellowAccent plans={adultas.paquetes} href={signup.adultas} cta="¡Registrarse!" />
         </div>
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">{adultas.politica}</p>
       </Section>
@@ -71,8 +71,8 @@ function Page() {
       <Section>
         <div className="grid gap-8 md:grid-cols-2">
           <QuoteCard q={{ quote: adultas.testimonio }} />
-          <div className="rounded-[1.75rem] bg-secondary p-8 shadow-soft">
-            <p className="eyebrow text-primary">Descuento de grupo</p>
+          <div className="rounded-[1.75rem] border-t-4 border-sunshine bg-secondary p-8 shadow-soft">
+            <p className="eyebrow inline-block rounded-full bg-sunshine px-4 py-2 text-sunshine-foreground">Descuento de grupo</p>
             {adultas.grupo.map((g) => (
               <p key={g} className="mt-3 text-lg leading-relaxed">
                 {g}

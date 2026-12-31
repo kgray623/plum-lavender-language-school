@@ -6,3 +6,6 @@
 - Homepage hero: "Private 1-on-1 online classes." under the welcome line and no "open enrollment" wording — verified live on phone (360x631).
 
 - Adults and Spanish adults pages: diverse adult lesson video, matching children’s opening, preserved packages and group discount — verified on phone (360×631) and desktop (1280×1800), including pause/play and reduced motion. Preview only; not yet published.
+
+- Adults-page yellow accents: verified on English and Spanish routes at 360×631 and 1280×1800; videos, copy, prices and checkout links preserved. Preview only.
+- Business English lookup: confirmed existing Diamond package (5 × 55 minutes, $315); dedicated page awaits owner’s request and scope.
