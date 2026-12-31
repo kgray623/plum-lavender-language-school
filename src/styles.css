@@ -38,6 +38,9 @@
   --color-lilac: var(--lilac);
   --color-lavender: var(--lavender);
   --color-on-media: var(--on-media);
+  --color-sunshine: var(--sunshine);
+  --color-sunshine-foreground: var(--sunshine-foreground);
+  --color-star: var(--star);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -105,9 +108,12 @@
   --lilac: oklch(0.8 0.09 305);
   --lavender: oklch(0.9 0.05 300);
   --on-media: oklch(0.99 0.008 320);
+  --sunshine: oklch(0.9 0.18 95);
+  --sunshine-foreground: oklch(0.27 0.075 305);
+  --star: oklch(0.73 0.16 85);
   --gradient-wash: radial-gradient(60rem 30rem at 0% 0%, oklch(0.92 0.06 295 / 0.9), transparent 70%),
     radial-gradient(50rem 28rem at 100% 10%, oklch(0.93 0.06 345 / 0.7), transparent 70%);
-  --shadow-soft: 0 30px 60px -30px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-soft: 0 8px 18px -7px color-mix(in oklab, var(--primary) 24%, transparent), 0 22px 40px -18px color-mix(in oklab, var(--primary) 32%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -125,6 +131,9 @@
 
 .dark {
   color-scheme: dark;
+  --sunshine: oklch(0.9 0.18 95);
+  --sunshine-foreground: oklch(0.27 0.075 305);
+  --star: oklch(0.84 0.16 90);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);

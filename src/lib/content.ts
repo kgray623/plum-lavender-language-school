@@ -109,10 +109,13 @@ export const faqs = [
     a: "All of our classes are held on zoom 1 on 1 with a trained Teacher.",
   },
   {
-    q: "How do I sign up myself or my child?",
-    a: "Please click on the button at the top of the page for classes for children or adult women. Once you have paid for your first classes then we will email you to schedule your first class and you will be provided with all of the instructions that you will need.",
+    q: "How do I enroll myself or my child?",
+    a: "Choose children’s classes or adult and business classes below to view your options and enroll. With the current enrollment process, once you have paid for your first classes, we will email you to schedule your first class and provide all the instructions you need.",
+    enrollment: true,
   },
 ];
+
+export const enrollmentLinks = { children: "Classes for children", adults: "Adult & business classes" };
 
 export const countries = ["China", "France", "Portugal", "Saudi Arabia", "Czech Republic", "Mexico", "Brazil", "Japan", "Korea", "…and more!"];
 

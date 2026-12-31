@@ -6,7 +6,7 @@ import teacherImg from "@/assets/lesson-teacher.jpg";
 import { Chips, CheckList, Em, Heading, HeroVideo, Pillars, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { classLengths, contact, countries, faqs, focusAreas, homeFeatures, homeTestimonials, packageIncludes, teacher, videos } from "@/lib/content";
+import { classLengths, contact, countries, enrollmentLinks, faqs, focusAreas, homeFeatures, homeTestimonials, packageIncludes, teacher, videos } from "@/lib/content";
 
 const title = "US English Teachers — Private Online 1 to 1 English Classes";
 const description = "Private, personalized online 1 to 1 English classes for adults and children. Open enrollment — accepting new students now.";
@@ -41,55 +41,58 @@ function Index() {
         </h1>
       </HeroVideo>
 
-      <Section className="bg-wash">
-        <div className="grid gap-12 md:grid-cols-2 md:items-end">
+      <Section className="bg-wash pb-6 md:pb-16">
+        <div className="grid gap-7 text-center md:grid-cols-2 md:items-end md:gap-12 md:text-left">
           <Heading eyebrow="Private · Personalized · Online" sub="Our classes focus on: reading, listening, pronunciation, grammar and speaking.">
             One teacher. One student. <Em>Every class.</Em>
           </Heading>
           <div>
-            <Chips items={focusAreas} />
+            <div className="space-y-2.5" data-testid="focus-skills">
+              <Chips items={focusAreas.slice(0, 3)} compact className="justify-center md:justify-start" />
+              <Chips items={focusAreas.slice(3)} compact className="justify-center md:justify-start" />
+            </div>
             <p className="mt-6 text-muted-foreground">
               English is the heart of what we teach — and our teachers also offer <strong className="text-foreground">French</strong> and <strong className="text-foreground">Spanish</strong> lessons.
             </p>
           </div>
         </div>
-        <p className="mt-16 text-lg font-medium">Please choose below which classes you are interested in:</p>
+        <p className="mt-9 text-center text-lg font-medium md:mt-12 md:text-left">Please choose below which classes you are interested in:</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {paths.map((p) => (
             <Link key={p.to} to={p.to} className="group flex flex-col justify-between rounded-[1.75rem] border border-border bg-card p-7 shadow-soft transition-transform hover:-translate-y-1">
               <span className="eyebrow text-muted-foreground">{p.note}</span>
-              <span className="mt-10 flex items-end justify-between gap-3 font-display text-2xl leading-tight">
+              <span className="mt-5 flex items-end justify-between gap-3 font-display text-2xl leading-tight md:mt-10">
                 {p.label}
                 <ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           ))}
         </div>
-        <p className="mt-10 flex flex-wrap items-center gap-3 text-lg">
+        <p className="mt-7 flex flex-col items-center justify-center gap-3 text-center text-lg sm:flex-row md:mt-10">
           Contact us today at
-          <a href={contact.phoneHref} className={btn.outline}>
+          <a href={contact.phoneHref} className={btn.sunshine}>
             <Phone className="h-4 w-4" /> {contact.phone}
           </a>
         </p>
       </Section>
 
-      <Section>
-        <div className="grid items-center gap-14 md:grid-cols-2">
+      <Section className="pt-6 md:pt-16">
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
           <img src={childImg} alt="A young student waving to his teacher during an online lesson" loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
-          <div>
+          <div className="text-center md:text-left">
             <Heading eyebrow="Class lengths" sub="Learn English from the comfort of your home with a Teacher interested in helping you or your child learn English quickly!">
               Choose the class that <Em>fits you</Em>
             </Heading>
             <div className="mt-8 grid grid-cols-3 gap-3">
               {classLengths.map((c) => (
-                <div key={c.minutes} className="rounded-3xl bg-secondary p-5 text-center" title={c.label}>
+                <div key={c.minutes} className="rounded-3xl bg-secondary px-3 py-5 text-center shadow-soft sm:px-5" title={c.label}>
                   <p className="font-display text-4xl text-primary sm:text-5xl">{c.minutes}</p>
                   <p className="mt-1 text-xs leading-snug text-muted-foreground">minute private English class</p>
                 </div>
               ))}
             </div>
             <p className="mt-8 font-semibold">Each package includes:</p>
-            <CheckList items={packageIncludes} className="mt-4" />
+            <CheckList items={packageIncludes} className="mt-4 text-left" />
             <Link to="/enroll" className={`${btn.primary} mt-8`}>
               Get started <ArrowRight className="h-4 w-4" />
             </Link>
@@ -138,12 +141,12 @@ function Index() {
 
       <Section>
         <div className="grid items-center gap-14 md:grid-cols-2">
-          <div>
-            <Heading eyebrow="A worldwide classroom" sub="5 stars from over 5,000 classes taught to students worldwide.">
+          <div className="text-center">
+            <Heading center eyebrow="A worldwide classroom" sub="5 stars from over 5,000 classes taught to students worldwide.">
               Students taught are from <Em>these countries</Em>
             </Heading>
             <div className="mt-8">
-              <Chips items={countries} />
+              <Chips items={countries} className="justify-center" />
             </div>
           </div>
           <img src={teacherImg} alt="A teacher holding up a picture card during an online lesson" loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
@@ -159,7 +162,15 @@ function Index() {
             {faqs.map((f) => (
               <AccordionItem key={f.q} value={f.q} className="last:border-b-0">
                 <AccordionTrigger className="py-5 font-display text-lg">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-base leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+                <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                  {f.a}
+                  {f.enrollment && (
+                    <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                      <Link to="/children" className={btn.primary}>{enrollmentLinks.children}</Link>
+                      <Link to="/adults" className={btn.primary}>{enrollmentLinks.adults}</Link>
+                    </div>
+                  )}
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -174,7 +185,7 @@ function Index() {
           <Link to="/enroll" className={btn.light}>
             Get started
           </Link>
-          <a href={contact.phoneHref} className={btn.ghostLight}>
+          <a href={contact.phoneHref} className={btn.sunshine}>
             <Phone className="h-4 w-4" /> {contact.phone}
           </a>
         </div>

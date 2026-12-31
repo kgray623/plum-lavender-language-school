@@ -25,8 +25,8 @@ const navEs = [
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-lilac font-sans text-[11px] font-bold tracking-wider text-foreground">
-        USET
+      <span aria-label="USET" className="flex h-10 w-10 shrink-0 flex-col items-center justify-center bg-lilac font-sans text-[14px] font-bold leading-[1.05] tracking-wider text-foreground">
+        <span>US</span><span>ET</span>
       </span>
       <span className="font-display text-lg leading-none">
         US English <span className="italic opacity-80">Teachers</span>
@@ -120,7 +120,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
           <div>
             <h3 className="eyebrow font-sans opacity-70">{lang === "es" ? "Contáctenos" : "Contact us today"}</h3>
             <div className="mt-4 space-y-3 text-sm">
-              <a href={contact.phoneHref} className="flex items-center gap-3 hover:underline">
+              <a href={contact.phoneHref} className="inline-flex items-center justify-center gap-3 rounded-full bg-sunshine px-5 py-3 font-bold text-sunshine-foreground shadow-soft">
                 <Phone className="h-4 w-4 shrink-0" /> {contact.phone}
               </a>
               <a href={`mailto:${contact.email}`} className="flex items-center gap-3 break-all hover:underline">

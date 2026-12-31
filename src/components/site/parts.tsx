@@ -13,6 +13,8 @@ export const btn = {
     "inline-flex items-center justify-center gap-2 rounded-full bg-on-media px-6 py-3 text-sm font-semibold text-primary transition-transform hover:-translate-y-0.5",
   ghostLight:
     "inline-flex items-center justify-center gap-2 rounded-full border border-on-media/60 px-6 py-3 text-sm font-semibold text-on-media backdrop-blur-sm transition-colors hover:bg-on-media/15",
+  sunshine:
+    "inline-flex items-center justify-center gap-2 rounded-full bg-sunshine px-6 py-3 text-sm font-bold text-sunshine-foreground shadow-soft transition-transform hover:-translate-y-0.5",
 };
 
 export function Section({ children, className, id, tone = "plain" }: { children: ReactNode; className?: string; id?: string; tone?: "plain" | "soft" | "deep" }) {
@@ -20,7 +22,7 @@ export function Section({ children, className, id, tone = "plain" }: { children:
     <section
       id={id}
       className={cn(
-        "scroll-mt-20 px-5 py-20 sm:px-8 md:py-28",
+        "scroll-mt-20 px-5 py-12 sm:px-8 md:py-24",
         tone === "soft" && "bg-secondary/60",
         tone === "deep" && "bg-plum-deep text-on-media",
         className,
@@ -146,7 +148,7 @@ export function QuoteCard({ q, className }: { q: Quote; className?: string }) {
     <figure className={cn("flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-7 shadow-soft", className)}>
       <div className="flex items-center justify-between text-primary">
         <QuoteIcon className="h-7 w-7 fill-accent text-accent" />
-        <span className="flex gap-0.5" aria-label="5 stars">
+        <span className="flex gap-0.5 text-star" aria-label="5 stars">
           {[0, 1, 2, 3, 4].map((i) => (
             <Star key={i} className="h-4 w-4 fill-current" />
           ))}
@@ -196,7 +198,7 @@ export function Pillars({ items }: { items: { title: string; body: string }[] })
   return (
     <div className="grid gap-5 md:grid-cols-3">
       {items.map((f, i) => (
-        <div key={f.title} className="rounded-[1.75rem] border border-border bg-card p-8">
+        <div key={f.title} className="rounded-[1.75rem] border border-border bg-card p-8 shadow-soft">
           <span className="font-display text-4xl italic text-lilac">0{i + 1}</span>
           <h3 className="mt-4 text-2xl">{f.title}</h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">{f.body}</p>
@@ -223,11 +225,11 @@ export function Levels({ items, ages }: { items: { name: string; note: string }[
   );
 }
 
-export function Chips({ items }: { items: string[] }) {
+export function Chips({ items, className, compact = false }: { items: string[]; className?: string; compact?: boolean }) {
   return (
-    <div className="flex flex-wrap gap-2.5">
+    <div className={cn("flex flex-wrap gap-2.5", className)}>
       {items.map((c) => (
-        <span key={c} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium">
+        <span key={c} className={cn("rounded-full border border-border bg-card py-2 font-medium", compact ? "px-3 text-[13px] sm:px-4 sm:text-sm" : "px-4 text-sm")}>
           {c}
         </span>
       ))}
