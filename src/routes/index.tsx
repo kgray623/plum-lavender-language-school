@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { classLengths, contact, countries, enrollmentLinks, faqs, focusAreas, homeFeatures, homeTestimonials, packageIncludes, teacher, videos } from "@/lib/content";
 
 const title = "US English Teachers — Private Online 1 to 1 English Classes";
-const description = "Private, personalized online 1 to 1 English classes for adults and children. Open enrollment — accepting new students now.";
+const description = "Private, personalized online 1 to 1 English classes for adults and children.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,6 +39,7 @@ function Index() {
         <h1 className="media-text max-w-3xl pr-12 text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">
           Welcome to <em>US English Teachers.</em>
         </h1>
+        <p className="media-text mt-3 max-w-2xl text-base sm:text-lg">Private 1-on-1 online classes.</p>
       </HeroVideo>
 
       <Section className="bg-wash pb-6 md:pb-16">
