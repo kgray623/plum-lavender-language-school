@@ -16,11 +16,30 @@ export const signup = {
   adultas: "https://adultas.usenglishteachers.com/registrarse",
 };
 
+export const inquiryCopy = {
+  title: "Ask about lessons",
+  intro: "Tell us what you’re looking for in your online classes.",
+  name: "Your name",
+  email: "Email address",
+  phone: "Phone number (optional)",
+  lesson: "I’m interested in",
+  lessonTypes: ["Children’s classes", "Adult classes", "Business English", "Free trial", "Other"] as const,
+  language: "Language",
+  languages: ["English", "Spanish", "French"] as const,
+  message: "Your message",
+  submit: "Send lesson inquiry",
+  sending: "Saving your inquiry…",
+  success: "Thank you! Your lesson inquiry has been saved.",
+  failure: "Your inquiry could not be saved. Please try again. Your details are still here.",
+  invalid: "Please enter your name, a valid email, your lesson interest, a language, and a message.",
+  privacy: "Your details are shared privately with US English Teachers to respond to your inquiry.",
+};
+
 export const videos = {
   home: "BXxPeOIEWsI",
   children: "79Y0OGQ8mpE",
   adults: "oaMKti7yClw",
-  parentReviews: ["T-4hoRTo4w8", "k2m2g3U0KIQ", "UtRtSQtCLjw", "qjCmgOpxOaQ"],
+  parentReviews: ["T-4hoRTo4w8", "UtRtSQtCLjw", "qjCmgOpxOaQ"],
 };
 
 export const focusAreas = ["Reading", "Listening", "Pronunciation", "Grammar", "Speaking"];

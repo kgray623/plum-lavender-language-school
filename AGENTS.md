@@ -32,3 +32,6 @@ use the editor.
 ## Site structure
 - All page copy lives in `src/lib/content.ts` (English) and `src/lib/content-es.ts` (Spanish); routes only arrange it. Why: the owner's wording must stay intact and easy to edit in one place.
 - Shared page chrome and section pieces live in `src/components/site/`; every route wraps its content in `<SiteLayout>`. Why: English and Spanish pages share one look.
+
+## Lesson inquiries
+- Public inquiry forms submit through validated server functions; inquiry records are private in Lovable Cloud and notifications use notifyOwner after saving. Why: inquiries must survive email failures without exposing personal details.

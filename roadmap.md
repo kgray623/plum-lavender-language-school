@@ -12,3 +12,6 @@
 - Remove decorative yellow dashes/dots from adults pages; keep yellow on contact buttons and group-discount badge: verified on /adults and /es/adultas at 360×631 and 1280×1800. Preview only.
 
 - Adults opening footage: six teacher/student and laptop-screen angles in a 15-second montage; verified on /adults and /es/adultas at 360×631 and 1280×1800, including all angles, looping, pause/play, and reduced motion. Preview only.
+
+- GrooveFunnels testimonial removed from shared video list; /testimonials and /es verified on phone and desktop. Preview only.
+- Contact and free-trial inquiries saved with all details; verified on phone and desktop, one owner email confirmed sent, test rows removed. Preview only.

@@ -3,7 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import childImg from "@/assets/lesson-child.jpg";
 import { Em, Levels, PageHero, Pillars, Section, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { childrenPillars, contact, freeTrial, levels } from "@/lib/content";
+import { InquiryForm } from "@/components/site/InquiryForm";
+import { childrenPillars, freeTrial, levels } from "@/lib/content";
 
 export const Route = createFileRoute("/free-trial")({
   head: () => ({
@@ -23,13 +24,14 @@ function Page() {
   return (
     <SiteLayout>
       <PageHero eyebrow={freeTrial.eyebrow} title={<>1 FREE 10 minute <Em>trial Class</Em> for new students</>} sub={freeTrial.body} image={childImg} alt="A young student waving to his teacher during an online lesson">
-        <a href={`mailto:${contact.email}?subject=Free%20trial%20class`} className={btn.primary}>
+        <a href="#inquiry" className={btn.primary}>
           Sign up today!
         </a>
         <Link to="/children" className={btn.outline}>
           Classes for children
         </Link>
       </PageHero>
+      <Section><div className="mx-auto max-w-2xl"><InquiryForm source="/free-trial" trial /></div></Section>
       <Section tone="soft">
         <Levels items={levels} ages="Private English classes from ages: 5–18 years old" />
       </Section>

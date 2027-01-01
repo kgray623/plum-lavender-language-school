@@ -3,6 +3,7 @@ import { Clock, Mail, Phone } from "lucide-react";
 
 import { Em, Heading, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { InquiryForm } from "@/components/site/InquiryForm";
 import { contact, videos } from "@/lib/content";
 
 export const Route = createFileRoute("/contact")({
@@ -51,8 +52,11 @@ function Page() {
             </div>
           </div>
           <div>
+            <InquiryForm source="/contact" />
+            <div className="mt-10">
             <YouTube id={videos.children} title="Meet Teacher Jacquelyn with US English Teachers" />
             <p className="mt-4 text-center font-display text-xl italic text-primary">Meet Teacher Jacquelyn with US English Teachers!</p>
+            </div>
           </div>
         </div>
       </section>
