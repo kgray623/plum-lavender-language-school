@@ -11,13 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdultsRouteImport } from './routes/adults'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ChildrenRouteImport } from './routes/children'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EnrollRouteImport } from './routes/enroll'
 import { Route as FreeTrialRouteImport } from './routes/free-trial'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as EsAdultasRouteImport } from './routes/es/adultas'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdultsRoute = AdultsRouteImport.update({
   id: '/adults',
   path: '/adults',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChildrenRoute = ChildrenRouteImport.update({
@@ -49,9 +58,19 @@ const FreeTrialRoute = FreeTrialRouteImport.update({
   path: '/free-trial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/_authenticated/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsIndexRoute = EsIndexRouteImport.update({
@@ -64,87 +83,121 @@ const EsAdultasRoute = EsAdultasRouteImport.update({
   path: '/es/adultas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adults': typeof AdultsRoute
+  '/auth': typeof AuthRoute
   '/children': typeof ChildrenRoute
   '/contact': typeof ContactRoute
   '/enroll': typeof EnrollRoute
   '/free-trial': typeof FreeTrialRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/testimonials': typeof TestimonialsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/es/adultas': typeof EsAdultasRoute
   '/es/': typeof EsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adults': typeof AdultsRoute
+  '/auth': typeof AuthRoute
   '/children': typeof ChildrenRoute
   '/contact': typeof ContactRoute
   '/enroll': typeof EnrollRoute
   '/free-trial': typeof FreeTrialRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/testimonials': typeof TestimonialsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/es/adultas': typeof EsAdultasRoute
   '/es': typeof EsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/adults': typeof AdultsRoute
+  '/auth': typeof AuthRoute
   '/children': typeof ChildrenRoute
   '/contact': typeof ContactRoute
   '/enroll': typeof EnrollRoute
   '/free-trial': typeof FreeTrialRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/testimonials': typeof TestimonialsRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/es/adultas': typeof EsAdultasRoute
   '/es/': typeof EsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/adults'
+    | '/auth'
     | '/children'
     | '/contact'
     | '/enroll'
     | '/free-trial'
+    | '/reset-password'
     | '/testimonials'
+    | '/dashboard'
     | '/es/adultas'
     | '/es/'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/adults'
+    | '/auth'
     | '/children'
     | '/contact'
     | '/enroll'
     | '/free-trial'
+    | '/reset-password'
     | '/testimonials'
+    | '/dashboard'
     | '/es/adultas'
     | '/es'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
     | '/adults'
+    | '/auth'
     | '/children'
     | '/contact'
     | '/enroll'
     | '/free-trial'
+    | '/reset-password'
     | '/testimonials'
+    | '/_authenticated/dashboard'
     | '/es/adultas'
     | '/es/'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdultsRoute: typeof AdultsRoute
+  AuthRoute: typeof AuthRoute
   ChildrenRoute: typeof ChildrenRoute
   ContactRoute: typeof ContactRoute
   EnrollRoute: typeof EnrollRoute
   FreeTrialRoute: typeof FreeTrialRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   EsAdultasRoute: typeof EsAdultasRoute
   EsIndexRoute: typeof EsIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -161,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/adults'
       fullPath: '/adults'
       preLoaderRoute: typeof AdultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/children': {
@@ -191,11 +251,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreeTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/testimonials': {
       id: '/testimonials'
       path: '/testimonials'
       fullPath: '/testimonials'
       preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/es/': {
@@ -212,19 +286,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsAdultasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdultsRoute: AdultsRoute,
+  AuthRoute: AuthRoute,
   ChildrenRoute: ChildrenRoute,
   ContactRoute: ContactRoute,
   EnrollRoute: EnrollRoute,
   FreeTrialRoute: FreeTrialRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   TestimonialsRoute: TestimonialsRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   EsAdultasRoute: EsAdultasRoute,
   EsIndexRoute: EsIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

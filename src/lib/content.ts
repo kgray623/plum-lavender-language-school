@@ -253,7 +253,7 @@ export const customClassCopy = {
   quantity: "Number of classes",
   total: "Class total",
   invalid: "Enter whole numbers of zero or more for each quantity.",
-  pending: "Custom checkout is not available yet. Your selections do not place an order or take payment.",
+  pending: "Your class subtotal is shown above. Any applicable tax is shown at checkout. Your order is confirmed only after payment.",
   reset: "Clear quantities",
 };
 
@@ -265,3 +265,24 @@ export const customClassOptions = [
   { id: "adult55", label: "Adults · 55 minutes", cents: 4500 },
   { id: "business55", label: "Business English · 55 minutes", cents: 6300 },
 ] as const;
+
+export const paymentCopy = {
+  checkout: "Continue to checkout",
+  opening: "Opening checkout…",
+  signIn: "Sign in to buy classes",
+  error: "Checkout could not open. Your selections are unchanged; please try again.",
+  testBanner: "Payments in this preview are in test mode — no real charges.",
+  readMore: "Read more",
+  authTitle: "Your student account",
+  authIntro: "Sign in to purchase classes and see your orders. Parents can use their own account for their child.",
+  email: "Email address", password: "Password", signInAction: "Sign in", signUpAction: "Create account",
+  checkEmail: "Check your email to confirm your account before signing in.",
+  authFailure: "Sign-in could not finish. Check your details and try again.",
+  forgot: "Send password reset email", resetSent: "Check your email for a password reset link.",
+  resetTitle: "Reset your password", newPassword: "New password", resetAction: "Save new password", resetDone: "Your password has been updated.",
+  dashboardTitle: "Your classes",
+  dashboardIntro: "Your paid classes appear here once payment is verified. The school will contact you to arrange your lessons; online scheduling is not yet available.",
+  empty: "You have no orders yet.", pending: "Awaiting verified payment", paid: "Paid", refresh: "Refresh orders",
+  buyMore: "Choose more classes", signOut: "Sign out", older: "Older orders", newer: "Newer orders",
+  order: "Order", subtotal: "Class subtotal", paidTotal: "Paid total", classCount: "Purchased classes",
+};

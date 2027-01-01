@@ -163,16 +163,14 @@ export function QuoteCard({ q, className }: { q: Quote; className?: string }) {
 export function PlanGrid({ plans, href, cta }: { plans: Plan[]; href: string; cta: string }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {plans.map((p) => (
+      {plans.map((p, index) => (
         <div key={p.tier + p.detail} className="flex flex-col rounded-[1.75rem] border border-border bg-card p-7 shadow-soft">
           <p className="eyebrow text-primary">{p.tier}</p>
           <p className="mt-4 font-display text-5xl">
             {p.price} <span className="font-sans text-sm text-muted-foreground">USD</span>
           </p>
           <p className="mt-3 flex-1 text-muted-foreground">{p.detail}</p>
-          <a href={href} target="_blank" rel="noreferrer" className={cn(btn.primary, "mt-6")}>
-            {cta}
-          </a>
+          <CheckoutButton className="mt-6" items={[{ id: (href.includes("adults.") ? packageProducts.slice(6) : packageProducts.slice(0, 6))[index]!.id, quantity: 1 }]} label={cta}/>
         </div>
       ))}
     </div>

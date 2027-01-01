@@ -2,6 +2,7 @@ import { useState } from "react";
 import { customClassCopy as copy, customClassOptions } from "@/lib/content";
 import { calculateClassTotal, formatClassMoney } from "@/lib/class-calculator";
 import { btn } from "./parts";
+import { CheckoutButton } from "./CheckoutButton";
 
 export function ClassCalculator() {
   const [quantities, setQuantities] = useState<Record<string, string>>({});
@@ -30,6 +31,7 @@ export function ClassCalculator() {
       </div>
       {total === null && <p role="alert" className="mt-4 text-destructive">{copy.invalid}</p>}
       <p className="mt-5 text-sm text-muted-foreground">{copy.pending}</p>
+      <CheckoutButton className="mt-6" disabled={total === null || total <= 0} items={customClassOptions.filter((option) => Number(quantities[option.id] ?? 0) > 0).map((option) => ({ id: option.id, quantity: Number(quantities[option.id]) }))}/>
     </div>
   );
 }

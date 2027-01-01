@@ -14,6 +14,118 @@ export type Database = {
   }
   public: {
     Tables: {
+      class_orders: {
+        Row: {
+          billing_interval: string | null
+          buyer_email: string
+          created_at: string
+          currency_code: string | null
+          environment: string
+          expected_cents: number
+          id: string
+          items: NonNullable<Json>
+          owner_notified_at: string | null
+          paddle_transaction_id: string | null
+          paid_at: string | null
+          paid_total_cents: number | null
+          renewal: boolean
+          status: string
+          subscription_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          billing_interval?: string | null
+          buyer_email: string
+          created_at?: string
+          currency_code?: string | null
+          environment: string
+          expected_cents: number
+          id?: string
+          items: NonNullable<Json>
+          owner_notified_at?: string | null
+          paddle_transaction_id?: string | null
+          paid_at?: string | null
+          paid_total_cents?: number | null
+          renewal?: boolean
+          status?: string
+          subscription_id?: string | null
+          user_id: string
+        }
+        Update: {
+          billing_interval?: string | null
+          buyer_email?: string
+          created_at?: string
+          currency_code?: string | null
+          environment?: string
+          expected_cents?: number
+          id?: string
+          items?: NonNullable<Json>
+          owner_notified_at?: string | null
+          paddle_transaction_id?: string | null
+          paid_at?: string | null
+          paid_total_cents?: number | null
+          renewal?: boolean
+          status?: string
+          subscription_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      class_subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          customer_id: string
+          environment: string
+          event_at: string
+          id: string
+          interval: string
+          items: NonNullable<Json>
+          order_id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          customer_id: string
+          environment: string
+          event_at: string
+          id: string
+          interval: string
+          items: NonNullable<Json>
+          order_id: string
+          status: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          customer_id?: string
+          environment?: string
+          event_at?: string
+          id?: string
+          interval?: string
+          items?: NonNullable<Json>
+          order_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_subscriptions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "class_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_inquiries: {
         Row: {
           created_at: string

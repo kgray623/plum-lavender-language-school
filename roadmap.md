@@ -17,5 +17,9 @@
 - Contact and free-trial inquiries saved with all details; verified on phone and desktop, one owner email confirmed sent, test rows removed. Preview only.
 
 - Custom class calculator on /enroll: confirmed flat rates, mixed quantities, 30+ classes, validation and reset verified at 360×631 and 1280×1800; 13 pricing tests pass. Existing packages and checkout links preserved. Preview only.
-- Custom checkout: Lovable Payments setup succeeded; catalog creation and calculator checkout remain unimplemented and untested. Retain the not-yet-available notice until checkout is verified; follow-up awaits user request after setup.
+- Connect custom calculator and all fixed package buttons to one-time checkout; 17 test products created. In progress.
+- After purchase: save orders, email owner, and show purchased classes in a private student dashboard. In progress.
+- Recurring plans requested: student chooses class mix and quantities; unused paid classes remain after cancellation; upgrades immediate/prorated, downgrades at renewal; student chooses weekly or monthly renewal; implementation in progress; do not sell recurring plans before these are confirmed.
 - Payment setup form: completed successfully after screenshot-guided retry; test and live accounts created. Live payments still require identity verification and review.
+
+- Student accounts: use sign-in email and orders, no separate profile. Sign-in and private dashboard in progress.
