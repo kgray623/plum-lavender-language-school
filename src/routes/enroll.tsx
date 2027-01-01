@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { CheckList, Em, Heading, PlanGrid, Section } from "@/components/site/parts";
+import { ClassCalculator } from "@/components/site/ClassCalculator";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultPlans, adultsCopy, childrenPlans, packageIncludes, signup } from "@/lib/content";
 
@@ -32,6 +33,10 @@ function Page() {
           </div>
         </div>
       </section>
+
+      <Section id="custom-classes">
+        <ClassCalculator />
+      </Section>
 
       <Section id="children">
         <Heading eyebrow="Ages 5–18">

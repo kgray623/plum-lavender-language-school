@@ -15,3 +15,7 @@
 
 - GrooveFunnels testimonial removed from shared video list; /testimonials and /es verified on phone and desktop. Preview only.
 - Contact and free-trial inquiries saved with all details; verified on phone and desktop, one owner email confirmed sent, test rows removed. Preview only.
+
+- Custom class calculator: build and verify mixed quantities at confirmed flat rates; preserve existing packages and links.
+- Custom checkout: enable Paddle test payments and verify checkout after setup succeeds.
+- Payment setup form: investigate inactive Enable button and incorrect default school name; setup has not run.

@@ -246,3 +246,22 @@ export const freeTrial = {
   title: "1 FREE 10 minute trial Class for new students",
   body: "Would you like to see why our students love us? Sign up for 1 free 10 minute trial class. In this free personalized class, we will show your child just how much fun they can have learning English with US English Teachers! We will also grade the English level of your child to best help them to achieve their goals in speaking, reading, writing and listening. This offer is only for new students.",
 };
+
+export const customClassCopy = {
+  title: "Build your own class package",
+  intro: "Choose any mix of class lengths and quantities. Custom classes use flat per-class rates; existing packages remain available below.",
+  quantity: "Number of classes",
+  total: "Class total",
+  invalid: "Enter whole numbers of zero or more for each quantity.",
+  pending: "Custom checkout is not available yet. Your selections do not place an order or take payment.",
+  reset: "Clear quantities",
+};
+
+export const customClassOptions = [
+  { id: "child25", label: "Children · 25 minutes", cents: 2000 },
+  { id: "child40", label: "Children · 40 minutes", cents: 3000 },
+  { id: "child55", label: "Children · 55 minutes", cents: 4000 },
+  { id: "adult25", label: "Adults · 25 minutes", cents: 2500 },
+  { id: "adult55", label: "Adults · 55 minutes", cents: 4500 },
+  { id: "business55", label: "Business English · 55 minutes", cents: 6300 },
+] as const;
