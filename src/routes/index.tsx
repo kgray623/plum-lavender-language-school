@@ -150,7 +150,7 @@ function Index() {
               <Chips items={countries} className="justify-center" />
             </div>
           </div>
-          <img src={teacherImg} alt="A teacher holding up a picture card during an online lesson" loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
+          <img src={teacherImg} alt="Teacher Jacquelyn smiling in her online classroom" loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[center_20%] shadow-soft" />
         </div>
       </Section>
 
@@ -167,8 +167,9 @@ function Index() {
                   {f.a}
                   {f.enrollment && (
                     <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                      <Link to="/children" className={btn.primary}>{enrollmentLinks.children}</Link>
-                      <Link to="/adults" className={btn.primary}>{enrollmentLinks.adults}</Link>
+                      <Link to="/enroll" className={btn.primary}>Click here</Link>
+                      <Link to="/children" className={btn.outline}>{enrollmentLinks.children}</Link>
+                      <Link to="/adults" className={btn.outline}>{enrollmentLinks.adults}</Link>
                     </div>
                   )}
                 </AccordionContent>
