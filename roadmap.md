@@ -18,4 +18,4 @@
 
 - Custom class calculator on /enroll: confirmed flat rates, mixed quantities, 30+ classes, validation and reset verified at 360×631 and 1280×1800; 13 pricing tests pass. Existing packages and checkout links preserved. Preview only.
 - Custom checkout: waiting for Paddle enable form to succeed; no payment setup, products or checkout has run. Keep the calculator’s not-yet-available notice until checkout is verified.
-- Payment setup form: both attempts cancelled before execution; owner reports inactive Enable button. Waiting for a screenshot of required fields or warnings before another attempt; no cause confirmed.
+- Payment setup form: uploaded screenshots show blank Business name, disabled Enable, and partially hidden terms section. Owner must enter the intended seller’s legal details, correct customer-facing project name, and review/accept terms. Setup has not run; reopen form for completion.
