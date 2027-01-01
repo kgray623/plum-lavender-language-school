@@ -17,5 +17,5 @@
 - Contact and free-trial inquiries saved with all details; verified on phone and desktop, one owner email confirmed sent, test rows removed. Preview only.
 
 - Custom class calculator on /enroll: confirmed flat rates, mixed quantities, 30+ classes, validation and reset verified at 360×631 and 1280×1800; 13 pricing tests pass. Existing packages and checkout links preserved. Preview only.
-- Custom checkout: waiting for Paddle enable form to succeed; no payment setup, products or checkout has run. Keep the calculator’s not-yet-available notice until checkout is verified.
-- Payment setup form: uploaded screenshots show blank Business name, disabled Enable, and partially hidden terms section. Owner must enter the intended seller’s legal details, correct customer-facing project name, and review/accept terms. Setup has not run; reopen form for completion.
+- Custom checkout: Lovable Payments setup succeeded; catalog creation and calculator checkout remain unimplemented and untested. Retain the not-yet-available notice until checkout is verified; follow-up awaits user request after setup.
+- Payment setup form: completed successfully after screenshot-guided retry; test and live accounts created. Live payments still require identity verification and review.
