@@ -16,6 +16,6 @@
 - GrooveFunnels testimonial removed from shared video list; /testimonials and /es verified on phone and desktop. Preview only.
 - Contact and free-trial inquiries saved with all details; verified on phone and desktop, one owner email confirmed sent, test rows removed. Preview only.
 
-- Custom class calculator: build and verify mixed quantities at confirmed flat rates; preserve existing packages and links.
-- Custom checkout: enable Paddle test payments and verify checkout after setup succeeds.
-- Payment setup form: investigate inactive Enable button and incorrect default school name; setup has not run.
+- Custom class calculator on /enroll: confirmed flat rates, mixed quantities, 30+ classes, validation and reset verified at 360×631 and 1280×1800; 13 pricing tests pass. Existing packages and checkout links preserved. Preview only.
+- Custom checkout: waiting for Paddle enable form to succeed; no payment setup, products or checkout has run. Keep the calculator’s not-yet-available notice until checkout is verified.
+- Payment setup form: both attempts cancelled before execution; owner reports inactive Enable button. Waiting for a screenshot of required fields or warnings before another attempt; no cause confirmed.
