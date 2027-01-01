@@ -33,10 +33,9 @@ export function Section({ children, className, id, tone = "plain" }: { children:
   );
 }
 
-export function Heading({ eyebrow, children, sub, center = false, yellowAccent = false, as: Tag = "h2" }: { yellowAccent?: boolean; eyebrow?: string; children: ReactNode; sub?: ReactNode; center?: boolean; as?: "h1" | "h2" }) {
+export function Heading({ eyebrow, children, sub, center = false, as: Tag = "h2" }: { eyebrow?: string; children: ReactNode; sub?: ReactNode; center?: boolean; as?: "h1" | "h2" }) {
   return (
     <div className={cn("max-w-2xl", center && "mx-auto text-center")}>
-      {yellowAccent && <span aria-hidden="true" className={cn("mb-4 block h-1.5 w-12 rounded-full bg-sunshine", center && "mx-auto")} />}
       {eyebrow && <p className="eyebrow mb-4 text-primary">{eyebrow}</p>}
       <Tag className={cn("leading-[1.08]", Tag === "h1" ? "text-4xl sm:text-5xl md:text-6xl" : "text-3xl sm:text-4xl md:text-5xl")}>{children}</Tag>
       {sub && <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{sub}</p>}
@@ -161,12 +160,12 @@ export function QuoteCard({ q, className }: { q: Quote; className?: string }) {
   );
 }
 
-export function PlanGrid({ plans, href, cta, yellowAccent = false }: { plans: Plan[]; href: string; cta: string; yellowAccent?: boolean }) {
+export function PlanGrid({ plans, href, cta }: { plans: Plan[]; href: string; cta: string }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {plans.map((p) => (
         <div key={p.tier + p.detail} className="flex flex-col rounded-[1.75rem] border border-border bg-card p-7 shadow-soft">
-          <p className="eyebrow flex items-center gap-2 text-primary">{yellowAccent && <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-sunshine" />}{p.tier}</p>
+          <p className="eyebrow text-primary">{p.tier}</p>
           <p className="mt-4 font-display text-5xl">
             {p.price} <span className="font-sans text-sm text-muted-foreground">USD</span>
           </p>

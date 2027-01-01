@@ -29,7 +29,7 @@ function Page() {
       <HeroVideo src={lessonVideo.url} mobileSrc={portraitVideo.url} poster={lessonPoster.url} />
 
       <Section className="text-center">
-        <Heading yellowAccent as="h1" center>
+        <Heading as="h1" center>
           {opening.passion} <Em>{opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -42,7 +42,7 @@ function Page() {
       <Section tone="soft">
         <div className="grid items-center gap-14 md:grid-cols-2">
           <div>
-            <Heading yellowAccent eyebrow="Dedicated Staff · Philosophy · Professional Service">
+            <Heading eyebrow="Dedicated Staff · Philosophy · Professional Service">
               Classes built around <Em>your goals</Em>
             </Heading>
             <p className="mt-5 text-lg font-medium">{adultsCopy.intro[1]}</p>
@@ -65,7 +65,7 @@ function Page() {
         <div className="grid items-center gap-14 md:grid-cols-2">
           <YouTube id={videos.adults} title="Meet Teacher Jacquelyn with US English Teachers" />
           <div>
-            <Heading yellowAccent eyebrow="Meet a Teacher">
+            <Heading eyebrow="Meet a Teacher">
               Meet Teacher Jacquelyn with <Em>US English Teachers</Em>
             </Heading>
             <a href={`mailto:${contact.email}`} className={`${btn.sunshine} mt-8`}>
@@ -76,14 +76,14 @@ function Page() {
       </Section>
 
       <Section id="plans">
-        <Heading yellowAccent center eyebrow="Pricing plans" sub="5 plans available to help you achieve your English goals!">
+        <Heading center eyebrow="Pricing plans" sub="5 plans available to help you achieve your English goals!">
           You Can Succeed with <Em>US English Teachers!</Em>
         </Heading>
         <p className="mx-auto mt-4 max-w-xl text-center text-muted-foreground">We offer private 1 on 1 English classes to adult students from around the world</p>
         <div className="mt-12">
-          <PlanGrid yellowAccent plans={adultPlans} href={signup.adults} cta="Enroll Today!" />
+          <PlanGrid plans={adultPlans} href={signup.adults} cta="Enroll Today!" />
         </div>
-        <div className="mt-10 rounded-[1.75rem] border-t-4 border-sunshine bg-secondary p-8 shadow-soft md:p-10">
+        <div className="mt-10 rounded-[1.75rem] bg-secondary p-8 shadow-soft md:p-10">
           <p className="eyebrow inline-block rounded-full bg-sunshine px-4 py-2 text-sunshine-foreground">Group discount</p>
           {adultsCopy.group.map((g) => (
             <p key={g} className="mt-3 text-lg leading-relaxed">
@@ -94,7 +94,7 @@ function Page() {
       </Section>
 
       <Section tone="soft">
-        <Heading yellowAccent center eyebrow="Testimonials">
+        <Heading center eyebrow="Testimonials">
           What people <Em>say</Em>
         </Heading>
         <div className="mt-12 grid gap-5 md:grid-cols-2">

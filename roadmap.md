@@ -9,3 +9,4 @@
 
 - Adults-page yellow accents: verified on English and Spanish routes at 360×631 and 1280×1800; videos, copy, prices and checkout links preserved. Preview only.
 - Business English lookup: confirmed existing Diamond package (5 × 55 minutes, $315); dedicated page awaits owner’s request and scope.
+- Remove decorative yellow dashes/dots from adults pages; keep yellow on contact buttons and group-discount badge: verified on /adults and /es/adultas at 360×631 and 1280×1800. Preview only.
