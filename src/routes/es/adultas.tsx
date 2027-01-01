@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import lessonVideo from "@/assets/adults-learning.mp4.asset.json";
-import portraitVideo from "@/assets/adults-learning-portrait.mp4.asset.json";
-import lessonPoster from "@/assets/adults-learning-poster.jpg.asset.json";
+import lessonVideo from "@/assets/adult-interactions.mp4.asset.json";
+import portraitVideo from "@/assets/adult-interactions-portrait.mp4.asset.json";
+import lessonPoster from "@/assets/adult-interactions-poster.jpg.asset.json";
 import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { contact, signup, videos } from "@/lib/content";
