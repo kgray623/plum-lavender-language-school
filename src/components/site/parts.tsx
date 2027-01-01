@@ -148,7 +148,7 @@ export function QuoteCard({ q, className }: { q: Quote; className?: string }) {
     <figure className={cn("flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-7 shadow-soft", className)}>
       <div className="flex items-center justify-between text-primary">
         <QuoteIcon className="h-7 w-7 fill-accent text-accent" />
-        <span className="flex gap-0.5 text-star" aria-label="5 stars">
+        <span className="flex gap-0.5 text-[#FACC15]" aria-label="5 stars">
           {[0, 1, 2, 3, 4].map((i) => (
             <Star key={i} className="h-4 w-4 fill-current" />
           ))}
