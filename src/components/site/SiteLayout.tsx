@@ -129,7 +129,20 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </div>
           </div>
         </div>
-        <div className="border-t border-on-media/15 py-6 text-center text-xs opacity-60">© {new Date().getFullYear()} US English Teachers</div>
+        <div className="border-t border-on-media/15 px-5 py-6 text-center text-xs opacity-75">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link to="/review" className="hover:underline">
+              {lang === "es" ? "Reseñas" : "Leave a Review"}
+            </Link>
+            <Link to="/privacy" className="hover:underline">
+              {lang === "es" ? "Privacidad" : "Privacy Policy"}
+            </Link>
+            <Link to="/terms" className="hover:underline">
+              {lang === "es" ? "Términos" : "Terms of Service"}
+            </Link>
+          </div>
+          <p className="mt-3 opacity-80">© {new Date().getFullYear()} US English Teachers</p>
+        </div>
       </footer>
     </div>
   );
