@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, Menu, Phone } from "lucide-react";
+import { ArrowUp, ChevronDown, Mail, Menu, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { contact } from "@/lib/content";
 import { horario } from "@/lib/content-es";
@@ -23,6 +25,8 @@ const navEs = [
   { to: "/es/adultas", label: "Adultas" },
 ] as const;
 
+const legalPages = legalLinks.filter((l) => l.to !== "/review");
+
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
@@ -40,6 +44,12 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
   const nav = lang === "es" ? navEs : navEn;
   const enroll = lang === "es" ? { to: "/es" as const, hash: "paquetes", label: "Registrarse" } : { to: "/enroll" as const, hash: undefined, label: "Enroll" };
   const other = lang === "es" ? { to: "/" as const, label: "English" } : { to: "/es" as const, label: "Español" };
+  const reviewLabel = lang === "es" ? "Reseñas" : "Leave a Review";
+  const backToTop = () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("main")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   return (
     <div lang={lang} className="flex min-h-screen flex-col bg-background">
@@ -56,12 +66,27 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
           <Link to={lang === "es" ? "/es" : "/"} aria-label="US English Teachers">
             <Wordmark />
           </Link>
-          <nav aria-label={lang === "es" ? "Principal" : "Main"} className="hidden items-center gap-6 text-sm font-medium lg:flex">
+          <nav aria-label={lang === "es" ? "Principal" : "Main"} className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className="opacity-85 transition-opacity hover:opacity-100" activeProps={{ className: "opacity-100 underline underline-offset-8" }} activeOptions={{ exact: true }}>
                 {n.label}
               </Link>
             ))}
+            <Link to="/review" className="opacity-85 transition-opacity hover:opacity-100" activeProps={{ className: "opacity-100 underline underline-offset-8" }}>
+              {reviewLabel}
+            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="inline-flex items-center gap-1 opacity-85 transition-opacity hover:opacity-100 data-[state=open]:opacity-100">
+                Legal <ChevronDown aria-hidden="true" className="h-3.5 w-3.5" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-72">
+                {legalPages.map((l) => (
+                  <DropdownMenuItem key={l.to} asChild className="cursor-pointer py-2.5">
+                    <Link to={l.to}>{l[lang]}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Link to={other.to} className="opacity-85 hover:opacity-100">
               {other.label}
             </Link>
@@ -80,7 +105,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             <SheetTrigger aria-label={lang === "es" ? "Menú" : "Menu"} className="flex h-11 w-11 items-center justify-center rounded-full lg:hidden">
               <Menu className="h-6 w-6" />
             </SheetTrigger>
-            <SheetContent side="right" aria-describedby={undefined} className="bg-background text-foreground">
+            <SheetContent side="right" aria-describedby={undefined} className="overflow-y-auto bg-background text-foreground">
               <SheetTitle className="font-display text-xl">US English Teachers</SheetTitle>
               <nav aria-label={lang === "es" ? "Principal" : "Main"} className="mt-6 flex flex-col gap-1 px-4 text-lg">
                 {nav.map((n) => (
@@ -88,6 +113,22 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
                     {n.label}
                   </Link>
                 ))}
+                <Link to="/review" className="rounded-xl px-3 py-3 hover:bg-secondary">
+                  {reviewLabel}
+                </Link>
+                <Collapsible>
+                  <CollapsibleTrigger className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left hover:bg-secondary">
+                    <span>Legal</span>
+                    <ChevronDown aria-hidden="true" className="h-4 w-4" />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
+                    {legalPages.map((l) => (
+                      <Link key={l.to} to={l.to} className="rounded-xl px-3 py-3 text-base hover:bg-secondary">
+                        {l[lang]}
+                      </Link>
+                    ))}
+                  </CollapsibleContent>
+                </Collapsible>
                 <Link to={other.to} className="rounded-xl px-3 py-3 hover:bg-secondary">
                   {other.label}
                 </Link>
@@ -146,6 +187,16 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </ul>
           </nav>
           <p className="mt-3 opacity-80">© {new Date().getFullYear()} US English Teachers</p>
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={backToTop}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-on-media/60 px-5 py-3 text-sm font-semibold text-on-media transition-colors hover:bg-on-media/15"
+            >
+              <ArrowUp aria-hidden="true" className="h-4 w-4" />
+              {lang === "es" ? "Volver arriba" : "Back to top"}
+            </button>
+          </div>
         </div>
       </footer>
     </div>
