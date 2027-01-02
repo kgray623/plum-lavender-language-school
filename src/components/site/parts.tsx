@@ -2,7 +2,9 @@ import { Check, Pause, Play, Quote as QuoteIcon, Star } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { Plan, Quote } from "@/lib/content";
+import { packageProducts } from "@/lib/payment-catalog";
 import { cn } from "@/lib/utils";
+import { CheckoutButton } from "./CheckoutButton";
 
 export const btn = {
   primary:
@@ -170,7 +172,7 @@ export function PlanGrid({ plans, href, cta }: { plans: Plan[]; href: string; ct
             {p.price} <span className="font-sans text-sm text-muted-foreground">USD</span>
           </p>
           <p className="mt-3 flex-1 text-muted-foreground">{p.detail}</p>
-          <CheckoutButton className="mt-6" items={[{ id: (href.includes("adults.") ? packageProducts.slice(6) : packageProducts.slice(0, 6))[index]!.id, quantity: 1 }]} label={cta}/>
+          <CheckoutButton className="mt-6" items={[{ id: (href.includes("adult") ? packageProducts.slice(6) : packageProducts.slice(0, 6))[index]!.id, quantity: 1 }]} label={cta}/>
         </div>
       ))}
     </div>
