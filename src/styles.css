@@ -115,7 +115,7 @@
     radial-gradient(50rem 28rem at 100% 10%, oklch(0.93 0.06 345 / 0.7), transparent 70%);
   --shadow-soft: 0 8px 18px -7px color-mix(in oklab, var(--primary) 24%, transparent), 0 22px 40px -18px color-mix(in oklab, var(--primary) 32%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-2: var(--lilac);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
@@ -154,7 +154,7 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.551 0.027 264.364);
   --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-2: var(--lilac);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
