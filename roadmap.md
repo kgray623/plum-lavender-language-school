@@ -23,3 +23,6 @@
 - Payment setup form: completed successfully after screenshot-guided retry; test and live accounts created. Live payments still require identity verification and review.
 
 - Student accounts: use sign-in email and orders, no separate profile. Sign-in and private dashboard in progress.
+
+- Legal pages (/privacy, /terms, /review): load correctly in the preview on phone and desktop; 404 only on the public link because it has not been republished. Waiting on the owner's go-ahead to publish (publishing also puts the untested class checkout on the public link).
+- Package buttons build error fixed; Spanish adults page now sells adult packages. Signed-in purchase not yet tested end to end.
