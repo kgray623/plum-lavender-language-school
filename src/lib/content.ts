@@ -286,3 +286,5 @@ export const paymentCopy = {
   buyMore: "Choose more classes", signOut: "Sign out", older: "Older orders", newer: "Newer orders",
   order: "Order", subtotal: "Class subtotal", paidTotal: "Paid total", classCount: "Purchased classes",
 };
+
+export * from "./content-legal";

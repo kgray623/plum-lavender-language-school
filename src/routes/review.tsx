@@ -92,7 +92,7 @@ function ReviewPage() {
             Share your <Em>experience</Em>
           </Heading>
           <div className="mt-10 rounded-[1.75rem] border border-border bg-card p-8 shadow-soft md:p-10">
-            <div className="flex justify-center gap-1 text-[#FACC15]" aria-label="5 stars">
+            <div className="flex justify-center gap-1 text-[#FACC15]" role="img" aria-label="5 stars">
               {[0, 1, 2, 3, 4].map((i) => (
                 <Star key={i} className="h-6 w-6 fill-current" />
               ))}
@@ -107,7 +107,7 @@ function ReviewPage() {
               rel="noopener noreferrer"
               className={`${btn.primary} mt-6`}
             >
-              Review on Trustpilot <ExternalLink className="h-4 w-4" />
+              Review on Trustpilot <ExternalLink aria-hidden="true" className="h-4 w-4" /><span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>
         </div>
@@ -171,14 +171,15 @@ function ReviewPage() {
 
               <div>
                 <span className="block text-sm font-medium">Rating</span>
-                <div className="mt-2 flex items-center gap-1.5" role="radiogroup" aria-label="Star rating">
+                <div className="mt-2 flex items-center gap-1.5" role="group" aria-label="Star rating">
                   {[1, 2, 3, 4, 5].map((value) => (
                     <button
                       key={value}
                       type="button"
                       onClick={() => setRating(value)}
                       aria-label={`${value} star${value > 1 ? "s" : ""}`}
-                      className="rounded-lg p-1 transition-transform hover:scale-110"
+                      aria-pressed={value === rating}
+                      className="rounded-lg p-2 transition-transform hover:scale-110"
                     >
                       <Star
                         className={
@@ -228,7 +229,7 @@ function ReviewPage() {
                 </label>
               </div>
 
-              {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+              {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
 
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-muted-foreground">

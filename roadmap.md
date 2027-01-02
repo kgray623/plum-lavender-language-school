@@ -26,3 +26,5 @@
 
 - Legal pages (/privacy, /terms, /review): load correctly in the preview on phone and desktop; 404 only on the public link because it has not been republished. Waiting on the owner's go-ahead to publish (publishing also puts the untested class checkout on the public link).
 - Package buttons build error fixed; Spanish adults page now sells adult packages. Signed-in purchase not yet tested end to end.
+
+- Legal/compliance pages (refund, cancellation, cookie, data rights, accessibility), footer links, Paddle wording and accessibility fixes: built, verifying.

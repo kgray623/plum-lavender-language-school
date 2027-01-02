@@ -112,7 +112,7 @@ export function HeroVideo({ children, src = "/media/hero-lessons.mp4", mobileSrc
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause background video" : "Play background video"}
-        className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-on-media/50 bg-plum-deep/40 backdrop-blur-sm transition-colors hover:bg-plum-deep/70"
+        className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-on-media/50 bg-plum-deep/40 backdrop-blur-sm transition-colors hover:bg-plum-deep/70"
       >
         {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
       </button>
@@ -150,7 +150,7 @@ export function QuoteCard({ q, className }: { q: Quote; className?: string }) {
     <figure className={cn("flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-7 shadow-soft", className)}>
       <div className="flex items-center justify-between text-primary">
         <QuoteIcon className="h-7 w-7 fill-accent text-accent" />
-        <span className="flex gap-0.5 text-[#FACC15]" aria-label="5 stars">
+        <span className="flex gap-0.5 text-[#FACC15]" role="img" aria-label="5 stars">
           {[0, 1, 2, 3, 4].map((i) => (
             <Star key={i} className="h-4 w-4 fill-current" />
           ))}
@@ -199,7 +199,7 @@ export function Pillars({ items }: { items: { title: string; body: string }[] })
     <div className="grid gap-5 md:grid-cols-3">
       {items.map((f, i) => (
         <div key={f.title} className="rounded-[1.75rem] border border-border bg-card p-8 shadow-soft">
-          <span className="font-display text-4xl italic text-lilac">0{i + 1}</span>
+          <span aria-hidden="true" className="font-display text-4xl italic text-lilac">0{i + 1}</span>
           <h3 className="mt-4 text-2xl">{f.title}</h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">{f.body}</p>
         </div>

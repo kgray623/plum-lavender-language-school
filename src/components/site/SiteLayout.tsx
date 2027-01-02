@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { contact } from "@/lib/content";
 import { horario } from "@/lib/content-es";
+import { legalLinks, skipLink } from "@/lib/content-legal";
 import { cn } from "@/lib/utils";
 
 type Lang = "en" | "es";
@@ -25,7 +26,7 @@ const navEs = [
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <span aria-label="USET" className="flex h-10 w-10 shrink-0 flex-col items-center justify-center bg-lilac font-sans text-[14px] font-bold leading-[1.05] tracking-wider text-foreground">
+      <span aria-hidden="true" className="flex h-10 w-10 shrink-0 flex-col items-center justify-center bg-lilac font-sans text-[14px] font-bold leading-[1.05] tracking-wider text-foreground">
         <span>US</span><span>ET</span>
       </span>
       <span className="font-display text-lg leading-none">
@@ -41,7 +42,10 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
   const other = lang === "es" ? { to: "/" as const, label: "English" } : { to: "/es" as const, label: "Español" };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div lang={lang} className="flex min-h-screen flex-col bg-background">
+      <a href="#main" className="sr-only rounded-full bg-sunshine px-5 py-3 font-bold text-sunshine-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">
+        {skipLink[lang]}
+      </a>
       <header
         className={cn(
           "inset-x-0 top-0 z-40",
@@ -52,7 +56,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
           <Link to={lang === "es" ? "/es" : "/"} aria-label="US English Teachers">
             <Wordmark />
           </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">
+          <nav aria-label={lang === "es" ? "Principal" : "Main"} className="hidden items-center gap-6 text-sm font-medium lg:flex">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className="opacity-85 transition-opacity hover:opacity-100" activeProps={{ className: "opacity-100 underline underline-offset-8" }} activeOptions={{ exact: true }}>
                 {n.label}
@@ -73,12 +77,12 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </Link>
           </nav>
           <Sheet>
-            <SheetTrigger aria-label="Menu" className="flex h-10 w-10 items-center justify-center rounded-full lg:hidden">
+            <SheetTrigger aria-label={lang === "es" ? "Menú" : "Menu"} className="flex h-11 w-11 items-center justify-center rounded-full lg:hidden">
               <Menu className="h-6 w-6" />
             </SheetTrigger>
-            <SheetContent side="right" className="bg-background text-foreground">
+            <SheetContent side="right" aria-describedby={undefined} className="bg-background text-foreground">
               <SheetTitle className="font-display text-xl">US English Teachers</SheetTitle>
-              <div className="mt-6 flex flex-col gap-1 px-4 text-lg">
+              <nav aria-label={lang === "es" ? "Principal" : "Main"} className="mt-6 flex flex-col gap-1 px-4 text-lg">
                 {nav.map((n) => (
                   <Link key={n.to} to={n.to} className="rounded-xl px-3 py-3 hover:bg-secondary">
                     {n.label}
@@ -90,13 +94,13 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
                 <Link to={enroll.to} {...(enroll.hash ? { hash: enroll.hash } : {})} className="mt-4 rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground">
                   {enroll.label}
                 </Link>
-              </div>
+              </nav>
             </SheetContent>
           </Sheet>
         </div>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 outline-hidden">{children}</main>
 
       <footer className="bg-plum-deep text-on-media">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-3">
@@ -129,18 +133,18 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </div>
           </div>
         </div>
-        <div className="border-t border-on-media/15 px-5 py-6 text-center text-xs opacity-75">
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link to="/review" className="hover:underline">
-              {lang === "es" ? "Reseñas" : "Leave a Review"}
-            </Link>
-            <Link to="/privacy" className="hover:underline">
-              {lang === "es" ? "Privacidad" : "Privacy Policy"}
-            </Link>
-            <Link to="/terms" className="hover:underline">
-              {lang === "es" ? "Términos" : "Terms of Service"}
-            </Link>
-          </div>
+        <div className="border-t border-on-media/15 px-5 py-6 text-center text-xs">
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+              {legalLinks.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="inline-block py-2 hover:underline">
+                    {l[lang]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <p className="mt-3 opacity-80">© {new Date().getFullYear()} US English Teachers</p>
         </div>
       </footer>
