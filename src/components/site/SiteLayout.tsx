@@ -13,21 +13,69 @@ import { cn } from "@/lib/utils";
 type Lang = "en" | "es";
 
 const navEn = [
-  { to: "/children", label: "Children" },
-  { to: "/adults", label: "Adults" },
   { to: "/testimonials", label: "Testimonials" },
   { to: "/blog", label: "Blog" },
-  { to: "/free-trial", label: "Free Trial" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
-const navEs = [
-  { to: "/es", label: "Niños y adolescentes" },
-  { to: "/es/adultas", label: "Adultas" },
-  { to: "/blog", label: "Blog" },
-] as const;
+const navEs = [{ to: "/blog", label: "Blog" }] as const;
+
+type ClassMenuItem = {
+  to: "/children" | "/adults" | "/es" | "/es/adultas";
+  label: string;
+  pageLabel: string;
+  trialLabel: string;
+};
+
+const classMenus: Record<Lang, ClassMenuItem[]> = {
+  en: [
+    { to: "/children", label: "Children", pageLabel: "Children’s classes", trialLabel: "Free trial class" },
+    { to: "/adults", label: "Adults", pageLabel: "Adult classes", trialLabel: "Free trial class" },
+  ],
+  es: [
+    { to: "/es", label: "Niños y adolescentes", pageLabel: "Clases para niños y adolescentes", trialLabel: "Clase de prueba gratuita" },
+    { to: "/es/adultas", label: "Adultas", pageLabel: "Clases para adultas", trialLabel: "Clase de prueba gratuita" },
+  ],
+};
 
 const legalPages = legalLinks.filter((l) => l.to !== "/review");
+
+function ClassDropdown({ item }: { item: ClassMenuItem }) {
+  return (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger className="inline-flex items-center gap-1 opacity-85 transition-opacity hover:opacity-100 data-[state=open]:opacity-100">
+        {item.label} <ChevronDown aria-hidden="true" className="h-3.5 w-3.5" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-64">
+        <DropdownMenuItem asChild className="cursor-pointer py-2.5">
+          <Link to={item.to}>{item.pageLabel}</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild className="cursor-pointer py-2.5">
+          <Link to="/free-trial">{item.trialLabel}</Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function MobileClassDropdown({ item }: { item: ClassMenuItem }) {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left hover:bg-secondary">
+        <span>{item.label}</span>
+        <ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform data-[state=open]:rotate-180" />
+      </CollapsibleTrigger>
+      <CollapsibleContent className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
+        <Link to={item.to} className="rounded-xl px-3 py-3 text-base hover:bg-secondary">
+          {item.pageLabel}
+        </Link>
+        <Link to="/free-trial" className="rounded-xl px-3 py-3 text-base hover:bg-secondary">
+          {item.trialLabel}
+        </Link>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
 
 export function Wordmark({ className }: { className?: string }) {
   return (
@@ -64,11 +112,12 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
           overlay ? "media-text absolute text-on-media" : "sticky border-b border-border bg-background/85 text-foreground backdrop-blur-md",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8 md:flex-wrap lg:h-16 lg:flex-nowrap lg:py-0">
           <Link to={lang === "es" ? "/es" : "/"} aria-label="US English Teachers">
             <Wordmark />
           </Link>
-          <nav aria-label={lang === "es" ? "Principal" : "Main"} className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
+          <nav aria-label={lang === "es" ? "Principal" : "Main"} className="hidden items-center gap-4 text-sm font-medium md:order-3 md:flex md:w-full md:flex-wrap md:justify-center md:gap-y-2 lg:order-none lg:w-auto lg:flex-nowrap lg:justify-start lg:gap-y-0 xl:gap-6">
+            {classMenus[lang].map((item) => <ClassDropdown key={item.to} item={item} />)}
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className="opacity-85 transition-opacity hover:opacity-100" activeProps={{ className: "opacity-100 underline underline-offset-8" }} activeOptions={{ exact: true }}>
                 {n.label}
@@ -77,7 +126,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             <Link to="/review" className="opacity-85 transition-opacity hover:opacity-100" activeProps={{ className: "opacity-100 underline underline-offset-8" }}>
               {reviewLabel}
             </Link>
-            <DropdownMenu>
+            <DropdownMenu modal={false}>
               <DropdownMenuTrigger className="inline-flex items-center gap-1 opacity-85 transition-opacity hover:opacity-100 data-[state=open]:opacity-100">
                 Legal <ChevronDown aria-hidden="true" className="h-3.5 w-3.5" />
               </DropdownMenuTrigger>
@@ -104,12 +153,14 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </Link>
           </nav>
           <Sheet>
-            <SheetTrigger aria-label={lang === "es" ? "Menú" : "Menu"} className="flex h-11 w-11 items-center justify-center rounded-full lg:hidden">
-              <Menu className="h-6 w-6" />
+            <SheetTrigger aria-label={lang === "es" ? "Menú" : "Menu"} className="flex h-11 items-center gap-2 rounded-full px-3 md:hidden">
+              <Menu aria-hidden="true" className="h-6 w-6" />
+              <span className="text-sm font-semibold">{lang === "es" ? "Menú" : "Menu"}</span>
             </SheetTrigger>
             <SheetContent side="right" aria-describedby={undefined} className="overflow-y-auto bg-background text-foreground">
               <SheetTitle className="font-display text-xl">US English Teachers</SheetTitle>
               <nav aria-label={lang === "es" ? "Principal" : "Main"} className="mt-6 flex flex-col gap-1 px-4 text-lg">
+                {classMenus[lang].map((item) => <MobileClassDropdown key={item.to} item={item} />)}
                 {nav.map((n) => (
                   <Link key={n.to} to={n.to} className="rounded-xl px-3 py-3 hover:bg-secondary">
                     {n.label}
