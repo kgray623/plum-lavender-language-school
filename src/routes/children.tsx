@@ -7,7 +7,7 @@ import portraitVideo from "@/assets/children-learning-portrait.mp4.asset.json";
 import lessonPoster from "@/assets/children-learning-poster.jpg.asset.json";
 import { CheckList, Chips, Em, Heading, HeroVideo, Levels, Pillars, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { childLessonImageAlt, childrenPage as copy, childrenPillars, childrenPlans, countries, homeTestimonials, levels, signup, videos, whyEnroll } from "@/lib/content";
+import { childLessonImageAlt, childrenPage as copy, childrenPillars, childrenPlans, countries, homeTestimonials, levels, videos, whyEnroll } from "@/lib/content";
 import { childrenServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/children")({
@@ -27,7 +27,7 @@ function Page() {
           {copy.passion} <Em>{copy.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={signup.children} target="_blank" rel="noreferrer" className={btn.primary}>{copy.enroll}</a>
+          <Link to="/enroll" className={btn.primary}>{copy.enroll}</Link>
           <Link to="/free-trial" className={btn.outline}>{copy.trial}</Link>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{copy.offering}</p>
@@ -92,7 +92,7 @@ function Page() {
           {copy.packages} <Em>{copy.packagesEm}</Em>
         </Heading>
         <div className="mt-12">
-          <PlanGrid plans={childrenPlans} href={signup.children} cta={copy.signup} />
+          <PlanGrid plans={childrenPlans} cta={copy.signup} />
         </div>
       </Section>
 

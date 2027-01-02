@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import lessonVideo from "@/assets/adult-interactions.mp4.asset.json";
 import portraitVideo from "@/assets/adult-interactions-portrait.mp4.asset.json";
 import lessonPoster from "@/assets/adult-interactions-poster.jpg.asset.json";
 import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { contact, signup, videos } from "@/lib/content";
+import { contact, videos } from "@/lib/content";
 import { adultas } from "@/lib/content-es";
 import { adultasServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
@@ -25,7 +25,7 @@ function Page() {
           {adultas.opening.passion} <Em>{adultas.opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={signup.adultas} target="_blank" rel="noreferrer" className={btn.primary}>{adultas.opening.enroll}</a>
+          <Link to="/es/inscribirse" className={btn.primary}>{adultas.opening.enroll}</Link>
           <a href={`mailto:${contact.email}`} className={btn.sunshine}>{adultas.opening.contact}</a>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{adultas.intro[1]}</p>
@@ -56,7 +56,7 @@ function Page() {
           Paquetes para <Em>adultas</Em>
         </Heading>
         <div className="mt-12">
-          <PlanGrid plans={adultas.paquetes} href={signup.adultas} cta="¡Registrarse!" />
+          <PlanGrid adult plans={adultas.paquetes} to="/es/inscribirse" cta="¡Registrarse!" />
         </div>
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">{adultas.politica}</p>
       </Section>

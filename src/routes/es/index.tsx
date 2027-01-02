@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 
 import teenImg from "@/assets/lesson-teen.jpg";
 import childImg from "@/assets/lesson-child.jpg";
 import { Em, Heading, Levels, PageHero, Pillars, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { contact, signup, videos } from "@/lib/content";
+import { contact, videos } from "@/lib/content";
 import { contactoTexto, diferentes, niveles, paquetesNinos, pilares, politicaNinos, porQue, testimonios, testimoniosIntro } from "@/lib/content-es";
 import { ninosServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
@@ -19,9 +19,9 @@ function Page() {
   return (
     <SiteLayout lang="es">
       <PageHero eyebrow="Clases Privadas 1 a 1 para niños y adolescentes" title={<>¡Nuestra pasión es <Em>enseñar Inglés!</Em></>} sub={porQue} image={teenImg} alt="Una estudiante adolescente leyendo en voz alta a su maestra durante una clase en línea">
-        <a href={signup.ninos} target="_blank" rel="noreferrer" className={btn.primary}>
+        <Link to="/es/inscribirse" className={btn.primary}>
           ¡Registre a su hijo hoy!
-        </a>
+        </Link>
         <a href="#aprende-mas" className={btn.outline}>
           Aprende Más
         </a>
@@ -52,9 +52,9 @@ function Page() {
               <h3 className="text-2xl">{diferentes.listoTitle}</h3>
               <p className="mt-2 text-muted-foreground">{diferentes.listoBody}</p>
               <p className="mt-4 font-display text-xl italic text-primary">{diferentes.oferta}</p>
-              <a href={signup.ninos} target="_blank" rel="noreferrer" className={`${btn.primary} mt-5`}>
+              <Link to="/es/inscribirse" className={`${btn.primary} mt-5`}>
                 ¡Regístrarse hoy!
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -81,7 +81,7 @@ function Page() {
           Paquetes <Em>(USD)</Em>
         </Heading>
         <div className="mt-12">
-          <PlanGrid plans={paquetesNinos} href={signup.ninos} cta="¡Registrarse!" />
+          <PlanGrid plans={paquetesNinos} to="/es/inscribirse" cta="¡Registrarse!" />
         </div>
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">{politicaNinos}</p>
       </Section>

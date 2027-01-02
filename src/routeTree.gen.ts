@@ -33,6 +33,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as EsAdultasRouteImport } from './routes/es/adultas'
+import { Route as EsInscribirseRouteImport } from './routes/es/inscribirse'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -153,6 +154,11 @@ const EsAdultasRoute = EsAdultasRouteImport.update({
   path: '/es/adultas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsInscribirseRoute = EsInscribirseRouteImport.update({
+  id: '/es/inscribirse',
+  path: '/es/inscribirse',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/es/inscribirse': typeof EsInscribirseRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
 }
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/es/inscribirse': typeof EsInscribirseRoute
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
 }
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/es/inscribirse': typeof EsInscribirseRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
 }
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/blog/$slug'
     | '/es/adultas'
+    | '/es/inscribirse'
     | '/blog/'
     | '/es/'
   fileRoutesByTo: FileRoutesByTo
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/blog/$slug'
     | '/es/adultas'
+    | '/es/inscribirse'
     | '/blog'
     | '/es'
   id:
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/blog/$slug'
     | '/es/adultas'
+    | '/es/inscribirse'
     | '/blog/'
     | '/es/'
   fileRoutesById: FileRoutesById
@@ -332,6 +344,7 @@ export interface RootRouteChildren {
   TestimonialsRoute: typeof TestimonialsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EsAdultasRoute: typeof EsAdultasRoute
+  EsInscribirseRoute: typeof EsInscribirseRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
 }
@@ -506,6 +519,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsAdultasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/inscribirse': {
+      id: '/es/inscribirse'
+      path: '/es/inscribirse'
+      fullPath: '/es/inscribirse'
+      preLoaderRoute: typeof EsInscribirseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -542,6 +562,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestimonialsRoute: TestimonialsRoute,
   BlogSlugRoute: BlogSlugRoute,
   EsAdultasRoute: EsAdultasRoute,
+  EsInscribirseRoute: EsInscribirseRoute,
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,
 }

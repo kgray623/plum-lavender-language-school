@@ -37,7 +37,7 @@ use the editor.
 - Public inquiry forms submit through validated server functions; inquiry records are private in Lovable Cloud and notifications use notifyOwner after saving. Why: inquiries must survive email failures without exposing personal details.
 
 ## Payments
-- Class purchases go through the owner's own Stripe account via the Stripe pricing tables on `/enroll`; package buttons link there. No other payment provider code. Why: the school already sells through Stripe.
+- Class purchases go through the owner's own Stripe account via the Stripe pricing tables in `EnrollPage` (`/enroll`, `/es/inscribirse`); every enroll button links there, never to another site, and nothing uses a Stripe secret key. No other payment provider code. Why: the school already sells through Stripe.
 
 ## Search metadata
 - Every public route builds its head with `pageHead()` from `src/lib/seo.ts` (title, description, canonical, og:url, share image, JSON-LD); titles and descriptions live in `pageSeo` there. Why: canonical links and structured data must use the fixed site address and stay consistent.

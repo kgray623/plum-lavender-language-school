@@ -161,7 +161,7 @@ export function QuoteCard({ q, className }: { q: Quote; className?: string }) {
   );
 }
 
-export function PlanGrid({ plans, cta }: { plans: Plan[]; href?: string; cta: string }) {
+export function PlanGrid({ plans, cta, to = "/enroll", adult = false }: { plans: Plan[]; cta: string; to?: "/enroll" | "/es/inscribirse"; /** Adult plans open their own Stripe section; other plans open the top of the enroll page. */ adult?: boolean }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {plans.map((p) => (
@@ -171,7 +171,7 @@ export function PlanGrid({ plans, cta }: { plans: Plan[]; href?: string; cta: st
             {p.price} <span className="font-sans text-sm text-muted-foreground">USD</span>
           </p>
           <p className="mt-3 flex-1 text-muted-foreground">{p.detail}</p>
-          <Link to="/enroll" hash={/business|negocios/i.test(p.tier + p.detail) ? "business-english" : "regular-english"} aria-label={`${cta} ${p.tier}, ${p.detail}`} className={`${btn.sunshine} mt-6 w-full`}>{cta}</Link>
+          <Link to={to} {...(adult ? { hash: /business|negocios/i.test(p.tier + p.detail) ? "business-english" : "regular-english" } : {})} aria-label={`${cta} ${p.tier}, ${p.detail}`} className={`${btn.sunshine} mt-6 w-full`}>{cta}</Link>
         </div>
       ))}
     </div>

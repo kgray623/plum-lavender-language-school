@@ -6,7 +6,7 @@ import lessonPoster from "@/assets/adult-interactions-poster.jpg.asset.json";
 import businessImg from "@/assets/lesson-business.jpg";
 import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { adultPlans, adultTestimonials, adultsCopy, contact, signup, videos } from "@/lib/content";
+import { adultPlans, adultTestimonials, adultsCopy, contact, videos } from "@/lib/content";
 import { adultsServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/adults")({
@@ -26,7 +26,7 @@ function Page() {
           {opening.passion} <Em>{opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={signup.adults} target="_blank" rel="noreferrer" className={btn.primary}>{opening.enroll}</a>
+          <Link to="/enroll" className={btn.primary}>{opening.enroll}</Link>
           <a href={`mailto:${contact.email}`} className={btn.sunshine}>{opening.contact}</a>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{opening.offering}</p>
@@ -45,9 +45,9 @@ function Page() {
                 {p}
               </p>
             ))}
-            <a href={signup.adults} target="_blank" rel="noreferrer" className={`${btn.primary} mt-8`}>
+            <Link to="/enroll" className={`${btn.primary} mt-8`}>
               Sign Up Now!
-            </a>
+            </Link>
             <Link to="/testimonials" className={`${btn.outline} mt-4 sm:ml-3`}>Read Testimonials</Link>
           </div>
           <img src={businessImg} alt="A business professional practicing with his teacher during an online lesson" loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
@@ -74,7 +74,7 @@ function Page() {
         </Heading>
         <p className="mx-auto mt-4 max-w-xl text-center text-muted-foreground">We offer private 1 on 1 English classes to adult students from around the world</p>
         <div className="mt-12">
-          <PlanGrid plans={adultPlans} href={signup.adults} cta="Enroll Today!" />
+          <PlanGrid adult plans={adultPlans} cta="Enroll Today!" />
         </div>
         <div className="mt-10 rounded-[1.75rem] bg-secondary p-8 shadow-soft md:p-10">
           <p className="eyebrow inline-block rounded-full bg-sunshine px-4 py-2 text-sunshine-foreground">Group discount</p>

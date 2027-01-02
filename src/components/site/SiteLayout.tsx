@@ -29,12 +29,12 @@ type ClassMenuItem = {
 
 const classMenus: Record<Lang, ClassMenuItem[]> = {
   en: [
-    { to: "/children", label: "Children", pageLabel: "Children’s classes", trialLabel: "Free trial class" },
     { to: "/adults", label: "Adults", pageLabel: "Adult classes", trialLabel: "Free trial class" },
+    { to: "/children", label: "Children", pageLabel: "Children’s classes", trialLabel: "Free trial class" },
   ],
   es: [
-    { to: "/es", label: "Niños y adolescentes", pageLabel: "Clases para niños y adolescentes", trialLabel: "Clase de prueba gratuita" },
     { to: "/es/adultas", label: "Adultas", pageLabel: "Clases para adultas", trialLabel: "Clase de prueba gratuita" },
+    { to: "/es", label: "Niños y adolescentes", pageLabel: "Clases para niños y adolescentes", trialLabel: "Clase de prueba gratuita" },
   ],
 };
 
@@ -92,7 +92,7 @@ export function Wordmark({ className }: { className?: string }) {
 
 export function SiteLayout({ children, lang = "en", overlay = false }: { children: ReactNode; lang?: Lang; overlay?: boolean }) {
   const nav = lang === "es" ? navEs : navEn;
-  const enroll = lang === "es" ? { to: "/es" as const, hash: "paquetes", label: "Registrarse" } : { to: "/enroll" as const, hash: undefined, label: "Enroll" };
+  const enroll = lang === "es" ? { to: "/es/inscribirse" as const, label: "Registrarse" } : { to: "/enroll" as const, label: "Enroll" };
   const other = lang === "es" ? { to: "/" as const, label: "English" } : { to: "/es" as const, label: "Español" };
   const reviewLabel = lang === "es" ? "Reseñas" : "Leave a Review";
   const backToTop = () => {
@@ -143,7 +143,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </Link>
             <Link
               to={enroll.to}
-              {...(enroll.hash ? { hash: enroll.hash } : {})}
+             
               className={cn(
                 "rounded-full px-5 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5",
                 overlay ? "bg-on-media text-primary" : "bg-primary text-primary-foreground",
@@ -185,7 +185,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
                 <Link to={other.to} className="rounded-xl px-3 py-3 hover:bg-secondary">
                   {other.label}
                 </Link>
-                <Link to={enroll.to} {...(enroll.hash ? { hash: enroll.hash } : {})} className="mt-4 rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground">
+                <Link to={enroll.to} className="mt-4 rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground">
                   {enroll.label}
                 </Link>
               </nav>

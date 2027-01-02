@@ -34,8 +34,8 @@ const hours = `Office Hours: Monday – Friday, 9:00 a.m. – 9:00 p.m. CST (Sat
 const horas = `lunes a viernes de 9:00 a.m. a 9:00 p.m. CST (sábado y domingo cerrado)`;
 const contactBlock = `Email: ${email}. Phone: ${phone}. ${hours}`;
 const stripePrivacy = `[Stripe's Privacy Policy](https://stripe.com/privacy)`;
-const cancellationWording = `**All sales are final.** People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit.`;
-const cancellationWordingEs = `**Todas las ventas son finales.** Las personas que cancelen con un aviso previo de 24 horas pueden reprogramar su clase y no perder su crédito de clase. Las cancelaciones con menos de 24 horas de anticipación no tendrán ese derecho y perderán su crédito de clase.`;
+export const cancellationWording = `**All sales are final.** People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit.`;
+export const cancellationWordingEs = `**Todas las ventas son finales.** Las personas que cancelen con un aviso previo de 24 horas pueden reprogramar su clase y no perder su crédito de clase. Las cancelaciones con menos de 24 horas de anticipación no tendrán ese derecho y perderán su crédito de clase.`;
 
 export const privacyDoc: LegalDoc = {
   path: "/privacy",

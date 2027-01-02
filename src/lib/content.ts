@@ -13,11 +13,26 @@ export const contact = {
 export const footerAbout =
   "US English Teachers is an online language school registered in Omaha, Nebraska, USA. We teach private 1-on-1 online English classes for children and adults, plus French and Spanish. Our passion is teaching.";
 
-export const signup = {
-  children: "https://children.usenglishteachers.com/checkout",
-  adults: "https://adults.usenglishteachers.com/signup",
-  ninos: "https://espanol.usenglishteachers.com/registrarse",
-  adultas: "https://adultas.usenglishteachers.com/registrarse",
+// Enrollment happens on this site: /enroll (English) and /es/inscribirse (Spanish).
+export const enrollCopy = {
+  eyebrow: "Enroll",
+  title: "Plan",
+  titleEm: "Details",
+  sub: "All prices are in USD. Payments are processed securely by Stripe.",
+  includesTitle: "Each package includes:",
+  policyEyebrow: "Before you pay",
+  policyTitle: "Sales and cancellations",
+  policyLinks: "Read the full [Refund Policy](/refund-policy) and [Cancellation Policy](/cancellation-policy).",
+  chooseEyebrow: "Choose your class",
+  chooseTitle: "Two kinds of English for adults",
+  chooseCta: "See plans and enroll",
+  groupEyebrow: "Group discount",
+  frameTitle: "plans and secure Stripe checkout",
+  tables: {
+    "regular-english": { eyebrow: "Adult English", title: "Adult English Classes", subtitle: "Private 1-on-1 online English lessons for adults." },
+    "business-english": { eyebrow: "Adult Business English", title: "Adult Business English Classes", subtitle: "Private 1-on-1 English coaching tailored for workplace communication." },
+    french: { eyebrow: "French", title: "French Classes", subtitle: "Private 1-on-1 online French lessons with experienced teachers." },
+  },
 };
 
 export const inquiryCopy = {

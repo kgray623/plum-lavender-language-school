@@ -97,3 +97,31 @@ export const adultas = {
     "El pago es por cada persona en su grupo. Para recibir el descuento y ser un grupo confirmado, todas las personas en su grupo tienen que pagar y recibir confirmación.",
   ],
 };
+
+// Página de inscripción en español (/es/inscribirse).
+export const inscribirseCopy = {
+  eyebrow: "Inscripción",
+  title: "Detalles del",
+  titleEm: "plan",
+  sub: "Todos los precios están en USD. Los pagos se procesan de forma segura con Stripe.",
+  includesTitle: "Cada paquete incluye:",
+  includes: [
+    "Una clase de inglés privada y personalizada por Zoom con un profesor capacitado",
+    "Un reporte detallado de lo que aprendió el estudiante",
+    "Una grabación de la clase",
+    "Se puede asignar tarea si se solicita",
+  ],
+  policyEyebrow: "Antes de pagar",
+  policyTitle: "Ventas y cancelaciones",
+  policyLinks: "Lea la [Política de reembolsos](/refund-policy) y la [Política de cancelación](/cancellation-policy) completas.",
+  chooseEyebrow: "Elija su clase",
+  chooseTitle: "Dos tipos de inglés para adultos",
+  chooseCta: "Ver planes e inscribirse",
+  groupEyebrow: "Descuento para grupos",
+  frameTitle: "planes y pago seguro con Stripe",
+  tables: {
+    "regular-english": { eyebrow: "Inglés para adultos", title: "Clases de inglés para adultos", subtitle: "Clases privadas 1 a 1 de inglés en línea para adultos." },
+    "business-english": { eyebrow: "Inglés de negocios para adultos", title: "Clases de inglés de negocios para adultos", subtitle: "Clases privadas 1 a 1 de inglés enfocadas en la comunicación en el trabajo." },
+    french: { eyebrow: "Francés", title: "Clases de francés", subtitle: "Clases privadas 1 a 1 de francés en línea con profesores con experiencia." },
+  },
+};
