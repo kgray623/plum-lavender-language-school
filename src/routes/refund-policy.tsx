@@ -4,6 +4,7 @@ import { LegalPage, legalHead } from "@/components/site/LegalPage";
 import { refundDoc } from "@/lib/content-legal";
 
 export const Route = createFileRoute("/refund-policy")({
+  staticData: { sitemap: true },
   head: () => legalHead(refundDoc),
   component: Page,
 });

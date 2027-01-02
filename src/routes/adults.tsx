@@ -9,6 +9,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultPlans, adultTestimonials, adultsCopy, contact, signup, videos } from "@/lib/content";
 
 export const Route = createFileRoute("/adults")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "English Classes for Adults — US English Teachers" },

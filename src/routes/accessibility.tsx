@@ -4,6 +4,7 @@ import { LegalPage, legalHead } from "@/components/site/LegalPage";
 import { accessibilityDoc } from "@/lib/content-legal";
 
 export const Route = createFileRoute("/accessibility")({
+  staticData: { sitemap: true },
   head: () => legalHead(accessibilityDoc),
   component: Page,
 });

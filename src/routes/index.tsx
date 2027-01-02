@@ -12,6 +12,7 @@ const title = "US English Teachers — Private Online 1 to 1 English Classes";
 const description = "Private, personalized online 1 to 1 English classes for adults and children.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title },

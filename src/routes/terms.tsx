@@ -4,6 +4,7 @@ import { LegalPage, legalHead } from "@/components/site/LegalPage";
 import { termsDoc } from "@/lib/content-legal";
 
 export const Route = createFileRoute("/terms")({
+  staticData: { sitemap: true },
   head: () => legalHead(termsDoc),
   component: Page,
 });

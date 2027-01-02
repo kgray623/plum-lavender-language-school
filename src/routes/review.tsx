@@ -20,6 +20,7 @@ interface PendingReview {
 }
 
 export const Route = createFileRoute("/review")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Leave a Review — US English Teachers" },

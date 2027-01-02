@@ -9,6 +9,7 @@ import { contact, signup, videos } from "@/lib/content";
 import { adultas } from "@/lib/content-es";
 
 export const Route = createFileRoute("/es/adultas")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Clases de Inglés para Mujeres Adultas — US English Teachers" },

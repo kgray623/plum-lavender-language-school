@@ -1,4 +1,5 @@
 # Current tasks
+- XML sitemap: router-based /sitemap.xml lists 17 public English and Spanish pages, including seven legal pages and Leave a Review; noindex sign-in, reset-password and Your classes are excluded. robots.txt keeps all existing rules and adds the public Sitemap line. Valid XML; all 17 destinations returned 200 in the preview and all 25 tests pass. Preview only; live sitemap appears after the owner publishes.
 - Back-to-top footer button: English “Back to top” and Spanish “Volver arriba”; mouse, Tab/Enter, accessible-name, focus-return and scroll checks passed on all 19 public pages plus the signed-in dashboard at 360x631 and 1280x1800. Dashboard checked with a test student. Preview only.
 - Top menus: Leave a Review / Reseñas and a Legal dropdown with all seven legal pages added to English and Spanish desktop/mobile menus; footer links unchanged. Verified on all 19 public pages plus the signed-in dashboard at 360x631 and 1280x1800, including Enter, arrow keys, Escape, Tab order, accessible names/roles and link destinations. Preview only.
 - Design refinements and enrollment FAQ links verified on phone (360×631) and desktop (1280×1800).

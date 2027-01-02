@@ -10,7 +10,8 @@ import { paymentCopy as copy } from "@/lib/content";
 import { supabase } from "@/integrations/supabase/client";
 import { formatClassMoney } from "@/lib/class-calculator";
 const itemSchema = z.array(z.object({ label: z.string(), quantity: z.number(), classes: z.number() }));
-export const Route = createFileRoute("/_authenticated/dashboard")({ head: () => ({ meta: [{ title: "Your classes — US English Teachers" }, { name: "description", content: copy.dashboardIntro }, { property: "og:title", content: copy.dashboardTitle }, { property: "og:description", content: copy.dashboardIntro }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }), component: Page });
+export const Route = createFileRoute("/_authenticated/dashboard")({
+  staticData: { sitemap: false }, head: () => ({ meta: [{ title: "Your classes — US English Teachers" }, { name: "description", content: copy.dashboardIntro }, { property: "og:title", content: copy.dashboardTitle }, { property: "og:description", content: copy.dashboardIntro }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }), component: Page });
 function Page() {
   const [page, setPage] = useState(0); const getOrders = useServerFn(getClassOrders); const navigate = useNavigate(); const queryClient = useQueryClient();
   const orders = useQuery({ queryKey: ["class-orders", page], queryFn: () => getOrders({ data: { page } }) });

@@ -5,6 +5,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultTestimonials, homeTestimonials, videos } from "@/lib/content";
 
 export const Route = createFileRoute("/testimonials")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Testimonials — US English Teachers" },

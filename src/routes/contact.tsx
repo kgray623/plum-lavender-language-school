@@ -7,6 +7,7 @@ import { InquiryForm } from "@/components/site/InquiryForm";
 import { contact, videos } from "@/lib/content";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Contact Us — US English Teachers" },

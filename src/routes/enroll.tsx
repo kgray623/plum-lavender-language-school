@@ -68,6 +68,7 @@ function StripePricingTable({ pricingTableId, title }: { pricingTableId: string;
 }
 
 export const Route = createFileRoute("/enroll")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Enroll — US English Teachers" },

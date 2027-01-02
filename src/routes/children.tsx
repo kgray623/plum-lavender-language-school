@@ -9,6 +9,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { childrenPage as copy, childrenPillars, childrenPlans, countries, homeTestimonials, levels, signup, videos, whyEnroll } from "@/lib/content";
 
 export const Route = createFileRoute("/children")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: copy.title },

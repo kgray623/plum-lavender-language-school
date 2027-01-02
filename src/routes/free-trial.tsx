@@ -7,6 +7,7 @@ import { InquiryForm } from "@/components/site/InquiryForm";
 import { childrenPillars, freeTrial, levels } from "@/lib/content";
 
 export const Route = createFileRoute("/free-trial")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Free Trial Class — US English Teachers" },

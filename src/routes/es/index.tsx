@@ -9,6 +9,7 @@ import { contact, signup, videos } from "@/lib/content";
 import { contactoTexto, diferentes, niveles, paquetesNinos, pilares, politicaNinos, porQue, testimonios, testimoniosIntro } from "@/lib/content-es";
 
 export const Route = createFileRoute("/es/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Clases de Inglés para niños y adolescentes — US English Teachers" },
