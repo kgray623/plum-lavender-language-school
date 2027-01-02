@@ -26,7 +26,7 @@ function Page() {
           {opening.passion} <Em>{opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/enroll" className={btn.primary}>{opening.enroll}</Link>
+          <Link to="/enroll" search={{ plan: "regular-english" }} className={btn.primary}>{opening.enroll}</Link>
           <a href={`mailto:${contact.email}`} className={btn.sunshine}>{opening.contact}</a>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{opening.offering}</p>
@@ -45,7 +45,7 @@ function Page() {
                 {p}
               </p>
             ))}
-            <Link to="/enroll" className={`${btn.primary} mt-8`}>
+            <Link to="/enroll" search={{ plan: "regular-english" }} className={`${btn.primary} mt-8`}>
               Sign Up Now!
             </Link>
             <Link to="/testimonials" className={`${btn.outline} mt-4 sm:ml-3`}>Read Testimonials</Link>

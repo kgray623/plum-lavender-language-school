@@ -3,8 +3,6 @@ import { ArrowRight, Phone } from "lucide-react";
 
 import businessImg from "@/assets/lesson-business.jpg";
 import childImg from "@/assets/lesson-child.jpg";
-import adultImg from "@/assets/lesson-adult.jpg";
-import teenImg from "@/assets/lesson-teen.jpg";
 import lessonVideo from "@/assets/adult-interactions.mp4.asset.json";
 import portraitVideo from "@/assets/adult-interactions-portrait.mp4.asset.json";
 import lessonPoster from "@/assets/adult-interactions-poster.jpg.asset.json";
@@ -71,7 +69,7 @@ function Index() {
                 <p className="font-semibold">{businessPlan.tier}</p>
                 <p className="mt-2 text-muted-foreground">{businessPlan.detail}</p>
                 <p className="mt-3 font-display text-4xl text-primary">{businessPlan.price} <span className="font-sans text-sm">USD</span></p>
-                <Link to="/enroll" hash="business-english" className={`${btn.primary} mt-5`}>{copy.packageCta}</Link>
+                <Link to="/enroll" search={{ plan: "business-english" }} className={`${btn.primary} mt-5`}>{copy.packageCta}</Link>
               </div>
             )}
             <p className="mt-8 font-semibold">{copy.lengths}</p>
@@ -85,7 +83,7 @@ function Index() {
             </div>
             <p className="mt-8 font-semibold">Each package includes:</p>
             <CheckList items={packageIncludes} className="mt-4 text-left" />
-            <Link to="/enroll" className={`${btn.primary} mt-8`}>
+            <Link to="/enroll" search={{ plan: "business-english" }} className={`${btn.primary} mt-8`}>
               Get started <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -100,30 +98,6 @@ function Index() {
               {copy.childrenHeading} <Em>{copy.childrenHeadingEm}</Em>
             </Heading>
             <Link to="/children" className={`${btn.outline} mt-6`}>{copy.childrenLabel}</Link>
-          </div>
-        </div>
-      </Section>
-
-      <Section id="spanish-adults">
-        <div lang="es" className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
-          <img src={adultImg} alt={copy.spanishAdultImageAlt} loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
-          <div className="text-center md:text-left">
-            <Heading eyebrow={copy.spanishNote} sub={copy.spanishAdultIntro}>
-              {copy.spanishAdultHeading} <Em>{copy.spanishAdultHeadingEm}</Em>
-            </Heading>
-            <Link to="/es/adultas" className={`${btn.outline} mt-6`}>{copy.spanishLabel}</Link>
-          </div>
-        </div>
-      </Section>
-
-      <Section tone="soft" id="spanish-children">
-        <div lang="es" className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
-          <img src={teenImg} alt={copy.spanishChildrenImageAlt} loading="lazy" width={1280} height={720} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
-          <div className="text-center md:text-left">
-            <Heading eyebrow={copy.spanishNote} sub={copy.spanishChildrenIntro}>
-              {copy.spanishChildrenHeading} <Em>{copy.spanishChildrenHeadingEm}</Em>
-            </Heading>
-            <Link to="/es" className={`${btn.outline} mt-6`}>{copy.childrenSpanishLabel}</Link>
           </div>
         </div>
       </Section>

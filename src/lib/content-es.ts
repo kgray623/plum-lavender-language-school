@@ -115,7 +115,7 @@ export const inscribirseCopy = {
   policyTitle: "Ventas y cancelaciones",
   policyLinks: "Lea la [Política de reembolsos](/refund-policy) y la [Política de cancelación](/cancellation-policy) completas.",
   chooseEyebrow: "Elija su clase",
-  chooseTitle: "Dos tipos de inglés para adultos",
+  chooseTitle: "Elija su clase",
   chooseCta: "Ver planes e inscribirse",
   groupEyebrow: "Descuento para grupos",
   frameTitle: "planes y pago seguro con Stripe",

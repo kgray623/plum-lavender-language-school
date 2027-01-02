@@ -22,12 +22,12 @@ export const organizationLd: JsonLd = {
   name: SITE_NAME,
   url: siteUrl("/"),
   image: SHARE_IMAGE_URL,
-  description: "Online language school registered in Omaha, Nebraska. Private 1-on-1 online English classes for children and adults, plus French and Spanish lessons, taught on Zoom.",
+  description: "Online language school registered in Omaha, Nebraska. Private 1-on-1 online English classes for children and adults, plus French lessons, taught on Zoom.",
   telephone: "+1-402-885-4880",
   email: contact.email,
   address: { "@type": "PostalAddress", addressLocality: "Omaha", addressRegion: "NE", addressCountry: "US" },
   areaServed: "Worldwide",
-  knowsLanguage: ["en", "es", "fr"],
+  knowsLanguage: ["en", "fr"],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -90,10 +90,10 @@ function serviceLd(opts: { path: string; name: string; description: string; audi
 export const childrenServiceLd = serviceLd({
   path: "/children",
   name: "Private online language classes for children",
-  description: "Private 1-on-1 online English, Spanish or French classes for children and teens ages 5–18, customized to each child.",
+  description: "Private 1-on-1 online English or French classes for children and teens ages 5–18, customized to each child.",
   audience: "Children and teens ages 5–18",
   lang: "en",
-  teaches: ["English", "Spanish", "French"],
+  teaches: ["English", "French"],
   plans: childrenPlans,
 });
 
@@ -205,7 +205,7 @@ const hours = contact.hours[0]?.time ?? "";
 // Titles stay under about 60 characters and descriptions under about 155.
 export const pageSeo = {
   home: { path: "/", title: "Online Business English Classes | US English Teachers", description: "Private 1-on-1 online Business English for working adults and professionals. Personalized English lessons on Zoom, plus classes for children." },
-  children: { path: "/children", alternate: "/es", title: "Online English Classes for Kids | US English Teachers", description: "Private 1-on-1 online English, Spanish and French classes for kids and teens ages 5–18 with native-speaking teachers. Free 10-minute trial class." },
+  children: { path: "/children", alternate: "/es", title: "Online English Classes for Kids | US English Teachers", description: "Private 1-on-1 online English and French classes for kids and teens ages 5–18 with native-speaking teachers. Free 10-minute trial class." },
   adults: { path: "/adults", alternate: "/es/adultas", title: "Online English Classes for Adults | US English Teachers", description: "Learn English online with a private 1-on-1 English tutor. ESL and Business English classes for adults from around the world. Packages from $75." },
   testimonials: { path: "/testimonials", title: "Online English Class Reviews | US English Teachers", description: "Read what parents and adult students say about their private online English lessons with US English Teachers, and watch parent video reviews." },
   inscribirse: { path: "/es/inscribirse", alternate: "/enroll", lang: "es", title: "Inscripción a clases de inglés online | US English Teachers", description: "Elija sus clases privadas 1 a 1 de inglés, inglés de negocios o francés en línea. Precios en USD y pago seguro con Stripe." },
@@ -214,7 +214,7 @@ export const pageSeo = {
   contact: { path: "/contact", title: "Contact US English Teachers | Online English Tutor", description: `Ask about private online English lessons for kids and adults. Call 402-885-4880 or email us, Monday to Friday, ${hours}.` },
   review: { path: "/review", title: "Leave a Review | US English Teachers", description: "Share your experience of private online English classes with US English Teachers on Trustpilot, or send us your review." },
   ninos: { path: "/es", alternate: "/children", lang: "es", title: "Clases de inglés en línea para niños | US English Teachers", description: "Clases de inglés en línea, privadas 1 a 1, para niños y adolescentes de 5 a 18 años con profesores de EE. UU. Paquetes desde $65 USD." },
-  blog: { path: "/blog", title: "Language Learning Blog | US English Teachers", description: "Answers to common questions about learning English, Spanish and French online: finding a tutor, private vs group classes, kids' lessons and more." },
+  blog: { path: "/blog", title: "Language Learning Blog | US English Teachers", description: "Answers to common questions about learning English and French online: finding a tutor, private vs group classes, kids' lessons and more." },
   adultas: { path: "/es/adultas", alternate: "/adults", lang: "es", title: "Clases de inglés online para adultas | US English Teachers", description: "Aprenda inglés online en clases privadas 1 a 1 para mujeres adultas de todo el mundo, con profesores de inglés titulados. Paquetes desde $75 USD." },
 } satisfies Record<string, Omit<HeadInput, "jsonLd">>;
 

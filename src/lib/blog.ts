@@ -46,7 +46,7 @@ export const blogCopy = {
 export const blogIndexCopy = {
   title: "Language learning",
   accent: "questions, answered",
-  intro: "Straight answers to the questions people ask most about learning English, Spanish and French online, from US English Teachers, an online language school with private 1-on-1 classes.",
+  intro: "Straight answers to the questions people ask most about learning English and French online, from US English Teachers, an online language school with private 1-on-1 classes.",
   english: "Articles in English",
   spanish: "Artículos en español",
   empty: "New articles are on the way.",

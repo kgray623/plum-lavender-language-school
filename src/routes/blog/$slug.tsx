@@ -91,7 +91,7 @@ function Page() {
             </div>
             <div className="mt-12 rounded-[1.75rem] border border-border bg-card p-7 text-center shadow-soft md:p-9">
               <p className="font-display text-2xl">{copy.next}</p>
-              <Link to={blogCtaPath(post.cta_path)} className={`${btn.sunshine} mt-5`}>
+              <Link to={blogCtaPath(post.cta_path)} {...(post.cta_path === "/enroll" && post.category === "French" ? { search: { plan: "french" } } : {})} className={`${btn.sunshine} mt-5`}>
                 {post.cta_label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>

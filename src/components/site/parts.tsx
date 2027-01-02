@@ -171,7 +171,7 @@ export function PlanGrid({ plans, cta, to = "/enroll", adult = false }: { plans:
             {p.price} <span className="font-sans text-sm text-muted-foreground">USD</span>
           </p>
           <p className="mt-3 flex-1 text-muted-foreground">{p.detail}</p>
-          <Link to={to} {...(adult ? { hash: /business|negocios/i.test(p.tier + p.detail) ? "business-english" : "regular-english" } : {})} aria-label={`${cta} ${p.tier}, ${p.detail}`} className={`${btn.sunshine} mt-6 w-full`}>{cta}</Link>
+          <Link to={to} {...(adult ? { search: { plan: /business|negocios/i.test(p.tier + p.detail) ? "business-english" : "regular-english" } } : {})} aria-label={`${cta} ${p.tier}, ${p.detail}`} className={`${btn.sunshine} mt-6 w-full`}>{cta}</Link>
         </div>
       ))}
     </div>

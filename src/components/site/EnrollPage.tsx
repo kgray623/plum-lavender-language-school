@@ -1,4 +1,6 @@
 import { createElement, useEffect, useRef } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { selectedPricingTable, stripePricingTables } from "@/lib/enrollment";
 
 import { rich } from "@/components/site/LegalPage";
 import { btn, CheckList, Em, Heading, Section } from "@/components/site/parts";
@@ -9,12 +11,6 @@ import { cancellationWording, cancellationWordingEs } from "@/lib/content-legal"
 
 const STRIPE_PUBLISHABLE_KEY =
   "pk_live_51KPtKrKyhh1EIDAJ40XGhK9ms8MnaHITu4hRose3TxN06IMh7JVHxWrdFk5KzTjiHjYLXE2vq4AipgWyPhg7eJuc004DSuVKKt";
-
-const STRIPE_PRICING_TABLES = [
-  { id: "regular-english", pricingTableId: "prctbl_1SMzgpKyhh1EIDAJ5uAeE8nQ" },
-  { id: "business-english", pricingTableId: "prctbl_1UqeS3Kyhh1EIDAJyk8u7R2A" },
-  { id: "french", pricingTableId: "prctbl_1UqeTdKyhh1EIDAJGlNE26iC" },
-] as const;
 
 function StripePricingTable({ pricingTableId, title }: { pricingTableId: string; title: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -52,7 +48,9 @@ function StripePricingTable({ pricingTableId, title }: { pricingTableId: string;
 }
 
 /** The enrollment page, shared by /enroll (English) and /es/inscribirse (Spanish). */
-export function EnrollPage({ lang }: { lang: "en" | "es" }) {
+export function EnrollPage({ lang, plan }: { lang: "en" | "es"; plan?: string | undefined }) {
+  const hash = useLocation({ select: (location) => location.hash });
+  const selected = selectedPricingTable(plan ?? hash);
   const es = lang === "es";
   const copy = es ? inscribirseCopy : enrollCopy;
   const includes = es ? inscribirseCopy.includes : packageIncludes;
@@ -82,25 +80,25 @@ export function EnrollPage({ lang }: { lang: "en" | "es" }) {
         </div>
       </Section>
 
-      <Section id="choose" className="md:py-16">
+      {!selected && <Section id="choose" className="md:py-16">
         <Heading eyebrow={copy.chooseEyebrow}>{copy.chooseTitle}</Heading>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {(["regular-english", "business-english"] as const).map((id) => (
+          {stripePricingTables.map(({ id }) => (
             <div key={id} className="flex flex-col rounded-[1.75rem] border border-border bg-card p-7 shadow-soft">
               <h3 className="text-2xl">{copy.tables[id].title}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{copy.tables[id].subtitle}</p>
-              <a href={`#${id}`} aria-label={`${copy.chooseCta}: ${copy.tables[id].title}`} className={`${btn.sunshine} mt-6 self-start`}>
+              <Link to={es ? "/es/inscribirse" : "/enroll"} search={{ plan: id }} aria-label={`${copy.chooseCta}: ${copy.tables[id].title}`} className={`${btn.sunshine} mt-6 self-start`}>
                 {copy.chooseCta}
-              </a>
+              </Link>
             </div>
           ))}
         </div>
-      </Section>
+      </Section>}
 
-      {STRIPE_PRICING_TABLES.map((table, idx) => {
+      {(selected ? [selected] : []).map((table) => {
         const t = copy.tables[table.id];
         return (
-          <Section key={table.id} id={table.id} tone={idx % 2 === 0 ? "soft" : "plain"}>
+          <Section key={table.id} id={table.id} tone="soft">
             <Heading eyebrow={t.eyebrow} sub={t.subtitle}>
               {t.title}
             </Heading>

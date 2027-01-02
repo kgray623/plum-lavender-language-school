@@ -11,7 +11,7 @@ export const contact = {
 
 // Footer line on every English page: who the school is, what it teaches, for whom, how, and where it is registered.
 export const footerAbout =
-  "US English Teachers is an online language school registered in Omaha, Nebraska, USA. We teach private 1-on-1 online English classes for children and adults, plus French and Spanish. Our passion is teaching.";
+  "US English Teachers is an online language school registered in Omaha, Nebraska, USA. We teach private 1-on-1 online English classes for children and adults, plus French. Our passion is teaching.";
 
 // Enrollment happens on this site: /enroll (English) and /es/inscribirse (Spanish).
 export const enrollCopy = {
@@ -24,7 +24,7 @@ export const enrollCopy = {
   policyTitle: "Sales and cancellations",
   policyLinks: "Read the full [Refund Policy](/refund-policy) and [Cancellation Policy](/cancellation-policy).",
   chooseEyebrow: "Choose your class",
-  chooseTitle: "Two kinds of English for adults",
+  chooseTitle: "Choose your class",
   chooseCta: "See plans and enroll",
   groupEyebrow: "Group discount",
   frameTitle: "plans and secure Stripe checkout",
@@ -44,7 +44,7 @@ export const inquiryCopy = {
   lesson: "I’m interested in",
   lessonTypes: ["Children’s classes", "Adult classes", "Business English", "Free trial", "Other"] as const,
   language: "Language",
-  languages: ["English", "Spanish", "French"] as const,
+  languages: ["English", "French"] as const,
   message: "Your message",
   submit: "Send lesson inquiry",
   sending: "Saving your inquiry…",
@@ -70,7 +70,7 @@ export const homePage = {
   heading: "English for your",
   headingEm: "professional goals.",
   intro: "Private 1-on-1 online English classes for working adults and business professionals. Each class is personalized to your needs and English goals.",
-  languages: "Our teachers also offer French and Spanish lessons.",
+  languages: "Our teachers also offer French lessons.",
   choose: "Explore classes for adults and professionals:",
   businessLabel: "Business English & adult classes",
   businessNote: "Private 1 on 1",
@@ -85,7 +85,7 @@ export const homePage = {
   childrenEyebrow: "Also for younger learners",
   childrenHeading: "English classes for",
   childrenHeadingEm: "children and teens",
-  childrenIntro: "Private 1-on-1 online English, Spanish or French classes for ages 5–18, customized to each child.",
+  childrenIntro: "Private 1-on-1 online English or French classes for ages 5–18, customized to each child.",
   childrenLabel: "Classes for children",
   childrenSpanishLabel: "Clases de inglés para niños y adolescentes",
   spanishAdultHeading: "Clases de inglés para",
@@ -196,9 +196,9 @@ export const enrollmentLinks = { children: "Classes for children", adults: "Adul
 export const countries = ["China", "France", "Portugal", "Saudi Arabia", "Czech Republic", "Mexico", "Brazil", "Japan", "Korea", "…and more!"];
 
 export const whyEnroll = [
-  "US English Teachers offers private online customized English, Spanish, or French classes for your child.",
+  "US English Teachers offers private online customized English or French classes for your child.",
   "Our English teachers are US-based and hold a bachelor’s degree.",
-  "All teachers are native speakers of the language they teach. Our Spanish and French teachers bring language expertise from around the world.",
+  "All teachers are native speakers of the language they teach. Our French teachers bring language expertise from around the world.",
   "5 stars from over 5,000 classes taught to students worldwide",
 ];
 
@@ -212,11 +212,11 @@ export const levels = [
 export const childrenPillars = [
   {
     title: "Dedicated Staff",
-    body: "Every teacher at US English Teachers is dedicated to education. All of our teachers pass extensive training, hold a bachelor’s degree, and have years of teaching experience. Our English teachers are US-based; our native-speaking Spanish and French teachers may be based elsewhere in the world.",
+    body: "Every teacher at US English Teachers is dedicated to education. All of our teachers pass extensive training, hold a bachelor’s degree, and have years of teaching experience. Our English teachers are US-based; our native-speaking French teachers may be based elsewhere in the world.",
   },
   {
     title: "Curriculum",
-    body: "Unlike other online schools, we offer private one-on-one classes. Each class is customized to your child’s needs and interests. Goals can be set right from the start, with bi-yearly checkups to ensure your child is reaching those goals. Our classes focus on listening, speaking, reading, and writing in English, Spanish, or French.",
+    body: "Unlike other online schools, we offer private one-on-one classes. Each class is customized to your child’s needs and interests. Goals can be set right from the start, with bi-yearly checkups to ensure your child is reaching those goals. Our classes focus on listening, speaking, reading, and writing in English or French.",
   },
   {
     title: "Philosophy",
@@ -228,16 +228,16 @@ export type Plan = { tier: string; detail: string; price: string };
 
 export const childrenPage = {
   title: "Language Classes for Children — US English Teachers",
-  description: "Private online English, Spanish, and French classes for ages 5–18 with trained, native-speaking teachers.",
+  description: "Private online English and French classes for ages 5–18 with trained, native-speaking teachers.",
   passion: "Our passion is",
   teaching: "teaching.",
   enroll: "Enroll today",
   trial: "Free trial class",
-  offering: "Private one-on-one English, Spanish, or French classes for your child.",
+  offering: "Private one-on-one English or French classes for your child.",
   why: "Why enroll with us?",
   customized: "Customized classes,",
   forChild: "just for your child",
-  languages: "English · Spanish · French",
+  languages: "English · French",
   level: "A level for",
   everyLearner: "every learner",
   fromHome: "Learn languages",

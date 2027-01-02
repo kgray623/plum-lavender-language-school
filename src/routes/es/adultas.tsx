@@ -25,7 +25,7 @@ function Page() {
           {adultas.opening.passion} <Em>{adultas.opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/es/inscribirse" className={btn.primary}>{adultas.opening.enroll}</Link>
+          <Link to="/es/inscribirse" search={{ plan: "regular-english" }} className={btn.primary}>{adultas.opening.enroll}</Link>
           <a href={`mailto:${contact.email}`} className={btn.sunshine}>{adultas.opening.contact}</a>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{adultas.intro[1]}</p>

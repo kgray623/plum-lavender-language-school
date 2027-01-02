@@ -165,7 +165,7 @@ export const termsDoc: LegalDoc = {
   title: "Terms of",
   accent: "Service",
   metaTitle: "Terms of Service | US English Teachers",
-  description: "Terms for private online English, Spanish and French classes with US English Teachers: payments, cancellations, hours and Nebraska governing law.",
+  description: "Terms for private online English and French classes with US English Teachers: payments, cancellations, hours and Nebraska governing law.",
   sections: [
     {
       heading: "1. Classes & Free Trial",
