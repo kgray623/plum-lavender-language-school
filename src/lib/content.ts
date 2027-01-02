@@ -359,3 +359,15 @@ export const paymentCopy = {
   order: "Order", subtotal: "Class subtotal", paidTotal: "Paid total", classCount: "Purchased classes",
 };
 
+
+export const businessPageCopy = {
+  "eyebrow": "Business English · Private · Online",
+  "title": "English for your",
+  "titleEm": "professional goals",
+  "intro": "Private 1-on-1 online Business English classes for working adults and business professionals. Each class is personalized to your needs and English goals.",
+  "heading": "Adult Business English",
+  "body": "Private English coaching tailored for workplace communication. Learn online with US English Teachers, a school registered in Omaha, Nebraska.",
+  "enroll": "Enroll in Business English",
+  "explore": "Explore Business English",
+  "policy": "Sales and cancellations"
+};

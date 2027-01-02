@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AdultsRouteImport } from './routes/adults'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BusinessEnglishRouteImport } from './routes/business-english'
 import { Route as CancellationPolicyRouteImport } from './routes/cancellation-policy'
 import { Route as ChildrenRouteImport } from './routes/children'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -35,6 +36,7 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as EsAdultasRouteImport } from './routes/es/adultas'
 import { Route as EsFrancesRouteImport } from './routes/es/frances'
+import { Route as EsInglesDeNegociosRouteImport } from './routes/es/ingles-de-negocios'
 import { Route as EsInscribirseRouteImport } from './routes/es/inscribirse'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +61,11 @@ const AdultsRoute = AdultsRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessEnglishRoute = BusinessEnglishRouteImport.update({
+  id: '/business-english',
+  path: '/business-english',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CancellationPolicyRoute = CancellationPolicyRouteImport.update({
@@ -166,6 +173,11 @@ const EsFrancesRoute = EsFrancesRouteImport.update({
   path: '/es/frances',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsInglesDeNegociosRoute = EsInglesDeNegociosRouteImport.update({
+  id: '/es/ingles-de-negocios',
+  path: '/es/ingles-de-negocios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsInscribirseRoute = EsInscribirseRouteImport.update({
   id: '/es/inscribirse',
   path: '/es/inscribirse',
@@ -177,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/accessibility': typeof AccessibilityRoute
   '/adults': typeof AdultsRoute
   '/auth': typeof AuthRoute
+  '/business-english': typeof BusinessEnglishRoute
   '/cancellation-policy': typeof CancellationPolicyRoute
   '/children': typeof ChildrenRoute
   '/contact': typeof ContactRoute
@@ -196,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
   '/es/frances': typeof EsFrancesRoute
+  '/es/ingles-de-negocios': typeof EsInglesDeNegociosRoute
   '/es/inscribirse': typeof EsInscribirseRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
@@ -205,6 +219,7 @@ export interface FileRoutesByTo {
   '/accessibility': typeof AccessibilityRoute
   '/adults': typeof AdultsRoute
   '/auth': typeof AuthRoute
+  '/business-english': typeof BusinessEnglishRoute
   '/cancellation-policy': typeof CancellationPolicyRoute
   '/children': typeof ChildrenRoute
   '/contact': typeof ContactRoute
@@ -224,6 +239,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
   '/es/frances': typeof EsFrancesRoute
+  '/es/ingles-de-negocios': typeof EsInglesDeNegociosRoute
   '/es/inscribirse': typeof EsInscribirseRoute
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
@@ -235,6 +251,7 @@ export interface FileRoutesById {
   '/accessibility': typeof AccessibilityRoute
   '/adults': typeof AdultsRoute
   '/auth': typeof AuthRoute
+  '/business-english': typeof BusinessEnglishRoute
   '/cancellation-policy': typeof CancellationPolicyRoute
   '/children': typeof ChildrenRoute
   '/contact': typeof ContactRoute
@@ -254,6 +271,7 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
   '/es/frances': typeof EsFrancesRoute
+  '/es/ingles-de-negocios': typeof EsInglesDeNegociosRoute
   '/es/inscribirse': typeof EsInscribirseRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
@@ -265,6 +283,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/adults'
     | '/auth'
+    | '/business-english'
     | '/cancellation-policy'
     | '/children'
     | '/contact'
@@ -284,6 +303,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/es/adultas'
     | '/es/frances'
+    | '/es/ingles-de-negocios'
     | '/es/inscribirse'
     | '/blog/'
     | '/es/'
@@ -293,6 +313,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/adults'
     | '/auth'
+    | '/business-english'
     | '/cancellation-policy'
     | '/children'
     | '/contact'
@@ -312,6 +333,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/es/adultas'
     | '/es/frances'
+    | '/es/ingles-de-negocios'
     | '/es/inscribirse'
     | '/blog'
     | '/es'
@@ -322,6 +344,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/adults'
     | '/auth'
+    | '/business-english'
     | '/cancellation-policy'
     | '/children'
     | '/contact'
@@ -341,6 +364,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/es/adultas'
     | '/es/frances'
+    | '/es/ingles-de-negocios'
     | '/es/inscribirse'
     | '/blog/'
     | '/es/'
@@ -352,6 +376,7 @@ export interface RootRouteChildren {
   AccessibilityRoute: typeof AccessibilityRoute
   AdultsRoute: typeof AdultsRoute
   AuthRoute: typeof AuthRoute
+  BusinessEnglishRoute: typeof BusinessEnglishRoute
   CancellationPolicyRoute: typeof CancellationPolicyRoute
   ChildrenRoute: typeof ChildrenRoute
   ContactRoute: typeof ContactRoute
@@ -370,6 +395,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   EsAdultasRoute: typeof EsAdultasRoute
   EsFrancesRoute: typeof EsFrancesRoute
+  EsInglesDeNegociosRoute: typeof EsInglesDeNegociosRoute
   EsInscribirseRoute: typeof EsInscribirseRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
@@ -410,6 +436,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business-english': {
+      id: '/business-english'
+      path: '/business-english'
+      fullPath: '/business-english'
+      preLoaderRoute: typeof BusinessEnglishRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cancellation-policy': {
@@ -559,6 +592,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsFrancesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/ingles-de-negocios': {
+      id: '/es/ingles-de-negocios'
+      path: '/es/ingles-de-negocios'
+      fullPath: '/es/ingles-de-negocios'
+      preLoaderRoute: typeof EsInglesDeNegociosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/inscribirse': {
       id: '/es/inscribirse'
       path: '/es/inscribirse'
@@ -586,6 +626,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccessibilityRoute: AccessibilityRoute,
   AdultsRoute: AdultsRoute,
   AuthRoute: AuthRoute,
+  BusinessEnglishRoute: BusinessEnglishRoute,
   CancellationPolicyRoute: CancellationPolicyRoute,
   ChildrenRoute: ChildrenRoute,
   ContactRoute: ContactRoute,
@@ -604,6 +645,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   EsAdultasRoute: EsAdultasRoute,
   EsFrancesRoute: EsFrancesRoute,
+  EsInglesDeNegociosRoute: EsInglesDeNegociosRoute,
   EsInscribirseRoute: EsInscribirseRoute,
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,

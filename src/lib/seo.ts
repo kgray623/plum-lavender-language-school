@@ -208,6 +208,8 @@ const hours = contact.hours[0]?.time ?? "";
 
 // Titles stay under about 60 characters and descriptions under about 155.
 export const pageSeo = {
+  businessEnglish: { path: "/business-english", alternate: "/es/ingles-de-negocios", title: "Online Business English Classes | US English Teachers", description: "Private 1-on-1 online Business English for working adults and professionals. Personalized workplace English lessons with secure Stripe enrollment." },
+  inglesNegocios: { path: "/es/ingles-de-negocios", alternate: "/business-english", lang: "es", title: "Inglés de negocios en línea | US English Teachers", description: "Clases privadas 1 a 1 de inglés de negocios en línea para adultos y profesionales. Inglés para el trabajo e inscripción segura con Stripe." },
   home: { path: "/", title: "Online Business English Classes | US English Teachers", description: "Private 1-on-1 online Business English for working adults and professionals. Personalized English lessons on Zoom, plus classes for children." },
   children: { path: "/children", alternate: "/es", title: "Online English Classes for Kids | US English Teachers", description: "Private 1-on-1 online English classes for kids and teens ages 5–18 with native-speaking teachers. Free 10-minute trial class." },
   french: { path: "/french", alternate: "/es/frances", title: "Private Online French Classes | US English Teachers", description: "Learn French online in private 1-on-1 lessons with experienced, native-speaking teachers. Personalized classes with secure Stripe enrollment." },

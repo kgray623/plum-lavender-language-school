@@ -26,15 +26,16 @@ type ClassMenuItem = {
   label: string;
   pageLabel: string;
   trialLabel: string;
+  business?: { to: "/business-english" | "/es/ingles-de-negocios"; label: string };
 };
 
 const classMenus: Record<Lang, ClassMenuItem[]> = {
   en: [
-    { to: "/adults", label: "Adults", pageLabel: "Adult classes", trialLabel: "Free trial class" },
+    { to: "/adults", label: "Adults", pageLabel: "Adult classes", trialLabel: "Free trial class", business: { to: "/business-english", label: "Business English" } },
     { to: "/children", label: "Children", pageLabel: "Children’s classes", trialLabel: "Free trial class" },
   ],
   es: [
-    { to: "/es/adultas", label: "Adultas", pageLabel: "Clases para adultas", trialLabel: "Clase de prueba gratuita" },
+    { to: "/es/adultas", label: "Adultas", pageLabel: "Clases para adultas", trialLabel: "Clase de prueba gratuita", business: { to: "/es/ingles-de-negocios", label: "Inglés de negocios" } },
     { to: "/es", label: "Niños y adolescentes", pageLabel: "Clases para niños y adolescentes", trialLabel: "Clase de prueba gratuita" },
   ],
 };
@@ -51,6 +52,9 @@ function ClassDropdown({ item }: { item: ClassMenuItem }) {
         <DropdownMenuItem asChild className="cursor-pointer py-2.5">
           <Link to={item.to}>{item.pageLabel}</Link>
         </DropdownMenuItem>
+        {item.business && <DropdownMenuItem asChild className="cursor-pointer py-2.5">
+          <Link to={item.business.to}>{item.business.label}</Link>
+        </DropdownMenuItem>}
         <DropdownMenuItem asChild className="cursor-pointer py-2.5">
           <Link to="/free-trial">{item.trialLabel}</Link>
         </DropdownMenuItem>
@@ -70,6 +74,9 @@ function MobileClassDropdown({ item }: { item: ClassMenuItem }) {
         <Link to={item.to} className="rounded-xl px-3 py-3 text-base hover:bg-secondary">
           {item.pageLabel}
         </Link>
+        {item.business && <Link to={item.business.to} className="rounded-xl px-3 py-3 text-base hover:bg-secondary">
+          {item.business.label}
+        </Link>}
         <Link to="/free-trial" className="rounded-xl px-3 py-3 text-base hover:bg-secondary">
           {item.trialLabel}
         </Link>
@@ -91,7 +98,7 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
-export function SiteLayout({ children, lang = "en", overlay = false, enrollmentPlan }: { children: ReactNode; lang?: Lang; overlay?: boolean; enrollmentPlan?: "regular-english" | "french" }) {
+export function SiteLayout({ children, lang = "en", overlay = false, enrollmentPlan }: { children: ReactNode; lang?: Lang; overlay?: boolean; enrollmentPlan?: "regular-english" | "business-english" | "french" }) {
   const nav = lang === "es" ? navEs : navEn;
   const enroll = lang === "es" ? { to: "/es/inscribirse" as const, label: "Registrarse" } : { to: "/enroll" as const, label: "Enroll" };
   const other = lang === "es" ? { to: "/" as const, label: "English" } : { to: "/es" as const, label: "Español" };

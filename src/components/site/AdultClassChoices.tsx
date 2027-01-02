@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
 import { btn } from "@/components/site/parts";
-import { adultsCopy, enrollCopy } from "@/lib/content";
-import { adultas, inscribirseCopy } from "@/lib/content-es";
+import { adultsCopy, businessPageCopy, enrollCopy } from "@/lib/content";
+import { adultas, businessPageCopyEs, inscribirseCopy } from "@/lib/content-es";
 
 /** Separate adult options, each linking to its assigned enrollment table. */
 export function AdultClassChoices({ lang }: { lang: "en" | "es" }) {
@@ -10,6 +10,7 @@ export function AdultClassChoices({ lang }: { lang: "en" | "es" }) {
   const copy = es ? inscribirseCopy : enrollCopy;
   const cta = es ? adultas.opening.enroll : adultsCopy.opening.enroll;
   const choices = es ? adultas.choices : adultsCopy.choices;
+  const business = es ? businessPageCopyEs : businessPageCopy;
 
   return (
     <div className="mx-auto mt-10 max-w-4xl text-left">
@@ -29,6 +30,9 @@ export function AdultClassChoices({ lang }: { lang: "en" | "es" }) {
               >
                 {cta}
               </Link>
+              {plan === "business-english" && <Link to={es ? "/es/ingles-de-negocios" : "/business-english"} className="mt-5 text-primary underline underline-offset-4">
+                {business.explore}
+              </Link>}
             </div>
           );
         })}

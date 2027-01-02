@@ -140,3 +140,15 @@ export const inscribirseCopy = {
     french: { eyebrow: "Francés", title: "Clases de francés", subtitle: "Clases privadas 1 a 1 de francés en línea con profesores con experiencia." },
   },
 };
+
+export const businessPageCopyEs = {
+  "eyebrow": "Inglés de negocios · Privado · En línea",
+  "title": "Inglés para sus",
+  "titleEm": "metas profesionales",
+  "intro": "Clases privadas 1 a 1 de inglés de negocios en línea para adultos y profesionales. Cada clase se personaliza según sus necesidades y metas de inglés.",
+  "heading": "Inglés de negocios para adultos",
+  "body": "Clases de inglés enfocadas en la comunicación en el trabajo. Aprenda en línea con US English Teachers, una escuela registrada en Omaha, Nebraska.",
+  "enroll": "Inscribirse en inglés de negocios",
+  "explore": "Explorar inglés de negocios",
+  "policy": "Ventas y cancelaciones"
+};

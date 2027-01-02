@@ -69,7 +69,7 @@ function Index() {
                 <p className="font-semibold">{businessPlan.tier}</p>
                 <p className="mt-2 text-muted-foreground">{businessPlan.detail}</p>
                 <p className="mt-3 font-display text-4xl text-primary">{businessPlan.price} <span className="font-sans text-sm">USD</span></p>
-                <Link to="/enroll" search={{ plan: "business-english" }} className={`${btn.primary} mt-5`}>{copy.packageCta}</Link>
+                <Link to="/business-english" className={`${btn.primary} mt-5`}>{copy.packageCta}</Link>
               </div>
             )}
             <p className="mt-8 font-semibold">{copy.lengths}</p>
@@ -83,7 +83,7 @@ function Index() {
             </div>
             <p className="mt-8 font-semibold">Each package includes:</p>
             <CheckList items={packageIncludes} className="mt-4 text-left" />
-            <Link to="/enroll" search={{ plan: "business-english" }} className={`${btn.primary} mt-8`}>
+            <Link to="/business-english" className={`${btn.primary} mt-8`}>
               Get started <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
