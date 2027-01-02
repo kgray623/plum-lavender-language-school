@@ -1,6 +1,6 @@
 # Current tasks
-- Back-to-top footer button: English “Back to top” and Spanish “Volver arriba”, with mouse, Tab/Enter, accessible-name, focus-return and scroll checks passed on all 19 public pages at 360x631 and 1280x1800; signed-in dashboard check in progress. Preview only.
-- Top menus: add Leave a Review and a Legal dropdown linking to Privacy, Terms, Refund, Cancellation, Cookies, Data Rights and Accessibility on English and Spanish desktop/mobile menus; keep footer links unchanged. Keyboard and screen-reader semantics to be checked on phone and desktop. Preview only.
+- Back-to-top footer button: English “Back to top” and Spanish “Volver arriba”; mouse, Tab/Enter, accessible-name, focus-return and scroll checks passed on all 19 public pages plus the signed-in dashboard at 360x631 and 1280x1800. Dashboard checked with a test student. Preview only.
+- Top menus: Leave a Review / Reseñas and a Legal dropdown with all seven legal pages added to English and Spanish desktop/mobile menus; footer links unchanged. Verified on all 19 public pages plus the signed-in dashboard at 360x631 and 1280x1800, including Enter, arrow keys, Escape, Tab order, accessible names/roles and link destinations. Preview only.
 - Design refinements and enrollment FAQ links verified on phone (360×631) and desktop (1280×1800).
 - Children’s page video, multilingual copy, child photo, class links, and reduced-motion playback verified on phone (360×631) and desktop (1280×1800).
 - Direct teacher video: waiting for Jacquelyn’s original recording; retain the existing video until supplied.
