@@ -48,6 +48,44 @@ export const videos = {
 
 export const focusAreas = ["Reading", "Listening", "Pronunciation", "Grammar", "Speaking"];
 
+export const homePage = {
+  welcome: "Welcome to",
+  videoLine: "Private 1-on-1 online Business English.",
+  eyebrow: "Business English · Private · Online",
+  heading: "English for your",
+  headingEm: "professional goals.",
+  intro: "Private 1-on-1 online English classes for working adults and business professionals. Each class is personalized to your needs and English goals.",
+  languages: "Our teachers also offer French and Spanish lessons.",
+  choose: "Explore classes for adults and professionals:",
+  businessLabel: "Business English & adult classes",
+  businessNote: "Private 1 on 1",
+  spanishLabel: "Clases de inglés para adultos",
+  spanishNote: "En español",
+  packageEyebrow: "Business English",
+  packageHeading: "English classes for",
+  packageHeadingEm: "adults",
+  packageIntro: "Learn online from home with a teacher who customizes each private class to your English goals.",
+  packageCta: "Explore Business English plans",
+  lengths: "English class lengths",
+  childrenEyebrow: "Also for younger learners",
+  childrenHeading: "English classes for",
+  childrenHeadingEm: "children and teens",
+  childrenIntro: "Private 1-on-1 online English, Spanish or French classes for ages 5–18, customized to each child.",
+  childrenLabel: "Classes for children",
+  childrenSpanishLabel: "Clases de inglés para niños y adolescentes",
+  spanishAdultHeading: "Clases de inglés para",
+  spanishAdultHeadingEm: "adultos",
+  spanishAdultIntro: "Clases privadas 1 a 1 de inglés en línea para mujeres adultas de todo el mundo, con un paquete para profesionales de negocios.",
+  spanishChildrenHeading: "Clases de inglés para",
+  spanishChildrenHeadingEm: "niños y adolescentes",
+  spanishChildrenIntro: "Clases privadas 1 a 1 de inglés en línea para niños y adolescentes de 5 a 18 años con profesores de EE. UU.",
+  spanishAdultImageAlt: "Una estudiante adulta en una clase de inglés en línea",
+  spanishChildrenImageAlt: "Una estudiante adolescente leyendo durante una clase de inglés en línea",
+  businessImageAlt: "An adult practicing English during an online business lesson",
+};
+
+export const childLessonImageAlt = "A young student waving to his teacher during an online lesson";
+
 export const classLengths = [
   { minutes: "25", label: "25 minute private English class" },
   { minutes: "40", label: "40 minute private English class" },

@@ -107,6 +107,16 @@ export const adultsServiceLd = serviceLd({
   plans: adultPlans,
 });
 
+export const homeBusinessServiceLd = serviceLd({
+  path: "/",
+  name: "Private online Business English classes",
+  description: "Private 1-on-1 online Business English for working adults and professionals, personalized to each student's English goals. Diamond package: five 55-minute classes for $315 USD.",
+  audience: "Working adults and business professionals",
+  lang: "en",
+  teaches: ["English"],
+  plans: adultPlans.filter((plan) => plan.tier === "Diamond Package for Business English"),
+});
+
 export const ninosServiceLd = serviceLd({
   path: "/es",
   name: "Clases privadas de inglés en línea para niños y adolescentes",
@@ -194,7 +204,7 @@ const hours = contact.hours[0]?.time ?? "";
 
 // Titles stay under about 60 characters and descriptions under about 155.
 export const pageSeo = {
-  home: { path: "/", title: "Private Online English Classes | US English Teachers", description: "Private 1-on-1 online English classes for kids and adults with trained US teachers on Zoom. ESL lessons, plus French and Spanish. Free trial class." },
+  home: { path: "/", title: "Online Business English Classes | US English Teachers", description: "Private 1-on-1 online Business English for working adults and professionals. Personalized English lessons on Zoom, plus classes for children." },
   children: { path: "/children", alternate: "/es", title: "Online English Classes for Kids | US English Teachers", description: "Private 1-on-1 online English, Spanish and French classes for kids and teens ages 5–18 with native-speaking teachers. Free 10-minute trial class." },
   adults: { path: "/adults", alternate: "/es/adultas", title: "Online English Classes for Adults | US English Teachers", description: "Learn English online with a private 1-on-1 English tutor. ESL and Business English classes for adults from around the world. Packages from $75." },
   testimonials: { path: "/testimonials", title: "Online English Class Reviews | US English Teachers", description: "Read what parents and adult students say about their private online English lessons with US English Teachers, and watch parent video reviews." },

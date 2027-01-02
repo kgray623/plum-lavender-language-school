@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import childPhoto from "@/assets/child-reading.jpg.asset.json";
+import childLessonPhoto from "@/assets/lesson-child.jpg";
 import lessonVideo from "@/assets/children-learning.mp4.asset.json";
 import portraitVideo from "@/assets/children-learning-portrait.mp4.asset.json";
 import lessonPoster from "@/assets/children-learning-poster.jpg.asset.json";
 import { CheckList, Chips, Em, Heading, HeroVideo, Levels, Pillars, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { childrenPage as copy, childrenPillars, childrenPlans, countries, homeTestimonials, levels, signup, videos, whyEnroll } from "@/lib/content";
+import { childLessonImageAlt, childrenPage as copy, childrenPillars, childrenPlans, countries, homeTestimonials, levels, signup, videos, whyEnroll } from "@/lib/content";
 import { childrenServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/children")({
@@ -37,7 +38,10 @@ function Page() {
           <Heading eyebrow={copy.why}>
             {copy.customized} <Em>{copy.forChild}</Em>
           </Heading>
-          <CheckList items={whyEnroll} className="text-lg" />
+          <div>
+            <CheckList items={whyEnroll} className="text-lg" />
+            <img src={childLessonPhoto} alt={childLessonImageAlt} loading="lazy" width={1280} height={720} className="mt-8 aspect-[4/3] w-full rounded-[2rem] object-cover shadow-soft" />
+          </div>
         </div>
       </Section>
 
