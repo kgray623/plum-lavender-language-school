@@ -287,4 +287,3 @@ export const paymentCopy = {
   order: "Order", subtotal: "Class subtotal", paidTotal: "Paid total", classCount: "Purchased classes",
 };
 
-export * from "./content-legal";
