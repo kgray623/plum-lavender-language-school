@@ -7,22 +7,11 @@ import { Chips, CheckList, Em, Heading, HeroVideo, Pillars, QuoteCard, Section, 
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { classLengths, contact, countries, enrollmentLinks, faqs, focusAreas, homeFeatures, homeTestimonials, packageIncludes, teacher, videos } from "@/lib/content";
-
-const title = "US English Teachers — Private Online 1 to 1 English Classes";
-const description = "Private, personalized online 1 to 1 English classes for adults and children.";
+import { pageHead, pageSeo, teacherLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.home, jsonLd: [teacherLd] }),
   component: Index,
 });
 

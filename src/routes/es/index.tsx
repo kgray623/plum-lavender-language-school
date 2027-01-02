@@ -7,19 +7,11 @@ import { Em, Heading, Levels, PageHero, Pillars, PlanGrid, QuoteCard, Section, Y
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { contact, signup, videos } from "@/lib/content";
 import { contactoTexto, diferentes, niveles, paquetesNinos, pilares, politicaNinos, porQue, testimonios, testimoniosIntro } from "@/lib/content-es";
+import { ninosServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/es/")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "Clases de Inglés para niños y adolescentes — US English Teachers" },
-      { name: "description", content: "Clases privadas 1 a 1 en línea para niños y adolescentes de 5 a 18 años con profesores de EE. UU." },
-      { property: "og:title", content: "Clases de Inglés para niños y adolescentes — US English Teachers" },
-      { property: "og:description", content: "Clases privadas 1 a 1 en línea para niños y adolescentes de 5 a 18 años con profesores de EE. UU." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.ninos, jsonLd: [ninosServiceLd] }),
   component: Page,
 });
 

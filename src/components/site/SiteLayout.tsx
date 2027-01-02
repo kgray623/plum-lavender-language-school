@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { contact } from "@/lib/content";
-import { horario } from "@/lib/content-es";
+import { contact, footerAbout } from "@/lib/content";
+import { footerAboutEs, horario } from "@/lib/content-es";
 import { legalLinks, skipLink } from "@/lib/content-legal";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,7 @@ const navEn = [
   { to: "/children", label: "Children" },
   { to: "/adults", label: "Adults" },
   { to: "/testimonials", label: "Testimonials" },
+  { to: "/blog", label: "Blog" },
   { to: "/free-trial", label: "Free Trial" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -23,6 +24,7 @@ const navEn = [
 const navEs = [
   { to: "/es", label: "Niños y adolescentes" },
   { to: "/es/adultas", label: "Adultas" },
+  { to: "/blog", label: "Blog" },
 ] as const;
 
 const legalPages = legalLinks.filter((l) => l.to !== "/review");
@@ -148,8 +150,9 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
           <div>
             <Wordmark />
             <p className="mt-5 max-w-xs text-sm leading-relaxed opacity-75">
-              {lang === "es" ? "Clases privadas 1 a 1 en línea con profesores de EE. UU." : "Private Online 1 on 1 English Classes. Our passion is teaching."}
+              {lang === "es" ? footerAboutEs : footerAbout}
             </p>
+            <Link to="/blog" className="mt-3 inline-block py-2 text-sm font-semibold underline underline-offset-4">Blog</Link>
           </div>
           <div>
             <h2 className="eyebrow font-sans opacity-70">{lang === "es" ? "Horario" : "Hours"}</h2>

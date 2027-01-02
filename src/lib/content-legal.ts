@@ -41,8 +41,8 @@ export const privacyDoc: LegalDoc = {
   path: "/privacy",
   title: "Privacy",
   accent: "Policy",
-  metaTitle: "Privacy Policy — US English Teachers",
-  description: "Privacy Policy, GDPR rights, Stripe payment processing, and minor protection standards for US English Teachers.",
+  metaTitle: "Privacy Policy | US English Teachers",
+  description: "How US English Teachers, an online English school, collects, uses and protects personal data, including children's data and Stripe payments.",
   sections: [
     {
       heading: "1. Who We Are",
@@ -164,8 +164,8 @@ export const termsDoc: LegalDoc = {
   path: "/terms",
   title: "Terms of",
   accent: "Service",
-  metaTitle: "Terms of Service — US English Teachers",
-  description: "Terms of Service, cancellation policy, Stripe payment terms, and operating hours for US English Teachers.",
+  metaTitle: "Terms of Service | US English Teachers",
+  description: "Terms for private online English, Spanish and French classes with US English Teachers: payments, cancellations, hours and Nebraska governing law.",
   sections: [
     {
       heading: "1. Classes & Free Trial",
@@ -269,7 +269,7 @@ export const refundDoc: LegalDoc = {
   path: "/refund-policy",
   title: "Refund",
   accent: "Policy",
-  metaTitle: "Refund Policy — US English Teachers",
+  metaTitle: "Refund Policy | US English Teachers",
   description: "Refund Policy for private online classes and class packages bought from US English Teachers.",
   sections: [
     {
@@ -321,7 +321,7 @@ export const cancellationDoc: LegalDoc = {
   path: "/cancellation-policy",
   title: "Cancellation",
   accent: "Policy",
-  metaTitle: "Cancellation Policy — US English Teachers",
+  metaTitle: "Cancellation Policy | US English Teachers",
   description: "24-hour cancellation and reschedule policy for private online classes with US English Teachers.",
   sections: [
     {
@@ -354,7 +354,7 @@ export const cookieDoc: LegalDoc = {
   path: "/cookie-policy",
   title: "Cookie",
   accent: "Policy",
-  metaTitle: "Cookie Policy — US English Teachers",
+  metaTitle: "Cookie Policy | US English Teachers",
   description: "The cookies and similar browser storage used on the US English Teachers website, and how to control them.",
   sections: [
     {
@@ -421,7 +421,7 @@ export const dataRightsDoc: LegalDoc = {
   path: "/data-rights",
   title: "Your Data",
   accent: "Rights",
-  metaTitle: "Your Data Rights (GDPR) — US English Teachers",
+  metaTitle: "Your Data Rights (GDPR) | US English Teachers",
   description: "Your rights over your personal data under the GDPR and similar privacy laws, and how to use them with US English Teachers.",
   sections: [
     {
@@ -486,8 +486,8 @@ export const accessibilityDoc: LegalDoc = {
   path: "/accessibility",
   title: "Accessibility",
   accent: "Statement",
-  metaTitle: "Accessibility Statement — US English Teachers",
-  description: "How US English Teachers works to make its website and online classes usable by people with disabilities, including visitors who are blind or have low vision.",
+  metaTitle: "Accessibility Statement | US English Teachers",
+  description: "How US English Teachers makes its website and online classes usable by people with disabilities, including visitors who are blind or have low vision.",
   sections: [
     {
       heading: "1. Our Commitment",

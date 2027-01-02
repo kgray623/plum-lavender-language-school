@@ -3,19 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Em, Heading, QuoteCard, Section, YouTube } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultTestimonials, homeTestimonials, videos } from "@/lib/content";
+import { pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/testimonials")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "Testimonials — US English Teachers" },
-      { name: "description", content: "5 star reviews from parents and adult students of US English Teachers." },
-      { property: "og:title", content: "Testimonials — US English Teachers" },
-      { property: "og:description", content: "5 star reviews from parents and adult students of US English Teachers." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.testimonials }),
   component: Page,
 });
 

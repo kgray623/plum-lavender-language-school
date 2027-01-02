@@ -9,6 +9,10 @@ export const contact = {
   ],
 };
 
+// Footer line on every English page: who the school is, what it teaches, for whom, how, and where it is registered.
+export const footerAbout =
+  "US English Teachers is an online language school registered in Omaha, Nebraska, USA. We teach private 1-on-1 online English classes for children and adults, plus French and Spanish. Our passion is teaching.";
+
 export const signup = {
   children: "https://children.usenglishteachers.com/checkout",
   adults: "https://adults.usenglishteachers.com/signup",

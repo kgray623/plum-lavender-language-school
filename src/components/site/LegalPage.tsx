@@ -2,25 +2,17 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { legalLinks, legalSummaryHeading, legalUpdated, type LegalBlock, type LegalDoc, type LegalPath } from "@/lib/content-legal";
+import { pageHead } from "@/lib/seo";
 import { Em, Heading, Section } from "./parts";
 import { SiteLayout } from "./SiteLayout";
 
 export function legalHead(doc: LegalDoc) {
-  return {
-    meta: [
-      { title: doc.metaTitle },
-      { name: "description", content: doc.description },
-      { property: "og:title", content: doc.metaTitle },
-      { property: "og:description", content: doc.description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  };
+  return pageHead({ path: doc.path, title: doc.metaTitle, description: doc.description });
 }
 
 const linkClass = "text-primary underline";
 
-function rich(text: string): ReactNode[] {
+export function rich(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
     if (part.startsWith("**")) return <strong key={i} className="text-foreground">{part.slice(2, -2)}</strong>;
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);

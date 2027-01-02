@@ -5,19 +5,11 @@ import { Em, Levels, PageHero, Pillars, Section, btn } from "@/components/site/p
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import { childrenPillars, freeTrial, levels } from "@/lib/content";
+import { pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/free-trial")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "Free Trial Class — US English Teachers" },
-      { name: "description", content: "1 free 10 minute trial class for new students at US English Teachers." },
-      { property: "og:title", content: "Free Trial Class — US English Teachers" },
-      { property: "og:description", content: "1 free 10 minute trial class for new students at US English Teachers." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.freeTrial }),
   component: Page,
 });
 

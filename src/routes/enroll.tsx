@@ -4,6 +4,7 @@ import { createElement, useEffect, useRef } from "react";
 import { CheckList, Em, Heading, Section } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultsCopy, packageIncludes } from "@/lib/content";
+import { pageHead, pageSeo } from "@/lib/seo";
 
 const STRIPE_PUBLISHABLE_KEY =
   "pk_live_51KPtKrKyhh1EIDAJ40XGhK9ms8MnaHITu4hRose3TxN06IMh7JVHxWrdFk5KzTjiHjYLXE2vq4AipgWyPhg7eJuc004DSuVKKt";
@@ -69,16 +70,7 @@ function StripePricingTable({ pricingTableId, title }: { pricingTableId: string;
 
 export const Route = createFileRoute("/enroll")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "Enroll — US English Teachers" },
-      { name: "description", content: "Plan details and live Stripe checkout for private online English and French classes." },
-      { property: "og:title", content: "Enroll — US English Teachers" },
-      { property: "og:description", content: "Plan details and live Stripe checkout for private online English and French classes." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.enroll }),
   component: Page,
 });
 

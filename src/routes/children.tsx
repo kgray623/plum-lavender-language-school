@@ -7,19 +7,11 @@ import lessonPoster from "@/assets/children-learning-poster.jpg.asset.json";
 import { CheckList, Chips, Em, Heading, HeroVideo, Levels, Pillars, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { childrenPage as copy, childrenPillars, childrenPlans, countries, homeTestimonials, levels, signup, videos, whyEnroll } from "@/lib/content";
+import { childrenServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/children")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: copy.title },
-      { name: "description", content: copy.description },
-      { property: "og:title", content: copy.title },
-      { property: "og:description", content: copy.description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.children, jsonLd: [childrenServiceLd] }),
   component: Page,
 });
 

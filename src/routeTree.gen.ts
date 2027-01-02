@@ -29,6 +29,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as EsAdultasRouteImport } from './routes/es/adultas'
 
@@ -131,6 +133,16 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsIndexRoute = EsIndexRouteImport.update({
   id: '/es/',
   path: '/es/',
@@ -162,7 +174,9 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -185,7 +199,9 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
 }
 export interface FileRoutesById {
@@ -210,7 +226,9 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
 }
 export interface FileRouteTypes {
@@ -235,7 +253,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/testimonials'
     | '/dashboard'
+    | '/blog/$slug'
     | '/es/adultas'
+    | '/blog/'
     | '/es/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -258,7 +278,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/testimonials'
     | '/dashboard'
+    | '/blog/$slug'
     | '/es/adultas'
+    | '/blog'
     | '/es'
   id:
     | '__root__'
@@ -282,7 +304,9 @@ export interface FileRouteTypes {
     | '/terms'
     | '/testimonials'
     | '/_authenticated/dashboard'
+    | '/blog/$slug'
     | '/es/adultas'
+    | '/blog/'
     | '/es/'
   fileRoutesById: FileRoutesById
 }
@@ -306,7 +330,9 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   EsAdultasRoute: typeof EsAdultasRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
 }
 
@@ -452,6 +478,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/': {
       id: '/es/'
       path: '/es'
@@ -500,7 +540,9 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   TestimonialsRoute: TestimonialsRoute,
+  BlogSlugRoute: BlogSlugRoute,
   EsAdultasRoute: EsAdultasRoute,
+  BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,
 }
 export const routeTree = rootRouteImport

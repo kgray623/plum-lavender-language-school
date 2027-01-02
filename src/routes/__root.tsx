@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -112,8 +113,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Spanish pages live under /es; tell browsers, screen readers and search engines which language the page is in.
+  // Spanish blog articles carry their language in the loaded article.
+  const lang = useRouterState({
+    select: (state) =>
+      /^\/es(\/|$)/.test(state.location.pathname) || state.matches.some((m) => (m.loaderData as { lang?: unknown } | undefined)?.lang === "es") ? "es" : "en",
+  });
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>

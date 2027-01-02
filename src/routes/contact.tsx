@@ -5,19 +5,11 @@ import { Em, Heading, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import { contact, videos } from "@/lib/content";
+import { pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "Contact Us — US English Teachers" },
-      { name: "description", content: `Email or call US English Teachers. Monday to Friday, ${contact.hours[0]?.time}.` },
-      { property: "og:title", content: "Contact Us — US English Teachers" },
-      { property: "og:description", content: `Email or call US English Teachers. Monday to Friday, ${contact.hours[0]?.time}.` },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.contact }),
   component: Page,
 });
 

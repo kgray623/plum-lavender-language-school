@@ -7,19 +7,11 @@ import businessImg from "@/assets/lesson-business.jpg";
 import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultPlans, adultTestimonials, adultsCopy, contact, signup, videos } from "@/lib/content";
+import { adultsServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/adults")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "English Classes for Adults — US English Teachers" },
-      { name: "description", content: "Private 1 on 1 online English classes for adult students from around the world. 5 stars from over 5,000 classes taught." },
-      { property: "og:title", content: "English Classes for Adults — US English Teachers" },
-      { property: "og:description", content: "Private 1 on 1 online English classes for adult students from around the world. 5 stars from over 5,000 classes taught." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.adults, jsonLd: [adultsServiceLd] }),
   component: Page,
 });
 

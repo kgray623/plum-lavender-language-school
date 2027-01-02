@@ -6,6 +6,9 @@ export const horario = [
   { days: "Sábado – Domingo", time: "Cerrado" },
 ];
 
+export const footerAboutEs =
+  "US English Teachers es una escuela de idiomas en línea registrada en Omaha, Nebraska, EE. UU. Ofrecemos clases privadas 1 a 1 de inglés en línea para niños, adolescentes y adultas, con profesores de EE. UU.";
+
 export const porQue =
   "¡US English Teachers ofrecen clases privadas personalizadas en línea para su hijo e hija! Todos los profesores son de los EE. UU. y tienen un titulo universitario.";
 

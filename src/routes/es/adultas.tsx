@@ -7,19 +7,11 @@ import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } fr
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { contact, signup, videos } from "@/lib/content";
 import { adultas } from "@/lib/content-es";
+import { adultasServiceLd, pageHead, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/es/adultas")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "Clases de Inglés para Mujeres Adultas — US English Teachers" },
-      { name: "description", content: "Clases privadas de inglés 1 a 1 en línea para mujeres adultas de todo el mundo." },
-      { property: "og:title", content: "Clases de Inglés para Mujeres Adultas — US English Teachers" },
-      { property: "og:description", content: "Clases privadas de inglés 1 a 1 en línea para mujeres adultas de todo el mundo." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.adultas, jsonLd: [adultasServiceLd] }),
   component: Page,
 });
 

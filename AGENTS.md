@@ -38,3 +38,9 @@ use the editor.
 
 ## Payments
 - Class purchases go through the owner's own Stripe account via the Stripe pricing tables on `/enroll`; package buttons link there. No other payment provider code. Why: the school already sells through Stripe.
+
+## Search metadata
+- Every public route builds its head with `pageHead()` from `src/lib/seo.ts` (title, description, canonical, og:url, share image, JSON-LD); titles and descriptions live in `pageSeo` there. Why: canonical links and structured data must use the fixed site address and stay consistent.
+
+## Blog
+- Articles are rows in the `blog_posts` table, read one at a time through `src/lib/blog.functions.ts`; never put article text in code files. Why: the collection grows, and new articles must not need a code change.

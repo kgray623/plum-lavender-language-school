@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 
 import { btn, Em, Heading, Section } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { pageHead, pageSeo } from "@/lib/seo";
 
 const TRUSTPILOT_URL = "https://www.trustpilot.com/evaluate/usenglishteachers.com";
 const PENDING_KEY = "uset_pending_reviews_v1";
@@ -21,15 +22,7 @@ interface PendingReview {
 
 export const Route = createFileRoute("/review")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title: "Leave a Review — US English Teachers" },
-      { name: "description", content: "Share your experience with US English Teachers on Trustpilot or submit a moderated review." },
-      { property: "og:title", content: "Leave a Review — US English Teachers" },
-      { property: "og:description", content: "Share your experience with US English Teachers on Trustpilot or submit a moderated review." },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+  head: () => pageHead({ ...pageSeo.review }),
   component: ReviewPage,
 });
 

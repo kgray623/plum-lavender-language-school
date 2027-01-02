@@ -14,6 +14,58 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_posts: {
+        Row: {
+          answer: string
+          body: string
+          category: string
+          cta_label: string
+          cta_path: string
+          description: string
+          id: string
+          lang: string
+          meta_title: string
+          published: boolean
+          published_at: string
+          slug: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: string
+          body: string
+          category: string
+          cta_label: string
+          cta_path?: string
+          description: string
+          id?: string
+          lang?: string
+          meta_title: string
+          published?: boolean
+          published_at?: string
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          body?: string
+          category?: string
+          cta_label?: string
+          cta_path?: string
+          description?: string
+          id?: string
+          lang?: string
+          meta_title?: string
+          published?: boolean
+          published_at?: string
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       class_orders: {
         Row: {
           billing_interval: string | null
