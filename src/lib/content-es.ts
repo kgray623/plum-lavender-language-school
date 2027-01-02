@@ -67,6 +67,10 @@ export const contactoTexto =
   "Contáctenos si tiene más preguntas. Envíenos un correo electrónico y nos pondremos en contacto con usted lo más pronto posible. ¡Gracias!";
 
 export const adultas = {
+  choices: {
+    "regular-english": { title: "Inglés para adultos", subtitle: "Clases privadas 1 a 1 de inglés en línea para adultos." },
+    "business-english": { title: "Inglés de negocios para adultos", subtitle: "Clases privadas 1 a 1 de inglés enfocadas en la comunicación en el trabajo." },
+  },
   opening: {
     passion: "Nuestra pasión es",
     teaching: "enseñar.",
@@ -99,6 +103,17 @@ export const adultas = {
 };
 
 // Página de inscripción en español (/es/inscribirse).
+
+export const frenchPageCopyEs = {
+  eyebrow: "Francés · Privado · En línea",
+  title: "Clases privadas de",
+  titleEm: "francés en línea",
+  intro: "Aprenda francés en clases privadas 1 a 1 en línea con profesores experimentados y hablantes nativos. US English Teachers está registrada en Omaha, Nebraska, y ofrece clases en línea a estudiantes de todo el mundo.",
+  teachers: "Nuestros profesores de francés son hablantes nativos de diferentes partes del mundo, incluida África. Las clases se personalizan según sus metas de aprendizaje.",
+  enroll: "Inscribirse en clases de francés",
+  contact: "Consultar sobre clases de francés",
+};
+
 export const inscribirseCopy = {
   eyebrow: "Inscripción",
   title: "Detalles del",
@@ -120,7 +135,7 @@ export const inscribirseCopy = {
   groupEyebrow: "Descuento para grupos",
   frameTitle: "planes y pago seguro con Stripe",
   tables: {
-    "regular-english": { eyebrow: "Inglés para adultos", title: "Clases de inglés para adultos", subtitle: "Clases privadas 1 a 1 de inglés en línea para adultos." },
+    "regular-english": { eyebrow: "Inglés", title: "Clases de inglés", subtitle: "Clases privadas 1 a 1 de inglés en línea para niños y adultos." },
     "business-english": { eyebrow: "Inglés de negocios para adultos", title: "Clases de inglés de negocios para adultos", subtitle: "Clases privadas 1 a 1 de inglés enfocadas en la comunicación en el trabajo." },
     french: { eyebrow: "Francés", title: "Clases de francés", subtitle: "Clases privadas 1 a 1 de francés en línea con profesores con experiencia." },
   },

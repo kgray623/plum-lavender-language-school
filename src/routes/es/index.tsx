@@ -17,9 +17,9 @@ export const Route = createFileRoute("/es/")({
 
 function Page() {
   return (
-    <SiteLayout lang="es">
+    <SiteLayout lang="es" enrollmentPlan="regular-english">
       <PageHero eyebrow="Clases Privadas 1 a 1 para niños y adolescentes" title={<>¡Nuestra pasión es <Em>enseñar Inglés!</Em></>} sub={porQue} image={teenImg} alt="Una estudiante adolescente leyendo en voz alta a su maestra durante una clase en línea">
-        <Link to="/es/inscribirse" className={btn.primary}>
+        <Link to="/es/inscribirse" search={{ plan: "regular-english" }} className={btn.primary}>
           ¡Registre a su hijo hoy!
         </Link>
         <a href="#aprende-mas" className={btn.outline}>
@@ -52,7 +52,7 @@ function Page() {
               <h3 className="text-2xl">{diferentes.listoTitle}</h3>
               <p className="mt-2 text-muted-foreground">{diferentes.listoBody}</p>
               <p className="mt-4 font-display text-xl italic text-primary">{diferentes.oferta}</p>
-              <Link to="/es/inscribirse" className={`${btn.primary} mt-5`}>
+              <Link to="/es/inscribirse" search={{ plan: "regular-english" }} className={`${btn.primary} mt-5`}>
                 ¡Regístrarse hoy!
               </Link>
             </div>

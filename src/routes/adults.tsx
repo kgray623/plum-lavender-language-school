@@ -4,6 +4,7 @@ import lessonVideo from "@/assets/adult-interactions.mp4.asset.json";
 import portraitVideo from "@/assets/adult-interactions-portrait.mp4.asset.json";
 import lessonPoster from "@/assets/adult-interactions-poster.jpg.asset.json";
 import businessImg from "@/assets/lesson-business.jpg";
+import { AdultClassChoices } from "@/components/site/AdultClassChoices";
 import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { adultPlans, adultTestimonials, adultsCopy, contact, videos } from "@/lib/content";
@@ -26,10 +27,10 @@ function Page() {
           {opening.passion} <Em>{opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/enroll" search={{ plan: "regular-english" }} className={btn.primary}>{opening.enroll}</Link>
           <a href={`mailto:${contact.email}`} className={btn.sunshine}>{opening.contact}</a>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{opening.offering}</p>
+        <AdultClassChoices lang="en" />
       </Section>
 
       <Section tone="soft">

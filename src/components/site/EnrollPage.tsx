@@ -58,7 +58,7 @@ export function EnrollPage({ lang, plan }: { lang: "en" | "es"; plan?: string | 
   const group = es ? adultas.grupo : adultsCopy.group;
 
   return (
-    <SiteLayout lang={lang}>
+    <SiteLayout lang={lang} {...(selected?.id === "french" || selected?.id === "regular-english" ? { enrollmentPlan: selected.id } : {})}>
       <section className="bg-wash px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-center">
           <Heading as="h1" eyebrow={copy.eyebrow} sub={copy.sub}>

@@ -21,6 +21,7 @@ import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DataRightsRouteImport } from './routes/data-rights'
 import { Route as EnrollRouteImport } from './routes/enroll'
 import { Route as FreeTrialRouteImport } from './routes/free-trial'
+import { Route as FrenchRouteImport } from './routes/french'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -33,6 +34,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as EsIndexRouteImport } from './routes/es/index'
 import { Route as EsAdultasRouteImport } from './routes/es/adultas'
+import { Route as EsFrancesRouteImport } from './routes/es/frances'
 import { Route as EsInscribirseRouteImport } from './routes/es/inscribirse'
 
 const IndexRoute = IndexRouteImport.update({
@@ -92,6 +94,11 @@ const EnrollRoute = EnrollRouteImport.update({
 const FreeTrialRoute = FreeTrialRouteImport.update({
   id: '/free-trial',
   path: '/free-trial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrenchRoute = FrenchRouteImport.update({
+  id: '/french',
+  path: '/french',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -154,6 +161,11 @@ const EsAdultasRoute = EsAdultasRouteImport.update({
   path: '/es/adultas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsFrancesRoute = EsFrancesRouteImport.update({
+  id: '/es/frances',
+  path: '/es/frances',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsInscribirseRoute = EsInscribirseRouteImport.update({
   id: '/es/inscribirse',
   path: '/es/inscribirse',
@@ -172,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/data-rights': typeof DataRightsRoute
   '/enroll': typeof EnrollRoute
   '/free-trial': typeof FreeTrialRoute
+  '/french': typeof FrenchRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -182,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/es/frances': typeof EsFrancesRoute
   '/es/inscribirse': typeof EsInscribirseRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
@@ -198,6 +212,7 @@ export interface FileRoutesByTo {
   '/data-rights': typeof DataRightsRoute
   '/enroll': typeof EnrollRoute
   '/free-trial': typeof FreeTrialRoute
+  '/french': typeof FrenchRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -208,6 +223,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/es/frances': typeof EsFrancesRoute
   '/es/inscribirse': typeof EsInscribirseRoute
   '/blog': typeof BlogIndexRoute
   '/es': typeof EsIndexRoute
@@ -226,6 +242,7 @@ export interface FileRoutesById {
   '/data-rights': typeof DataRightsRoute
   '/enroll': typeof EnrollRoute
   '/free-trial': typeof FreeTrialRoute
+  '/french': typeof FrenchRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -236,6 +253,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/es/adultas': typeof EsAdultasRoute
+  '/es/frances': typeof EsFrancesRoute
   '/es/inscribirse': typeof EsInscribirseRoute
   '/blog/': typeof BlogIndexRoute
   '/es/': typeof EsIndexRoute
@@ -254,6 +272,7 @@ export interface FileRouteTypes {
     | '/data-rights'
     | '/enroll'
     | '/free-trial'
+    | '/french'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
@@ -264,6 +283,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/blog/$slug'
     | '/es/adultas'
+    | '/es/frances'
     | '/es/inscribirse'
     | '/blog/'
     | '/es/'
@@ -280,6 +300,7 @@ export interface FileRouteTypes {
     | '/data-rights'
     | '/enroll'
     | '/free-trial'
+    | '/french'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
@@ -290,6 +311,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/blog/$slug'
     | '/es/adultas'
+    | '/es/frances'
     | '/es/inscribirse'
     | '/blog'
     | '/es'
@@ -307,6 +329,7 @@ export interface FileRouteTypes {
     | '/data-rights'
     | '/enroll'
     | '/free-trial'
+    | '/french'
     | '/privacy'
     | '/refund-policy'
     | '/reset-password'
@@ -317,6 +340,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/blog/$slug'
     | '/es/adultas'
+    | '/es/frances'
     | '/es/inscribirse'
     | '/blog/'
     | '/es/'
@@ -335,6 +359,7 @@ export interface RootRouteChildren {
   DataRightsRoute: typeof DataRightsRoute
   EnrollRoute: typeof EnrollRoute
   FreeTrialRoute: typeof FreeTrialRoute
+  FrenchRoute: typeof FrenchRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -344,6 +369,7 @@ export interface RootRouteChildren {
   TestimonialsRoute: typeof TestimonialsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EsAdultasRoute: typeof EsAdultasRoute
+  EsFrancesRoute: typeof EsFrancesRoute
   EsInscribirseRoute: typeof EsInscribirseRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EsIndexRoute: typeof EsIndexRoute
@@ -435,6 +461,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreeTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/french': {
+      id: '/french'
+      path: '/french'
+      fullPath: '/french'
+      preLoaderRoute: typeof FrenchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -519,6 +552,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsAdultasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/frances': {
+      id: '/es/frances'
+      path: '/es/frances'
+      fullPath: '/es/frances'
+      preLoaderRoute: typeof EsFrancesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/inscribirse': {
       id: '/es/inscribirse'
       path: '/es/inscribirse'
@@ -553,6 +593,7 @@ const rootRouteChildren: RootRouteChildren = {
   DataRightsRoute: DataRightsRoute,
   EnrollRoute: EnrollRoute,
   FreeTrialRoute: FreeTrialRoute,
+  FrenchRoute: FrenchRoute,
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
@@ -562,6 +603,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestimonialsRoute: TestimonialsRoute,
   BlogSlugRoute: BlogSlugRoute,
   EsAdultasRoute: EsAdultasRoute,
+  EsFrancesRoute: EsFrancesRoute,
   EsInscribirseRoute: EsInscribirseRoute,
   BlogIndexRoute: BlogIndexRoute,
   EsIndexRoute: EsIndexRoute,

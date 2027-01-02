@@ -71,7 +71,7 @@ function offers(plans: Plan[], url: string) {
   }));
 }
 
-function serviceLd(opts: { path: string; name: string; description: string; audience: string; lang: SeoLang; teaches: string[]; plans: Plan[] }): JsonLd {
+function serviceLd(opts: { path: string; name: string; description: string; audience: string; lang: SeoLang; teaches: string[]; plans: Plan[]; enrollmentPlan?: "regular-english" }): JsonLd {
   return {
     "@type": "Service",
     "@id": `${siteUrl(opts.path)}#classes`,
@@ -83,18 +83,21 @@ function serviceLd(opts: { path: string; name: string; description: string; audi
     areaServed: "Worldwide",
     availableChannel: { "@type": "ServiceChannel", name: "Zoom", availableLanguage: opts.teaches },
     audience: { "@type": "Audience", audienceType: opts.audience },
-    offers: offers(opts.plans, opts.lang === "es" ? siteUrl(opts.path) : siteUrl("/enroll")),
+    offers: offers(opts.plans, opts.enrollmentPlan
+      ? `${siteUrl(opts.lang === "es" ? "/es/inscribirse" : "/enroll")}?plan=${opts.enrollmentPlan}`
+      : opts.lang === "es" ? siteUrl(opts.path) : siteUrl("/enroll")),
   };
 }
 
 export const childrenServiceLd = serviceLd({
   path: "/children",
   name: "Private online language classes for children",
-  description: "Private 1-on-1 online English or French classes for children and teens ages 5–18, customized to each child.",
+  description: "Private 1-on-1 online English classes for children and teens ages 5–18, customized to each child.",
   audience: "Children and teens ages 5–18",
   lang: "en",
-  teaches: ["English", "French"],
+  teaches: ["English"],
   plans: childrenPlans,
+  enrollmentPlan: "regular-english",
 });
 
 export const adultsServiceLd = serviceLd({
@@ -125,6 +128,7 @@ export const ninosServiceLd = serviceLd({
   lang: "es",
   teaches: ["English"],
   plans: paquetesNinos,
+  enrollmentPlan: "regular-english",
 });
 
 export const adultasServiceLd = serviceLd({
@@ -205,7 +209,9 @@ const hours = contact.hours[0]?.time ?? "";
 // Titles stay under about 60 characters and descriptions under about 155.
 export const pageSeo = {
   home: { path: "/", title: "Online Business English Classes | US English Teachers", description: "Private 1-on-1 online Business English for working adults and professionals. Personalized English lessons on Zoom, plus classes for children." },
-  children: { path: "/children", alternate: "/es", title: "Online English Classes for Kids | US English Teachers", description: "Private 1-on-1 online English and French classes for kids and teens ages 5–18 with native-speaking teachers. Free 10-minute trial class." },
+  children: { path: "/children", alternate: "/es", title: "Online English Classes for Kids | US English Teachers", description: "Private 1-on-1 online English classes for kids and teens ages 5–18 with native-speaking teachers. Free 10-minute trial class." },
+  french: { path: "/french", alternate: "/es/frances", title: "Private Online French Classes | US English Teachers", description: "Learn French online in private 1-on-1 lessons with experienced, native-speaking teachers. Personalized classes with secure Stripe enrollment." },
+  frances: { path: "/es/frances", alternate: "/french", lang: "es", title: "Clases de francés en línea | US English Teachers", description: "Aprenda francés en clases privadas 1 a 1 en línea con profesores experimentados y hablantes nativos. Inscripción segura con Stripe." },
   adults: { path: "/adults", alternate: "/es/adultas", title: "Online English Classes for Adults | US English Teachers", description: "Learn English online with a private 1-on-1 English tutor. ESL and Business English classes for adults from around the world. Packages from $75." },
   testimonials: { path: "/testimonials", title: "Online English Class Reviews | US English Teachers", description: "Read what parents and adult students say about their private online English lessons with US English Teachers, and watch parent video reviews." },
   inscribirse: { path: "/es/inscribirse", alternate: "/enroll", lang: "es", title: "Inscripción a clases de inglés online | US English Teachers", description: "Elija sus clases privadas 1 a 1 de inglés, inglés de negocios o francés en línea. Precios en USD y pago seguro con Stripe." },

@@ -13,12 +13,13 @@ import { cn } from "@/lib/utils";
 type Lang = "en" | "es";
 
 const navEn = [
+  { to: "/french", label: "French" },
   { to: "/testimonials", label: "Testimonials" },
   { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
-const navEs = [{ to: "/blog", label: "Blog" }] as const;
+const navEs = [{ to: "/es/frances", label: "Francés" }, { to: "/blog", label: "Blog" }] as const;
 
 type ClassMenuItem = {
   to: "/children" | "/adults" | "/es" | "/es/adultas";
@@ -90,7 +91,7 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
-export function SiteLayout({ children, lang = "en", overlay = false }: { children: ReactNode; lang?: Lang; overlay?: boolean }) {
+export function SiteLayout({ children, lang = "en", overlay = false, enrollmentPlan }: { children: ReactNode; lang?: Lang; overlay?: boolean; enrollmentPlan?: "regular-english" | "french" }) {
   const nav = lang === "es" ? navEs : navEn;
   const enroll = lang === "es" ? { to: "/es/inscribirse" as const, label: "Registrarse" } : { to: "/enroll" as const, label: "Enroll" };
   const other = lang === "es" ? { to: "/" as const, label: "English" } : { to: "/es" as const, label: "Español" };
@@ -143,7 +144,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </Link>
             <Link
               to={enroll.to}
-             
+              {...(enrollmentPlan ? { search: { plan: enrollmentPlan } } : {})}
               className={cn(
                 "rounded-full px-5 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5",
                 overlay ? "bg-on-media text-primary" : "bg-primary text-primary-foreground",
@@ -185,7 +186,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
                 <Link to={other.to} className="rounded-xl px-3 py-3 hover:bg-secondary">
                   {other.label}
                 </Link>
-                <Link to={enroll.to} className="mt-4 rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground">
+                <Link to={enroll.to} {...(enrollmentPlan ? { search: { plan: enrollmentPlan } } : {})} className="mt-4 rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground">
                   {enroll.label}
                 </Link>
               </nav>

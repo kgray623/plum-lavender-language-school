@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 import lessonVideo from "@/assets/adult-interactions.mp4.asset.json";
 import portraitVideo from "@/assets/adult-interactions-portrait.mp4.asset.json";
 import lessonPoster from "@/assets/adult-interactions-poster.jpg.asset.json";
+import { AdultClassChoices } from "@/components/site/AdultClassChoices";
 import { Em, Heading, HeroVideo, PlanGrid, QuoteCard, Section, YouTube, btn } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { contact, videos } from "@/lib/content";
@@ -25,10 +26,10 @@ function Page() {
           {adultas.opening.passion} <Em>{adultas.opening.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/es/inscribirse" search={{ plan: "regular-english" }} className={btn.primary}>{adultas.opening.enroll}</Link>
           <a href={`mailto:${contact.email}`} className={btn.sunshine}>{adultas.opening.contact}</a>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{adultas.intro[1]}</p>
+        <AdultClassChoices lang="es" />
       </Section>
 
       <Section>

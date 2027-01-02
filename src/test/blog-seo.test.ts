@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { blogCtaPath, parseArticle } from "@/lib/blog";
-import { pageHead, pageSeo, SITE_URL } from "@/lib/seo";
+import { childrenServiceLd, ninosServiceLd, pageHead, pageSeo, SITE_URL } from "@/lib/seo";
 
 describe("blog article text", () => {
   it("splits headings, paragraphs and lists", () => {
@@ -20,6 +20,13 @@ describe("blog article text", () => {
 });
 
 describe("search metadata", () => {
+  it("keeps children's package offers on children's enrollment in both languages", () => {
+    for (const [service, path] of [[childrenServiceLd, "/enroll"], [ninosServiceLd, "/es/inscribirse"]] as const) {
+      const offers = service["offers"] as { url: string }[];
+      expect(offers).toHaveLength(6);
+      expect(offers.every((offer) => offer.url === `${SITE_URL}${path}?plan=regular-english`)).toBe(true);
+    }
+  });
   it("uses the public site address for canonical links and pairs English with Spanish", () => {
     const head = pageHead({ ...pageSeo.children });
     expect(head.links).toEqual([

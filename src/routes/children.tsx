@@ -19,7 +19,7 @@ export const Route = createFileRoute("/children")({
 function Page() {
   const featured = homeTestimonials[1];
   return (
-    <SiteLayout overlay>
+    <SiteLayout overlay enrollmentPlan="regular-english">
       <HeroVideo src={lessonVideo.url} mobileSrc={portraitVideo.url} poster={lessonPoster.url} />
 
       <Section className="text-center">
@@ -27,7 +27,7 @@ function Page() {
           {copy.passion} <Em>{copy.teaching}</Em>
         </Heading>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/enroll" className={btn.primary}>{copy.enroll}</Link>
+          <Link to="/enroll" search={{ plan: "regular-english" }} className={btn.primary}>{copy.enroll}</Link>
           <Link to="/free-trial" className={btn.outline}>{copy.trial}</Link>
         </div>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{copy.offering}</p>
