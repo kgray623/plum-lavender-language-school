@@ -34,6 +34,8 @@ const hours = `Office Hours: Monday – Friday, 9:00 a.m. – 9:00 p.m. CST (Sat
 const horas = `lunes a viernes de 9:00 a.m. a 9:00 p.m. CST (sábado y domingo cerrado)`;
 const contactBlock = `Email: ${email}. Phone: ${phone}. ${hours}`;
 const stripePrivacy = `[Stripe's Privacy Policy](https://stripe.com/privacy)`;
+const cancellationWording = `**All sales are final.** People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit.`;
+const cancellationWordingEs = `**Todas las ventas son finales.** Las personas que cancelen con un aviso previo de 24 horas pueden reprogramar su clase y no perder su crédito de clase. Las cancelaciones con menos de 24 horas de anticipación no tendrán ese derecho y perderán su crédito de clase.`;
 
 export const privacyDoc: LegalDoc = {
   path: "/privacy",
@@ -181,7 +183,7 @@ export const termsDoc: LegalDoc = {
     {
       heading: "3. Refund Policy",
       blocks: [
-        `**All sales are final.** People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit.`,
+        cancellationWording,
         `Please review your selected package length and schedule carefully before completing payment, or take advantage of the 10-minute free trial first.`,
         `Nothing in these terms removes a right to cancel or to a refund that the law gives you. The full policy is on our [Refund Policy](/refund-policy) page.`,
       ],
@@ -189,7 +191,7 @@ export const termsDoc: LegalDoc = {
     {
       heading: "4. 24-Hour Cancellation & Reschedule Policy",
       blocks: [
-        `Students or parents must provide at least **24 hours' notice** to cancel or reschedule a scheduled class. People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit. Cancellations made with less than 24 hours' notice or no-shows may be counted as a completed lesson.`,
+        cancellationWording,
         `The full policy is on our [Cancellation Policy](/cancellation-policy) page.`,
       ],
     },
@@ -244,16 +246,22 @@ export const termsDoc: LegalDoc = {
       ],
     },
     {
-      heading: "12. Changes to These Terms",
+      heading: "12. Governing Law",
+      blocks: [
+        `US English Teachers is registered in Omaha, Nebraska. These terms are governed by the laws of the State of Nebraska, United States.`,
+      ],
+    },
+    {
+      heading: "13. Changes to These Terms",
       blocks: [`If we change these terms, we will post the new version on this page and update the date at the top.`],
     },
     {
-      heading: "13. Contact",
+      heading: "14. Contact",
       blocks: [`Questions about these terms? Email ${email} or call ${phone}.`],
     },
   ],
   es: [
-    `**Todas las ventas son finales.** Los pagos se procesan en USD a través de **Stripe**. Quien cancela con 24 horas de aviso puede reprogramar su clase y conserva su crédito de clase. Las cancelaciones con menos de 24 horas de aviso pierden ese derecho y pierden el crédito de clase. Horario de atención: ${horas}.`,
+    `${cancellationWordingEs} Los pagos se procesan en USD a través de **Stripe**. Horario de atención: ${horas}. US English Teachers está registrada en Omaha, Nebraska. Estos términos se rigen por las leyes del Estado de Nebraska, Estados Unidos.`,
   ],
 };
 
@@ -267,7 +275,7 @@ export const refundDoc: LegalDoc = {
     {
       heading: "1. Our Policy",
       blocks: [
-        `**All sales are final.** People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit.`,
+        cancellationWording,
         `Please review your selected package length and schedule carefully before completing payment, or take advantage of the 10-minute free trial first.`,
         `This policy applies to every class and class package bought from US English Teachers. All prices are listed in USD.`,
       ],
@@ -305,7 +313,7 @@ export const refundDoc: LegalDoc = {
     { heading: "7. Questions About a Payment", blocks: [contactBlock] },
   ],
   es: [
-    `**Todas las ventas son finales.** Revise con cuidado la duración y el horario del paquete antes de pagar, o aproveche primero la clase de prueba gratuita de 10 minutos. Esta política no limita ningún derecho de cancelación o reembolso que le otorgue la ley de su país. Quien cancela con 24 horas de aviso puede reprogramar su clase y conserva su crédito de clase; con menos de 24 horas de aviso se pierde ese derecho y el crédito de clase. Los pagos se procesan a través de **Stripe**. Si tiene preguntas sobre un pago, escriba a ${email}.`,
+    `${cancellationWordingEs} Revise con cuidado la duración y el horario del paquete antes de pagar, o aproveche primero la clase de prueba gratuita de 10 minutos. Esta política no limita ningún derecho de cancelación o reembolso que le otorgue la ley de su país. Los pagos se procesan a través de **Stripe**. Si tiene preguntas sobre un pago, escriba a ${email}.`,
   ],
 };
 
@@ -319,7 +327,7 @@ export const cancellationDoc: LegalDoc = {
     {
       heading: "1. 24-Hour Cancellation & Reschedule Policy",
       blocks: [
-        `Students or parents must provide at least **24 hours' notice** to cancel or reschedule a scheduled class. People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit. Cancellations made with less than 24 hours' notice or no-shows may be counted as a completed lesson.`,
+        cancellationWording,
       ],
     },
     {
@@ -330,27 +338,15 @@ export const cancellationDoc: LegalDoc = {
       ],
     },
     {
-      heading: "3. Late Cancellations and No-Shows",
-      blocks: [
-        `Cancellations with less than 24 hours' notice lose the right to reschedule and lose their class credit. A class cancelled with less than 24 hours' notice, or a class the student does not attend, may be counted as a completed lesson and deducted from the classes you bought.`,
-      ],
-    },
-    {
-      heading: "4. Classes Cancelled With Enough Notice",
-      blocks: [
-        `People who cancel with 24 hours' notice can reschedule their class and keep their class credit. A class cancelled or rescheduled with at least 24 hours' notice is not counted as a completed lesson. We will arrange a new time with you.`,
-      ],
-    },
-    {
-      heading: "5. Cancelling an Order or Package",
+      heading: "3. Cancelling an Order or Package",
       blocks: [
         `Cancelling a purchase and refunds are covered by our [Refund Policy](/refund-policy). Nothing in this policy removes a right to cancel that the law gives you.`,
       ],
     },
-    { heading: "6. Contact", blocks: [contactBlock] },
+    { heading: "4. Contact", blocks: [contactBlock] },
   ],
   es: [
-    `Se requiere un aviso mínimo de **24 horas** para cancelar o reprogramar una clase. Quien cancela con 24 horas de aviso puede reprogramar su clase y conserva su crédito de clase. Las cancelaciones con menos de 24 horas de aviso pierden ese derecho y pierden el crédito de clase; estas cancelaciones o las ausencias pueden contarse como una clase completada. Para cancelar o reprogramar, escriba a ${email} o llame al ${phone}. Horario de atención: ${horas}.`,
+    `${cancellationWordingEs} Para cancelar o reprogramar, escriba a ${email} o llame al ${phone}. Horario de atención: ${horas}.`,
   ],
 };
 

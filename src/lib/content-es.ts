@@ -58,7 +58,7 @@ export const paquetesNinos: Plan[] = [
 ];
 
 export const politicaNinos =
-  "*Todas las ventas son finales. Las cancelaciones con un aviso de 24 horas pueden reprogramar su clase y no perder su crédito de clase. Las cancelaciones dentro de las 24 horas usará su crédito de clase.";
+  "*Todas las ventas son finales. Las personas que cancelen con un aviso previo de 24 horas pueden reprogramar su clase y no perder su crédito de clase. Las cancelaciones con menos de 24 horas de anticipación no tendrán ese derecho y perderán su crédito de clase.";
 
 export const contactoTexto =
   "Contáctenos si tiene más preguntas. Envíenos un correo electrónico y nos pondremos en contacto con usted lo más pronto posible. ¡Gracias!";
