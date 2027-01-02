@@ -111,7 +111,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </p>
           </div>
           <div>
-            <h3 className="eyebrow font-sans opacity-70">{lang === "es" ? "Horario" : "Hours"}</h3>
+            <h2 className="eyebrow font-sans opacity-70">{lang === "es" ? "Horario" : "Hours"}</h2>
             <dl className="mt-4 space-y-2 text-sm">
               {(lang === "es" ? horario : contact.hours).map((h) => (
                 <div key={h.days} className="flex justify-between gap-3 border-b border-on-media/15 pb-2">
@@ -122,7 +122,7 @@ export function SiteLayout({ children, lang = "en", overlay = false }: { childre
             </dl>
           </div>
           <div>
-            <h3 className="eyebrow font-sans opacity-70">{lang === "es" ? "Contáctenos" : "Contact us today"}</h3>
+            <h2 className="eyebrow font-sans opacity-70">{lang === "es" ? "Contáctenos" : "Contact us today"}</h2>
             <div className="mt-4 space-y-3 text-sm">
               <a href={contact.phoneHref} className="inline-flex items-center justify-center gap-3 rounded-full bg-sunshine px-5 py-3 font-bold text-sunshine-foreground shadow-soft">
                 <Phone className="h-4 w-4 shrink-0" /> {contact.phone}

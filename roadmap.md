@@ -17,14 +17,13 @@
 - Contact and free-trial inquiries saved with all details; verified on phone and desktop, one owner email confirmed sent, test rows removed. Preview only.
 
 - Custom class calculator on /enroll: confirmed flat rates, mixed quantities, 30+ classes, validation and reset verified at 360×631 and 1280×1800; 13 pricing tests pass. Existing packages and checkout links preserved. Preview only.
-- Connect custom calculator and all fixed package buttons to one-time checkout; 17 test products created. In progress.
-- After purchase: save orders, email owner, and show purchased classes in a private student dashboard. In progress.
-- Recurring plans requested: student chooses class mix and quantities; unused paid classes remain after cancellation; upgrades immediate/prorated, downgrades at renewal; student chooses weekly or monthly renewal; implementation in progress; do not sell recurring plans before these are confirmed.
-- Payment setup form: completed successfully after screenshot-guided retry; test and live accounts created. Live payments still require identity verification and review.
 
 - Student accounts: use sign-in email and orders, no separate profile. Sign-in and private dashboard in progress.
 
 - Legal pages (/privacy, /terms, /review): load correctly in the preview on phone and desktop; 404 only on the public link because it has not been republished. Waiting on the owner's go-ahead to publish (publishing also puts the untested class checkout on the public link).
-- Package buttons build error fixed; Spanish adults page now sells adult packages. Signed-in purchase not yet tested end to end.
 
-- Legal/compliance pages (refund, cancellation, cookie, data rights, accessibility), footer links, Paddle wording and accessibility fixes: built, verifying.
+
+- Checkout switched from Paddle to her Stripe (Jan 2, 2027): package buttons open the Stripe pricing tables on /enroll; all Paddle code and wording removed. Verified on phone and desktop. Preview only; owner wants to review before publishing.
+- Still open, waiting on Jacquelyn's Stripe access (her Stripe secret key and webhook secret): custom-quantity calculator checkout (calculator is not currently shown on /enroll), saving paid orders, owner order emails, Your classes page contents, recurring plans.
+- Owner must disconnect the unused Paddle test account in the Payments dashboard (agent cannot).
+- Legal pages (refund, cancellation, cookie, data rights, accessibility), footer links and accessibility: axe-core WCAG 2.1 A/AA and keyboard checks pass on all 19 pages at 360x631 and 1280x1800. Waiting on Jacquelyn: teacher-cancellation rule, class expiration, governing state law, legal business name.

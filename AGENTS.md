@@ -35,3 +35,6 @@ use the editor.
 
 ## Lesson inquiries
 - Public inquiry forms submit through validated server functions; inquiry records are private in Lovable Cloud and notifications use notifyOwner after saving. Why: inquiries must survive email failures without exposing personal details.
+
+## Payments
+- Class purchases go through the owner's own Stripe account via the Stripe pricing tables on `/enroll`; package buttons link there. No other payment provider code. Why: the school already sells through Stripe.

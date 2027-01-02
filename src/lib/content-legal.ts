@@ -33,9 +33,6 @@ const phone = `[${contact.phone}](${contact.phoneHref})`;
 const hours = `Office Hours: Monday – Friday, 9:00 a.m. – 9:00 p.m. CST (Saturday – Sunday Closed)`;
 const horas = `lunes a viernes de 9:00 a.m. a 9:00 p.m. CST (sábado y domingo cerrado)`;
 const contactBlock = `Email: ${email}. Phone: ${phone}. ${hours}`;
-const paddleTerms = `[Paddle's Buyer Terms](https://www.paddle.com/legal/checkout-buyer-terms)`;
-const paddleRefunds = `[Paddle's Refund Policy](https://www.paddle.com/legal/refund-policy)`;
-const paddlePrivacy = `[Paddle's Privacy Policy](https://www.paddle.com/legal/privacy)`;
 const stripePrivacy = `[Stripe's Privacy Policy](https://stripe.com/privacy)`;
 
 export const privacyDoc: LegalDoc = {
@@ -43,7 +40,7 @@ export const privacyDoc: LegalDoc = {
   title: "Privacy",
   accent: "Policy",
   metaTitle: "Privacy Policy — US English Teachers",
-  description: "Privacy Policy, GDPR rights, Paddle payment processing, and minor protection standards for US English Teachers.",
+  description: "Privacy Policy, GDPR rights, Stripe payment processing, and minor protection standards for US English Teachers.",
   sections: [
     {
       heading: "1. Who We Are",
@@ -83,10 +80,9 @@ export const privacyDoc: LegalDoc = {
       ],
     },
     {
-      heading: "4. Payment Processing (Paddle)",
+      heading: "4. Payment Processing (Stripe)",
       blocks: [
-        `Online payments made through our class checkout are processed securely by **Paddle.com**, our online reseller and Merchant of Record. US English Teachers does not store full credit card numbers or CVV codes on its servers. Please refer to ${paddlePrivacy} for details on how Paddle handles billing data.`,
-        `Plans bought through the pricing tables on our [Enroll page](/enroll) are processed by **Stripe, Inc.**; ${stripePrivacy} explains how Stripe handles billing data.`,
+        `Online payments for classes and class packages are processed securely by **Stripe, Inc.** through the checkout on our [Enroll page](/enroll). US English Teachers does not store full credit card numbers or CVV codes on its servers. Please refer to ${stripePrivacy} for details on how Stripe handles billing data.`,
       ],
     },
     {
@@ -96,7 +92,7 @@ export const privacyDoc: LegalDoc = {
         {
           list: [
             `**Service providers** that host this website and its database, provide sign-in, send our notification emails, and provide the video meeting software (Zoom) used for classes.`,
-            `**Paddle**, as Merchant of Record, for the sale of classes, payments, tax compliance and invoicing; and Stripe for plans bought through the Enroll page pricing tables.`,
+            `**Stripe**, which processes payments for classes and class packages.`,
             `**Teachers** who need your details to schedule and teach your classes.`,
             `**Professional advisers**, such as legal and accounting advisers.`,
             `**Authorities**, where the law requires it.`,
@@ -158,7 +154,7 @@ export const privacyDoc: LegalDoc = {
     { heading: "14. Contact Us", blocks: [contactBlock] },
   ],
   es: [
-    `En US English Teachers solo recopilamos la información necesaria para programar y brindar clases privadas 1 a 1 en línea. Los pagos se procesan de forma segura a través de **Paddle.com**, nuestro revendedor en línea y comerciante registrado (Merchant of Record). Para menores de 18 años se requiere el consentimiento del padre, madre o tutor legal. Puede solicitar acceso, corrección o eliminación de sus datos personales escribiendo a ${email}.`,
+    `En US English Teachers solo recopilamos la información necesaria para programar y brindar clases privadas 1 a 1 en línea. Los pagos se procesan de forma segura a través de **Stripe**. Para menores de 18 años se requiere el consentimiento del padre, madre o tutor legal. Puede solicitar acceso, corrección o eliminación de sus datos personales escribiendo a ${email}.`,
   ],
 };
 
@@ -167,7 +163,7 @@ export const termsDoc: LegalDoc = {
   title: "Terms of",
   accent: "Service",
   metaTitle: "Terms of Service — US English Teachers",
-  description: "Terms of Service, cancellation policy, Paddle payment terms, and operating hours for US English Teachers.",
+  description: "Terms of Service, cancellation policy, Stripe payment terms, and operating hours for US English Teachers.",
   sections: [
     {
       heading: "1. Classes & Free Trial",
@@ -176,24 +172,24 @@ export const termsDoc: LegalDoc = {
       ],
     },
     {
-      heading: "2. Payments & Billing (Paddle)",
+      heading: "2. Payments & Billing (Stripe)",
       blocks: [
-        `All prices are listed in USD. Checkout and recurring or one-time package payments are processed securely by **Paddle.com**. Once payment is confirmed, our team emails you to schedule your first class and share setup instructions.`,
-        `Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.`,
-        `Payment, billing, tax, cancellation and refund mechanics for orders placed through Paddle are set out in ${paddleTerms}. Plans bought through the pricing tables on our [Enroll page](/enroll) are processed by Stripe, Inc.`,
+        `All prices are listed in USD. Checkout and recurring or one-time package payments are processed securely by **Stripe**. Once payment is confirmed, our team emails you to schedule your first class and share setup instructions.`,
+        `US English Teachers is the seller of the classes. Stripe handles your card details; ${stripePrivacy} explains how.`,
       ],
     },
     {
       heading: "3. Refund Policy",
       blocks: [
-        `**All sales are final.** Please review your selected package length and schedule carefully before completing payment, or take advantage of the 10-minute free trial first.`,
+        `**All sales are final.** People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit.`,
+        `Please review your selected package length and schedule carefully before completing payment, or take advantage of the 10-minute free trial first.`,
         `Nothing in these terms removes a right to cancel or to a refund that the law gives you. The full policy is on our [Refund Policy](/refund-policy) page.`,
       ],
     },
     {
       heading: "4. 24-Hour Cancellation & Reschedule Policy",
       blocks: [
-        `Students or parents must provide at least **24 hours' notice** to cancel or reschedule a scheduled class. Cancellations made with less than 24 hours' notice or no-shows may be counted as a completed lesson.`,
+        `Students or parents must provide at least **24 hours' notice** to cancel or reschedule a scheduled class. People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit. Cancellations made with less than 24 hours' notice or no-shows may be counted as a completed lesson.`,
         `The full policy is on our [Cancellation Policy](/cancellation-policy) page.`,
       ],
     },
@@ -257,7 +253,7 @@ export const termsDoc: LegalDoc = {
     },
   ],
   es: [
-    `**Todas las ventas son finales.** Los pagos se procesan en USD a través de **Paddle.com**, nuestro revendedor en línea y comerciante registrado (Merchant of Record). Se requiere un aviso mínimo de **24 horas** para cancelar o reprogramar una clase. Horario de atención: ${horas}.`,
+    `**Todas las ventas son finales.** Los pagos se procesan en USD a través de **Stripe**. Quien cancela con 24 horas de aviso puede reprogramar su clase y conserva su crédito de clase. Las cancelaciones con menos de 24 horas de aviso pierden ese derecho y pierden el crédito de clase. Horario de atención: ${horas}.`,
   ],
 };
 
@@ -271,7 +267,8 @@ export const refundDoc: LegalDoc = {
     {
       heading: "1. Our Policy",
       blocks: [
-        `**All sales are final.** Please review your selected package length and schedule carefully before completing payment, or take advantage of the 10-minute free trial first.`,
+        `**All sales are final.** People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit.`,
+        `Please review your selected package length and schedule carefully before completing payment, or take advantage of the 10-minute free trial first.`,
         `This policy applies to every class and class package bought from US English Teachers. All prices are listed in USD.`,
       ],
     },
@@ -288,10 +285,9 @@ export const refundDoc: LegalDoc = {
       ],
     },
     {
-      heading: "4. Orders Placed Through Paddle",
+      heading: "4. How Payments Are Processed",
       blocks: [
-        `Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.`,
-        `Orders placed through Paddle are also covered by ${paddleTerms} and ${paddleRefunds}. You can look up an order or contact Paddle about a payment at [paddle.net](https://paddle.net).`,
+        `Payments are processed securely by **Stripe** through the checkout on our [Enroll page](/enroll). US English Teachers is the seller of the classes, so questions about a payment come to us, using the contact details below.`,
       ],
     },
     {
@@ -309,7 +305,7 @@ export const refundDoc: LegalDoc = {
     { heading: "7. Questions About a Payment", blocks: [contactBlock] },
   ],
   es: [
-    `**Todas las ventas son finales.** Revise con cuidado la duración y el horario del paquete antes de pagar, o aproveche primero la clase de prueba gratuita de 10 minutos. Esta política no limita ningún derecho de cancelación o reembolso que le otorgue la ley de su país. Los pedidos se procesan a través de **Paddle.com**, nuestro revendedor en línea y comerciante registrado. Si tiene preguntas sobre un pago, escriba a ${email}.`,
+    `**Todas las ventas son finales.** Revise con cuidado la duración y el horario del paquete antes de pagar, o aproveche primero la clase de prueba gratuita de 10 minutos. Esta política no limita ningún derecho de cancelación o reembolso que le otorgue la ley de su país. Quien cancela con 24 horas de aviso puede reprogramar su clase y conserva su crédito de clase; con menos de 24 horas de aviso se pierde ese derecho y el crédito de clase. Los pagos se procesan a través de **Stripe**. Si tiene preguntas sobre un pago, escriba a ${email}.`,
   ],
 };
 
@@ -323,7 +319,7 @@ export const cancellationDoc: LegalDoc = {
     {
       heading: "1. 24-Hour Cancellation & Reschedule Policy",
       blocks: [
-        `Students or parents must provide at least **24 hours' notice** to cancel or reschedule a scheduled class. Cancellations made with less than 24 hours' notice or no-shows may be counted as a completed lesson.`,
+        `Students or parents must provide at least **24 hours' notice** to cancel or reschedule a scheduled class. People who cancel with 24 hours' notice can reschedule their class and keep their class credit. Cancellations with less than 24 hours' notice lose that right and lose their class credit. Cancellations made with less than 24 hours' notice or no-shows may be counted as a completed lesson.`,
       ],
     },
     {
@@ -336,13 +332,13 @@ export const cancellationDoc: LegalDoc = {
     {
       heading: "3. Late Cancellations and No-Shows",
       blocks: [
-        `A class cancelled with less than 24 hours' notice, or a class the student does not attend, may be counted as a completed lesson and deducted from the classes you bought.`,
+        `Cancellations with less than 24 hours' notice lose the right to reschedule and lose their class credit. A class cancelled with less than 24 hours' notice, or a class the student does not attend, may be counted as a completed lesson and deducted from the classes you bought.`,
       ],
     },
     {
       heading: "4. Classes Cancelled With Enough Notice",
       blocks: [
-        `A class cancelled or rescheduled with at least 24 hours' notice is not counted as a completed lesson. We will arrange a new time with you.`,
+        `People who cancel with 24 hours' notice can reschedule their class and keep their class credit. A class cancelled or rescheduled with at least 24 hours' notice is not counted as a completed lesson. We will arrange a new time with you.`,
       ],
     },
     {
@@ -354,7 +350,7 @@ export const cancellationDoc: LegalDoc = {
     { heading: "6. Contact", blocks: [contactBlock] },
   ],
   es: [
-    `Se requiere un aviso mínimo de **24 horas** para cancelar o reprogramar una clase. Las cancelaciones con menos de 24 horas de aviso o las ausencias pueden contarse como una clase completada. Para cancelar o reprogramar, escriba a ${email} o llame al ${phone}. Horario de atención: ${horas}.`,
+    `Se requiere un aviso mínimo de **24 horas** para cancelar o reprogramar una clase. Quien cancela con 24 horas de aviso puede reprogramar su clase y conserva su crédito de clase. Las cancelaciones con menos de 24 horas de aviso pierden ese derecho y pierden el crédito de clase; estas cancelaciones o las ausencias pueden contarse como una clase completada. Para cancelar o reprogramar, escriba a ${email} o llame al ${phone}. Horario de atención: ${horas}.`,
   ],
 };
 
@@ -397,8 +393,7 @@ export const cookieDoc: LegalDoc = {
         `Some parts of this site are provided by other companies. When your browser loads them, it connects to that company, which receives technical details such as your IP address and may set its own cookies or similar storage. Each company's own policy explains what it uses.`,
         {
           list: [
-            `**Paddle checkout** loads when you start a class purchase. See ${paddlePrivacy}.`,
-            `**Stripe pricing tables** load on our [Enroll page](/enroll). See ${stripePrivacy}.`,
+            `**Stripe** pricing tables and checkout load on our [Enroll page](/enroll). See ${stripePrivacy}.`,
             `**YouTube videos.** Video preview pictures are loaded from YouTube, and the video player itself loads only when you press play. See [Google's Privacy Policy](https://policies.google.com/privacy).`,
             `**Google Fonts** supplies the typefaces used on every page. See [Google's Privacy Policy](https://policies.google.com/privacy).`,
             `**Trustpilot.** Our review page links to Trustpilot, which opens on Trustpilot's own website under its own policies.`,
@@ -422,7 +417,7 @@ export const cookieDoc: LegalDoc = {
     },
   ],
   es: [
-    `Este sitio usa una cookie estrictamente necesaria de nuestro proveedor de alojamiento y el almacenamiento del navegador para mantener su sesión iniciada. Nuestras estadísticas de visitas no usan cookies ni le identifican. El pago (Paddle y Stripe), los videos de YouTube y Google Fonts son servicios de otras empresas que pueden usar sus propias cookies. Este sitio no carga rastreadores de publicidad. Puede bloquear o eliminar las cookies en la configuración de su navegador.`,
+    `Este sitio usa una cookie estrictamente necesaria de nuestro proveedor de alojamiento y el almacenamiento del navegador para mantener su sesión iniciada. Nuestras estadísticas de visitas no usan cookies ni le identifican. El pago (Stripe), los videos de YouTube y Google Fonts son servicios de otras empresas que pueden usar sus propias cookies. Este sitio no carga rastreadores de publicidad. Puede bloquear o eliminar las cookies en la configuración de su navegador.`,
   ],
 };
 
@@ -509,7 +504,7 @@ export const accessibilityDoc: LegalDoc = {
       blocks: [
         {
           list: [
-            `Every page can be used with a keyboard alone, with a visible outline showing where you are and a "Skip to main content" link at the top of each page.`,
+            `Links, buttons, menus and form fields can be reached with a keyboard, with a visible outline showing where you are and a "Skip to main content" link at the top of each page.`,
             `Pages use headings, landmarks and labels so screen readers can announce and move through them.`,
             `Photos have text descriptions; pictures that are only decoration are hidden from screen readers.`,
             `Form fields have labels, and errors and confirmations are announced to screen readers.`,
@@ -527,7 +522,7 @@ export const accessibilityDoc: LegalDoc = {
           list: [
             `**Teacher and parent videos** are played through YouTube. Their captions are YouTube's automatic captions, which may be inaccurate, and they have no audio description.`,
             `**Text over the opening videos** sits on moving footage, so its contrast changes from moment to moment. The same information is repeated as ordinary text further down each page.`,
-            `**Checkout, Zoom and Trustpilot** are provided by other companies. We do not control how accessible their windows and websites are.`,
+            `**Stripe checkout, Zoom and Trustpilot** are provided by other companies. We do not control how accessible their windows and websites are.`,
           ],
         },
         `If any of these, or anything else, stops you from using the site, contact us and we will give you the information or complete the step with you another way.`,
@@ -542,7 +537,8 @@ export const accessibilityDoc: LegalDoc = {
     {
       heading: "5. How We Checked",
       blocks: [
-        `This website was reviewed in January 2027 using an automated accessibility checker on every page at phone and desktop sizes, together with manual keyboard checks. It has not been audited by an independent accessibility specialist.`,
+        `This website was reviewed in January 2027 with an automated accessibility checker (axe-core, WCAG 2.1 Level A and AA rules) on every page at phone and desktop sizes, and the problems it found were fixed. We also checked by keyboard that the \"Skip to main content\" link works and that links, buttons, menus and form fields on each page can be reached with the Tab key and show a visible outline.`,
+        `The site has not yet been tested with screen reader software by a person who relies on it, and it has not been audited by an independent accessibility specialist.`,
       ],
     },
     {

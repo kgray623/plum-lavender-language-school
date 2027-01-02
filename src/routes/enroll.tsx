@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createElement, useEffect } from "react";
+import { createElement, useEffect, useRef } from "react";
 
 import { CheckList, Em, Heading, Section } from "@/components/site/parts";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -32,7 +32,24 @@ const STRIPE_PRICING_TABLES = [
   },
 ] as const;
 
-function StripePricingTable({ pricingTableId }: { pricingTableId: string }) {
+function StripePricingTable({ pricingTableId, title }: { pricingTableId: string; title: string }) {
+  const ref = useRef<HTMLElement>(null);
+  // Stripe's embedded frame has no name of its own; give it one so screen readers can announce it.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let observer: MutationObserver | undefined;
+    let cancelled = false;
+    void customElements.whenDefined("stripe-pricing-table").then(() => {
+      if (cancelled) return;
+      const root = el.shadowRoot ?? el;
+      const label = () => root.querySelectorAll("iframe").forEach((frame) => { if (!frame.title) frame.title = title; });
+      label();
+      observer = new MutationObserver(label);
+      observer.observe(root, { childList: true, subtree: true });
+    });
+    return () => { cancelled = true; observer?.disconnect(); };
+  }, [title]);
   useEffect(() => {
     const src = "https://js.stripe.com/v3/pricing-table.js";
     if (!document.querySelector(`script[src="${src}"]`)) {
@@ -44,6 +61,7 @@ function StripePricingTable({ pricingTableId }: { pricingTableId: string }) {
   }, []);
 
   return createElement("stripe-pricing-table", {
+    ref,
     "pricing-table-id": pricingTableId,
     "publishable-key": STRIPE_PUBLISHABLE_KEY,
   });
@@ -84,7 +102,7 @@ function Page() {
             {table.title}
           </Heading>
           <div className="mt-10 rounded-[1.75rem] border border-border bg-card p-4 shadow-soft sm:p-6">
-            <StripePricingTable pricingTableId={table.pricingTableId} />
+            <StripePricingTable pricingTableId={table.pricingTableId} title={`${table.title} — plans and secure Stripe checkout`} />
           </div>
         </Section>
       ))}

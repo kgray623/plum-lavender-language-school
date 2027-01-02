@@ -1,10 +1,9 @@
+import { Link } from "@tanstack/react-router";
 import { Check, Pause, Play, Quote as QuoteIcon, Star } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { Plan, Quote } from "@/lib/content";
-import { packageProducts } from "@/lib/payment-catalog";
 import { cn } from "@/lib/utils";
-import { CheckoutButton } from "./CheckoutButton";
 
 export const btn = {
   primary:
@@ -162,17 +161,17 @@ export function QuoteCard({ q, className }: { q: Quote; className?: string }) {
   );
 }
 
-export function PlanGrid({ plans, href, cta }: { plans: Plan[]; href: string; cta: string }) {
+export function PlanGrid({ plans, cta }: { plans: Plan[]; href?: string; cta: string }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {plans.map((p, index) => (
+      {plans.map((p) => (
         <div key={p.tier + p.detail} className="flex flex-col rounded-[1.75rem] border border-border bg-card p-7 shadow-soft">
           <p className="eyebrow text-primary">{p.tier}</p>
           <p className="mt-4 font-display text-5xl">
             {p.price} <span className="font-sans text-sm text-muted-foreground">USD</span>
           </p>
           <p className="mt-3 flex-1 text-muted-foreground">{p.detail}</p>
-          <CheckoutButton className="mt-6" items={[{ id: (href.includes("adult") ? packageProducts.slice(6) : packageProducts.slice(0, 6))[index]!.id, quantity: 1 }]} label={cta}/>
+          <Link to="/enroll" hash={/business|negocios/i.test(p.tier + p.detail) ? "business-english" : "regular-english"} aria-label={`${cta} ${p.tier}, ${p.detail}`} className={`${btn.sunshine} mt-6 w-full`}>{cta}</Link>
         </div>
       ))}
     </div>
@@ -199,7 +198,7 @@ export function Pillars({ items }: { items: { title: string; body: string }[] })
     <div className="grid gap-5 md:grid-cols-3">
       {items.map((f, i) => (
         <div key={f.title} className="rounded-[1.75rem] border border-border bg-card p-8 shadow-soft">
-          <span aria-hidden="true" className="font-display text-4xl italic text-lilac">0{i + 1}</span>
+          <span aria-hidden="true" className="font-display text-4xl italic text-primary/70">0{i + 1}</span>
           <h3 className="mt-4 text-2xl">{f.title}</h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">{f.body}</p>
         </div>

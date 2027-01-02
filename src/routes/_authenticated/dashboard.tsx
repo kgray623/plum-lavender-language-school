@@ -6,7 +6,6 @@ import { z } from "zod";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { btn } from "@/components/site/parts";
 import { getClassOrders } from "@/lib/payments.functions";
-import { getPaddleEnvironment } from "@/lib/paddle";
 import { paymentCopy as copy } from "@/lib/content";
 import { supabase } from "@/integrations/supabase/client";
 import { formatClassMoney } from "@/lib/class-calculator";
@@ -14,7 +13,7 @@ const itemSchema = z.array(z.object({ label: z.string(), quantity: z.number(), c
 export const Route = createFileRoute("/_authenticated/dashboard")({ head: () => ({ meta: [{ title: "Your classes — US English Teachers" }, { name: "description", content: copy.dashboardIntro }, { property: "og:title", content: copy.dashboardTitle }, { property: "og:description", content: copy.dashboardIntro }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }), component: Page });
 function Page() {
   const [page, setPage] = useState(0); const getOrders = useServerFn(getClassOrders); const navigate = useNavigate(); const queryClient = useQueryClient();
-  const orders = useQuery({ queryKey: ["class-orders", getPaddleEnvironment(), page], queryFn: () => getOrders({ data: { environment: getPaddleEnvironment(), page } }) });
+  const orders = useQuery({ queryKey: ["class-orders", page], queryFn: () => getOrders({ data: { page } }) });
   return <SiteLayout><section className="mx-auto w-full max-w-5xl px-5 py-12"><h1 className="text-4xl sm:text-5xl">{copy.dashboardTitle}</h1><p className="mt-4 max-w-2xl text-muted-foreground">{copy.dashboardIntro}</p><div className="mt-6 flex flex-wrap gap-3"><Link to="/enroll" className={btn.sunshine}>{copy.buyMore}</Link><button type="button" onClick={() => void orders.refetch()} className={btn.outline}>{copy.refresh}</button><button type="button" className={btn.outline} onClick={async () => { await queryClient.cancelQueries(); queryClient.clear(); await supabase.auth.signOut(); await navigate({ to: "/auth", replace: true }); }}>{copy.signOut}</button></div>
     {orders.isPending && <p role="status" className="mt-8">Loading orders…</p>}
     {orders.isError && <p role="alert" className="mt-8">Orders could not load. Please refresh.</p>}
